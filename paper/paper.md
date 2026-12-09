@@ -153,7 +153,7 @@ The architecture of the ERF is designed for absolute fossil carbon elimination. 
 
 The pure CO₂ stream isolated via the membrane separation unit in the biogas upgrading train is highly concentrated and easily captured. With a realistic biogas composition of 55 percent methane and 45 percent CO₂, the stoichiometry of the ERF remains highly efficient. The plasma torches produce two molecules of hydrogen for every molecule of methane split. Synthesizing solid urea requires three molecules of hydrogen per molecule of CO₂.
 
-Operating strictly on the hydrogen generated internally by the plasma core, the facility can successfully convert approximately 81.5 percent of the biogenic biogas CO₂ directly into premium green urea. The remaining unreacted CO₂—representing roughly 8.3 percent of the total biogas volume—is highly concentrated and easily diverted to the permanent BioCCS pathway or local commercial displacement networks, ensuring zero feedstock waste and near-total atomic efficiency.
+Operating strictly on the hydrogen generated internally by the plasma torches, the facility can successfully convert approximately 81.5 percent of the biogenic biogas CO₂ directly into premium green urea. The remaining unreacted CO₂—representing roughly 8.3 percent of the total biogas volume—is highly concentrated and easily diverted to the permanent BioCCS pathway or local commercial displacement networks, ensuring zero feedstock waste and near-total atomic efficiency.
 
 Rather than forcing a rigid deployment model, the facility customizes its carbon and thermal utilization based on local geography through six distinct operational pathways:
 
