@@ -6,7 +6,7 @@
 
 <p class="subsub">A Blueprint for Permanent Carbon Storage and Nutrient Recovery from Municipal, Industrial, and Agricultural Waste</p>
 
-<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft v1.3: December 2026</p>
+<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft v1.4: December 2026</p>
 
 <p class="notice">Prepared for review. All mass-balance, equipment-sizing, and economic figures in this document are engineering projections (Class 5) pending pilot-scale validation as described in Section 12.</p>
 
