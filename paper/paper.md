@@ -20,9 +20,9 @@ Municipal, agricultural, and industrial organic waste streams represent a signif
 
 The ERF's novelty lies not in inventing new unit processes, but in integrating mature and emerging technologies—anaerobic digestion, thermal plasma electrolysis, carbon black adsorption filtration, and membrane-based nutrient recovery—into a single facility capable of processing municipal sewage sludge alongside clean agricultural feedstocks without cross-contamination.
 
-Modeled at a nominal scale of 200,000 tonnes of wet waste per year, the facility is projected to generate approximately €21 million in annual revenue against an estimated capital expenditure of €61.0 million to €89.3 million (Class 5 engineering projection). This 200,000-tonne metric serves purely as a standardized baseline to illustrate facility economics; the modular ERF architecture can be dynamically scaled up or down based on specific regional metabolic loads to optimize capital efficiency.
+Modeled at a nominal scale of 200,000 tonnes of wet waste per year, the facility is projected to generate approximately €18 million in annual revenue against an estimated capital expenditure of €61.0 million to €89.3 million (Class 5 engineering projection). This 200,000-tonne metric serves purely as a standardized baseline to illustrate facility economics; the modular ERF architecture can be dynamically scaled up or down based on specific regional metabolic loads to optimize capital efficiency.
 
-Preliminary mass-balance modeling suggests approximately 90,000 tonnes of CO₂e mitigation per facility. This figure requires validation through a full life-cycle assessment, planned as part of the phased pilot program described in Section 12.
+A carbon ledger that keeps permanent removal, avoided emissions and the facility's own emissions apart gives, for a port facility, about 30,000 tonnes of CO₂ permanently removed and 35,000 tonnes of CO₂e avoided per year, against about 9,000 tonnes emitted: a net benefit of about 56,000 tonnes CO₂e (range 33,000 to 76,000). These figures require validation through a full life-cycle assessment, planned as part of the phased pilot program described in Section 12.
 
 Scaled across Flanders' estimated 8.44 million tonnes of annual organic waste, a network of strategically scaled facilities could address a meaningful share of the region's organic waste management and fertilizer import dependence. This paper presents the facility's process architecture, mass and carbon balances, capital and revenue projections, and a two-phase experimental rollout strategy to validate the core chemistry at pilot scale ahead of commercial deployment.
 
@@ -69,7 +69,7 @@ Raw Organic Waste Input flows into Anaerobic Digestion, which splits into two st
 
 Following a 30 to 40 day retention time, the 190,000 tonnes of digestate from The Clean Line undergo mechanical separation via screw press or centrifuge. This yields two distinct fractions engineered for specific nutrient recovery pathways:
 
-- **The Solid Fraction (approx. 15 to 20% by mass):** Rich in organic matter and structural phosphorus, this is routed directly to the continuous pyrolysis unit (operating at an estimated 40% mass yield) to become charged biochar.
+- **The Solid Fraction (approx. 15 to 20% by mass):** Rich in organic matter and structural phosphorus, this is dried and routed to the continuous pyrolysis unit (an estimated 40% yield on dry matter, about 3,360 tonnes of biochar a year) to become charged biochar.
 - **The Liquid Fraction (approx. 80 to 85% by mass):** High in soluble ammonium and potassium, this is routed to the Ultrafiltration (UF) and Reverse Osmosis (RO) lines for concentration into potent liquid fertilizer.
 
 Both The Clean Line and The Toxic Line capture and pool their biomethane into a centralized chemical upgrading process, but their solid and liquid digestates remain permanently separated.
@@ -149,7 +149,7 @@ Furthermore, the floating solar panels benefit from the cooling effect of the wa
 
 ## 6. The Biogenic Carbon Reality and Adaptive Deployment
 
-The architecture of the ERF is designed for absolute fossil carbon elimination. The methane carbon is locked into solid Carbon Black via plasma electrolysis. The solid agricultural carbon is chemically fixed into stable Biochar. A portion of the biogenic CO₂ is bound directly into the solid molecular structure of Green Urea or geochemically stabilized via Enhanced Rock Weathering.
+The architecture of the ERF is designed to keep as much biogenic carbon as possible out of the atmosphere. The methane carbon is turned into solid carbon black via plasma electrolysis, which stays stored where it goes into durable uses. The solid agricultural carbon is fixed into stable biochar. Biogenic CO₂ is stored permanently only where it reaches geological storage. CO₂ bound in green urea is not stored: it is released within weeks of field application, so urea's climate gain is the fossil urea it replaces (Section 8).
 
 The pure CO₂ stream isolated via the membrane separation unit in the biogas upgrading train is highly concentrated and easily captured. With a realistic biogas composition of 55 percent methane and 45 percent CO₂, the stoichiometry of the ERF remains highly efficient. The plasma torches produce two molecules of hydrogen for every molecule of methane split. Synthesizing solid urea requires three molecules of hydrogen per molecule of CO₂.
 
@@ -190,7 +190,7 @@ The buffer ponds already serve as water storage and are covered with floating so
 
 This localized carbon capture bypasses the economic inefficiencies of Direct Air Capture technologies. DAC relies on constructing billion-euro industrial installations to mechanically force vast volumes of ambient air through chemical filters just to extract trace parts per million of CO₂. By intercepting the organic waste from agricultural crops—which naturally pull millions of tonnes of CO₂ from the atmosphere via photosynthesis—the ERF achieves atmospheric carbon removal comparable to a DAC facility at a fraction of the capital cost.
 
-The only CO₂ that is released back into the atmosphere comes exclusively from the combustion exhaust of the continuous pyrolysis and the high-temperature vitrification units. Because this exhaust carbon is entirely biogenic, originating from recent plant growth, releasing it simply returns it to the short-term natural carbon cycle to be reabsorbed by crops, optimizing the facility's capital efficiency without adding fossil CO₂ to the atmosphere.
+Not all carbon is stored. Biogenic carbon leaves the facility as pyrolysis and vitrification exhaust, as CO₂ that is vented or used in greenhouses, as urea applied to fields, and as carbon black that is eventually burned in tyres. This carbon is short-cycle and adds no fossil CO₂, but it is not removal. In addition the facility causes real emissions from electricity, methane losses and transport. Section 8 books each of these flows.
 
 ## 7. Fully Loaded Capital Economics
 
@@ -217,35 +217,82 @@ Unlike legacy petrochemical mega-plants, the chemical upgrading loops are decent
 
 ## 8. The Carbon Ledger
 
-The carbon mitigation accounting is grounded in stoichiometric yields and mass balances. As these represent theoretical modeled baselines, exact operational yields must be empirically validated, calibrated, and independently audited during the Phase 2 slipstream micro-pilot operations.
+The ledger follows every tonne of carbon through the facility and books it in one of three boxes that are never mixed. **Removal** is carbon that plants took from the air and that is now stored for at least a century: biochar in soil, solid carbon in durable uses, and biogenic CO₂ sent to geological storage. **Avoided emissions** are fossil emissions that no longer happen because a product replaces a fossil one (grey hydrogen, oil-based carbon black, fossil urea) or because manure no longer emits methane in open storage. **Emissions** are what the facility itself causes: electricity, methane losses and transport. The net climate benefit is removal plus avoided minus emitted; only the removal box can ever back removal credits. Figures use GWP100 values from IPCC AR5 (methane = 28), as in EU and Belgian inventory reporting. All values are modelled, and must be measured and independently audited during the Phase 2 micro-pilot.
 
-### Single Facility Performance (200,000 tonnes wet waste per year)
+### Single Facility Mass Balance (200,000 tonnes wet waste per year)
 
 | Metric | Value |
 |---|---|
 | Wet Organic Waste Input | 200,000 tonnes per year |
-| Biogas Yield (55% CH₄, 45% CO₂) | ~20,000,000 m³ per year |
+| Biogas Yield (55% CH₄, 45% CO₂) | ~20,000,000 Nm³ per year |
 | Methane (CH₄) Mass | 8,000 tonnes per year |
+| Biogenic CO₂ in the biogas | ~17,800 tonnes per year |
 | Hydrogen (H₂) from Plasma | ~2,000 tonnes per year |
-| Green Urea Produced | 20,000 tonnes per year |
 | Carbon Black Generated | ~6,000 tonnes per year |
-| Biochar Output | ~13,200 tonnes per year |
+| Biochar Output | ~3,360 tonnes per year (3,300 to 3,500) |
+| Green Urea (urea sites only) | ~19,860 tonnes per year |
 | K-Struvite Produced | ~250 tonnes per year |
 | Vitrified Slag | ~1,500 tonnes per year |
-| Total Carbon Mitigation | ~90,000 tonnes CO₂e per year* |
+
+<p class="note">The first edition listed 13,200 tonnes of biochar by applying the 40% pyrolysis yield to wet digestate; the yield applies to dry matter, which gives about 3,360 tonnes (analysis/calc.py). Urea is produced only at sites that choose the urea pathway (Section 6).</p>
+
+### The Ledger for One Port Facility
+
+A port facility sends its hydrogen into a pipeline and its biogenic CO₂ to geological storage. Central values, with a low and high case that move every uncertain factor in the same direction (tonnes CO₂e per year):
+
+| Line | Basis | Central | Range |
+|---|---|---|---|
+| *Removal* | | | |
+| Biochar in soil | 3,360 t × 38% C × 80% persisting after 100 years × 44/12 | 3,700 | 2,400 to 5,700 |
+| Carbon black in durable uses | 6,000 t C, 5% lost in internal filters, half sold into concrete, asphalt, soil and durable plastics | 10,400 | 9,300 to 11,000 |
+| Biogenic CO₂ to storage | 17,800 t CO₂, 90% stored after capture, conditioning and shipping | 16,000 | 15,100 to 16,900 |
+| **Total removal** | | **30,200** | **26,600 to 33,600** |
+| *Avoided* | | | |
+| Hydrogen replacing grey hydrogen | 2,000 t at 11 kg CO₂e per kg (IEA: 10 to 12) | 22,100 | 20,100 to 24,100 |
+| Carbon black replacing furnace black | Other half of sold carbon at 3.3 t CO₂ per t | 9,400 | 4,800 to 12,000 |
+| Manure methane | 100,000 t manure, 1.4 kg CH₄ per t no longer emitted in storage | 3,900 | 1,100 to 7,600 |
+| **Total avoided** | | **35,400** | **26,100 to 43,700** |
+| *Emitted* | | | |
+| Electricity | 43 GWh at 150 g CO₂e/kWh (0 to 300) | 6,400 | 0 to 13,800 |
+| Methane losses | 1% of methane (0.5 to 2.5%) | 2,200 | 1,100 to 5,600 |
+| Trucking | 200,000 t over 25 km | 400 | 300 to 700 |
+| **Total emitted** | | **9,100** | **1,400 to 20,100** |
+| **Net climate benefit** | | **56,500** | **32,800 to 75,900** |
+
+<p class="note">Electricity: plasma torches 24 GWh (12 kWh/kg H₂), heat pump 3.7 GWh, hydrogen compression 6 GWh, CO₂ conditioning 2 GWh, other plant loads about 7 GWh (to be confirmed in the techno-economic analysis). Carbon black is booked either as removal (durable uses) or as avoided furnace black (tyres and rubber, which are usually burned at end of life), never both; the split changes the box but hardly the total of about 20,000 t. No approved removal methodology yet exists for plasma carbon black; biochar and stored biogenic CO₂ are covered by the EU Carbon Removal Certification Framework and voluntary standards. Pyrolysis and vitrification exhaust is biogenic carbon that is simply not stored, and is therefore not booked as removal. Calculation: analysis/ledger.py.</p>
+
+### Site Types
+
+The hydrogen and CO₂ pathways chosen per site (Section 6) change the ledger. Urea binds most of the CO₂, but releases it again within weeks of field application, so urea counts only as avoided fossil fertiliser and never as storage. CO₂ sold to greenhouses or the drinks industry is counted as zero.
+
+| Site type | Removal | Avoided | Emitted | Net |
+|---|---|---|---|---|
+| Port: hydrogen pipeline + CO₂ storage | 30,200 | 35,400 | 9,100 | **56,500** |
+| Rural: urea, remaining CO₂ vented | 14,200 | 43,300 | 9,300 | **48,200** |
+| Industrial park: hydrogen sold, CO₂ to greenhouses | 14,200 | 35,400 | 8,800 | **40,800** |
+
+### Split Rather Than Burn: the Climate Side
+
+A conventional biogas plant that burns its 8,000 tonnes of methane for heat replaces natural gas and avoids about 24,100 tonnes of CO₂ a year. Splitting the same methane removes or avoids about 37,400 tonnes after plasma and compression electricity on the Belgian grid, and about 41,900 tonnes on renewable power: roughly 55 to 75% more climate benefit from the same gas.
 
 ### The Regional Blueprint: Flanders Integration
 
 | Metric | Value |
 |---|---|
-| Total Organic Waste in Flanders | ~8.44 million tonnes per year |
+| Total Organic Waste in Flanders | ~8.44 million tonnes per year (source to be confirmed) |
 | ERFs Required (at 200k base scale) | ~42 (fewer with scaled-up nodes) |
-| Total Carbon Mitigation | ~3.78 million tonnes CO₂e per year* |
-| Percentage of Flanders Emissions (65.4 Mt) | ~5.8% |
+| Assumed site mix | 30% port, 40% rural, 30% industrial park |
+| Permanent removal | ~0.8 million tonnes CO₂ per year (0.7 to 0.9) |
+| Avoided emissions | ~1.6 million tonnes CO₂e per year (1.2 to 2.1) |
+| Facility emissions | ~0.4 million tonnes CO₂e per year (0.1 to 0.8) |
+| **Net climate benefit** | **~2.0 million tonnes CO₂e per year (1.0 to 3.0)** |
+| Share of Flemish Region emissions (66.4 Mt, 2024) | ~3% (1.5 to 4.4%) |
 
-<p class="note">*Note: A full recalculation of this estimated mitigation total is planned as part of the formal Life-Cycle Assessment (see Research Priorities, Item 4).</p>
+<p class="note">The first edition stated about 90,000 tonnes CO₂e per facility and 3.78 million tonnes for Flanders (5.8%). That figure was not derived line by line, counted urea as carbon storage, used a biochar tonnage four times too high, and did not subtract the facility's own emissions; it is withdrawn and replaced by the ledger above. Not yet counted: enhanced rock weathering (field-measured rates are far below the theoretical maximum), mineral fertiliser replaced by recovered nutrients, and nitrous oxide from storage and fields. These will be added with the nitrogen analysis and the formal Life-Cycle Assessment (Research Priorities, Item 4).</p>
 
 ### Global Consolidated Carbon Mitigation
+
+<p class="note">Under revision: this first-edition table predates the ledger above and is not consistent with it (see Section 8 notes). It will be removed and rebuilt from regional data in the international phase.</p>
 
 Calculated based on intercepting global agricultural waste loops and municipal streams.
 
@@ -303,10 +350,10 @@ While the carbon black is primarily used internally as a filtration engine, the 
 |---|---|---|
 | Toxic Line Municipal Processing Fees | 10,000 tonnes at €100 | €1.0M |
 | Green Urea Sales | 20,000 tonnes at €500 | €10.0M |
-| Biochar Sales | 13,200 tonnes at €300 | €3.96M |
+| Biochar Sales | 3,360 tonnes at €300 | €1.0M |
 | Carbon Black Sales | 6,000 tonnes at €950 | €5.7M |
 | K-Struvite, Liquid Fertilizer & Aggregate | Variable | €0.5M |
-| **Total Estimated Annual Revenue** | | **€21.2M** |
+| **Total Estimated Annual Revenue** | | **€18.2M** |
 
 <p class="note">Carbon black pricing reflects Q1 2026 European market rates (N550 commodity grade, FOB). Battery-grade conductive carbon black pricing is a separate market with different specifications and qualification requirements. Urea, biochar, and carbon black volumes correspond to the mass balance in Section 8 and the equipment specified in Section 7. The carbon black line assumes the full 6,000 tonnes per year output is sellable—the true externally saleable volume depends on how much is consumed as filtration media within the facility (both in the Toxic Line's Adsorption Engine and the Biogas Upgrading Train), which should be quantified during empirical testing.<br>Note: Carbon credits and subsidies are not included in this projection.</p>
 
