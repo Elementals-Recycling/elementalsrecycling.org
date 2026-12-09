@@ -53,6 +53,7 @@ FOOT = '''<footer class="band"><div class="wrap">
 <div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
 <div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
+<div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.3)</a></div>
 <div><b>Support the work</b><a href="/#support">Donate to Elementals Recycling</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
 </div></footer>'''
@@ -84,6 +85,9 @@ def theme_page(i, t):
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copy(FRAG.parent / "site.css", OUT / "site.css")
+    pdf = FRAG.parent.parent / "paper" / "Elementals_Recycling_Blueprint.pdf"   # run paper/build_paper.py first
+    if pdf.exists():
+        shutil.copy(pdf, OUT / "Elementals-Recycling-Blueprint.pdf")
     (OUT / ".nojekyll").write_text("")
     idx = (FRAG / "index.html").read_text().replace("{{TABLE}}", table())
     (OUT / "index.html").write_text(page("index", "Elementals Recycling", idx, "Elementals Recycling turns Flanders' organic waste into solid carbon, clean hydrogen and fossil-free fertiliser."))
