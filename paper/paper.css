@@ -1,0 +1,33 @@
+@page{size:A4;margin:22mm 20mm 24mm 20mm;
+ @top-left{content:"Elementals Recycling: A Blueprint for Permanent Carbon Storage and Nutrient Recovery";font:8.5pt "Source Sans 3",sans-serif;color:#4a5d68}
+ @bottom-left{content:string(version);font:8.5pt "Source Sans 3",sans-serif;color:#4a5d68}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8.5pt "Source Sans 3",sans-serif;color:#4a5d68}}
+@page:first{margin:0;@top-left{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+.version{string-set:version content();font-size:0;margin:0;height:0}
+body{font:10.8pt/1.55 "Source Sans 3","DejaVu Sans",sans-serif;color:#0b1d28}
+h1,h2,h3{font-family:Archivo,"DejaVu Sans",sans-serif;color:#04263b;line-height:1.15}
+h2{font-size:17pt;margin:22pt 0 8pt;padding-bottom:4pt;border-bottom:2.5pt solid #1f9d57;page-break-after:avoid}
+h3{font-size:12.5pt;margin:16pt 0 6pt;color:#0f62c0;page-break-after:avoid}
+p{margin:0 0 8pt;text-align:justify;hyphens:auto}
+ul,ol{margin:0 0 8pt;padding-left:16pt}li{margin-bottom:5pt}
+strong{color:#04263b}
+.cover{page:cover;width:210mm;height:296mm;box-sizing:border-box;padding:70mm 24mm 0;background:linear-gradient(160deg,#063a57,#04263b 60%);color:#eef7fb;page-break-after:always}
+.cover h1{color:#fff;font-size:40pt;margin:0 0 8pt;border:0}
+.cover .subtitle{font:700 20pt Archivo,sans-serif;color:#4cd388;margin:0 0 14pt;text-align:left}
+.cover .subsub{font-size:14pt;color:#c6dde8;text-align:left;max-width:140mm}
+.cover .byline{margin-top:30pt;font-weight:700;letter-spacing:.04em;text-align:left;color:#fff}
+.cover .notice{margin-top:60mm;font-size:10pt;color:#9fbccb;border-top:1pt solid #1f6d8f;padding-top:10pt;text-align:left;max-width:150mm}
+.abstract{background:#f2f7f4;border-left:4pt solid #1f9d57;padding:4pt 14pt 6pt;margin-bottom:10pt}
+.abstract h2{border:0;margin-top:10pt}
+table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:9.6pt;page-break-inside:avoid}
+th{background:#04263b;color:#fff;text-align:left;padding:5pt 7pt;font-weight:700}
+td{padding:5pt 7pt;border-bottom:.6pt solid #cfdde4;vertical-align:top}
+tr:nth-child(even) td{background:#f4f8fa}
+.note{font-size:8.8pt;color:#4a5d68;text-align:left}
+.equation{text-align:center;font:700 18pt Archivo,sans-serif;color:#04263b;background:#eef5fb;border-radius:6pt;padding:10pt;margin:10pt 0}
+.flow{border:1pt solid #cfdde4;border-radius:6pt;padding:8pt 10pt;margin:10pt 0;page-break-inside:avoid}
+.flow-title{text-align:center;font:700 11pt Archivo,sans-serif;color:#04263b}
+.flow-top{text-align:center;font-weight:700;color:#1f9d57}
+table.flowtab td{text-align:center;border:0;background:none!important;padding:2pt}
+table.flowtab tr td:first-child{color:#0f62c0}table.flowtab tr td:last-child{color:#137a42}
+.closing{text-align:center;font:700 14pt Archivo,sans-serif;color:#1f9d57;margin-top:14pt}

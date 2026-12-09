@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Builds the static Elementals Recycling site into ../site from page fragments."""
+import pathlib, html, shutil
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / "docs"
+FRAG = pathlib.Path(__file__).resolve().parent / "pages"
+
+# id, symbol, number label, name, colour, one-line description
+THEMES = [
+    ("methane", "CH₄", "Route 1", "Methane capture", "g", "Stop manure and waste from leaking a gas 80× stronger than CO₂."),
+    ("hydrogen", "H₂", "Route 2", "Clean hydrogen", "b", "Split biomethane with plasma. Hydrogen out, no CO₂ from the split."),
+    ("carbon", "C", "Route 3", "Solid carbon", "b", "Lock biogenic carbon into solid carbon black instead of air."),
+    ("biochar", "Bc", "Route 4", "Biochar", "g", "Turn solid digestate into stable char that stays in soil for centuries."),
+    ("rock", "Ca", "Route 5", "Rock weathering", "g", "Basalt dust that slowly turns CO₂ into dissolved bicarbonate."),
+    ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea, K-struvite and liquid fertiliser replace fossil inputs."),
+    ("sludge", "F", "Route 7", "Clean sludge", "b", "Keep PFAS and heavy metals off food soils, recover the nutrients."),
+    ("water", "H₂O", "Route 8", "Water and Azolla", "g", "Clean water buffers under floating solar, with a protein fern on top."),
+    ("co2", "CO₂", "Route 9", "Every CO₂ molecule", "b", "Pure biogenic CO₂ to urea, storage, greenhouses or protein."),
+]
+EXTRA = [("plan", "The plan")]
+
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">'
+
+
+def nav(cur):
+    items = [("index", "Home"), ("index#routes", "Routes"), ("plan", "The plan"), ("index#join", "Get involved")]
+    links = []
+    for href, label in items:
+        on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
+        h = href if "#" in href else href + ".html"
+        links.append(f'<a href="{h}"{on}>{label}</a>')
+    return f'''<header class="nav"><div class="wrap"><a class="brand" href="index.html"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
+
+
+def tile(t, link=True, extra=""):
+    tid, sym, no, name, col, desc = t
+    inner = f'<span class="no">{no}</span><span class="sym">{sym}</span><span class="nm">{name}</span>'
+    if link:
+        inner += f'<span class="ds">{desc}</span><span class="go">Read the route →</span>'
+        return f'<a class="tile {col}" href="{tid}.html">{inner}</a>'
+    return f'<div class="tile {col}" aria-hidden="true">{inner}</div>'
+
+
+def table():
+    return '<div class="table">' + "".join(tile(t) for t in THEMES) + "</div>"
+
+
+FOOT = '''<footer class="band"><div class="wrap">
+<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
+<div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
+<div><b>Contact</b>info@elementalsrecycling.com</div>
+<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
+</div></footer>'''
+
+
+def page(pid, title, body, desc):
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{html.escape(desc)}">
+{FONTS}<link rel="stylesheet" href="site.css"></head>
+<body>{nav(pid)}<main>{body}</main>{FOOT}</body></html>
+'''
+
+
+def theme_page(i, t):
+    tid, sym, no, name, col, desc = t
+    frag = (FRAG / f"{tid}.html").read_text()
+    head_title, _, rest = frag.partition("\n")
+    prev_t = THEMES[i - 1] if i > 0 else None
+    next_t = THEMES[i + 1] if i + 1 < len(THEMES) else None
+    nxt = '<section class="band tint"><div class="wrap next">'
+    nxt += f'<a href="{prev_t[0]}.html">← {prev_t[3]}</a>' if prev_t else '<a href="index.html">← All routes</a>'
+    nxt += f'<a href="{next_t[0]}.html">{next_t[3]} →</a>' if next_t else '<a href="plan.html">The plan →</a>'
+    nxt += "</div></section>"
+    headband = f'''<section class="band pagehead"><div class="wrap">{tile(t, link=False)}<div><h1>{head_title}</h1><p>{desc}</p></div></div></section>'''
+    return page(tid, f"{name} | Elementals", headband + rest + nxt, desc)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    shutil.copy(FRAG.parent / "site.css", OUT / "site.css")
+    (OUT / ".nojekyll").write_text("")
+    idx = (FRAG / "index.html").read_text().replace("{{TABLE}}", table())
+    (OUT / "index.html").write_text(page("index", "Elementals Recycling", idx, "Elementals Recycling turns Flanders' organic waste into solid carbon, clean hydrogen and fossil-free fertiliser."))
+    plan = (FRAG / "plan.html").read_text()
+    (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Costs, revenue, rollout and the pilot that proves the Elementals Recycling Facility."))
+    for i, t in enumerate(THEMES):
+        (OUT / f"{t[0]}.html").write_text(theme_page(i, t))
+    print("built", len(THEMES) + 2, "pages")
+
+
+main()
