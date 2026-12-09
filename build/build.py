@@ -23,12 +23,13 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("index#join", "Get involved")]
+    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("index#join", "Get involved"), ("index#support", "Donate")]
     links = []
     for href, label in items:
         on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
         h = "/" + ("" if href.startswith("index") else href) if "#" not in href else "/" + href.split("#",1)[0].replace("index","") + "#" + href.split("#",1)[1]
-        links.append(f'<a href="{h}"{on}>{label}</a>')
+        cls = ' class="donate"' if label == "Donate" else ""
+        links.append(f'<a href="{h}"{cls}{on}>{label}</a>')
     return f'''<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
 
 
@@ -49,6 +50,7 @@ FOOT = '''<footer class="band"><div class="wrap">
 <div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
 <div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
+<div><b>Support the work</b><a href="/#support">Donate to Elementals Recycling</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
 </div></footer>'''
 
