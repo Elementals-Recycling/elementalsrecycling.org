@@ -71,7 +71,7 @@ def fill(text):
         if k not in NUM:
             raise KeyError(f"unknown number {{{{{k}}}}}")
         return NUM[k]
-    return re.sub(r"\{\{([a-z0-9_]+)\}\}", sub, text)
+    return re.sub(r"\{\{([A-Za-z0-9_]+)\}\}", sub, text)
 
 
 def page(pid, title, body, desc):
