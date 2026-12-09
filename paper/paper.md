@@ -20,9 +20,9 @@ Municipal, agricultural, and industrial organic waste streams represent a signif
 
 The ERF's novelty lies not in inventing new unit processes, but in integrating mature and emerging technologies—anaerobic digestion, thermal plasma electrolysis, carbon black adsorption filtration, and membrane-based nutrient recovery—into a single facility capable of processing municipal sewage sludge alongside clean agricultural feedstocks without cross-contamination.
 
-Modeled at a nominal scale of 200,000 tonnes of wet waste per year, the facility requires an estimated €40 million to €88 million of capital depending on the site (Class 5 engineering projection) and generates about €15 million to €19 million in annual revenue at central prices. After operating costs and an 8% return on capital over 20 years it roughly breaks even at central prices, before subsidies and carbon credits; carbon black, hydrogen and electricity prices decide the outcome (Section 10). This 200,000-tonne metric serves purely as a standardized baseline to illustrate facility economics; the modular ERF architecture can be dynamically scaled up or down based on specific regional metabolic loads to optimize capital efficiency.
+Modelled at a standard scale of {{feed}} tonnes of wet waste per year, chosen as the most economical size for Flanders (Section 10), the facility requires an estimated {{capex_all_rng}} of capital depending on the site (Class 5 engineering projection) and earns about €{{port_R}}–{{rural_R}} million a year from its products at central prices. After operating costs and an 8% return on capital over 20 years it falls short by about €1–7 million a year at central prices when every form of support is switched off. Four ordinary levers (a modest gate fee for manure, a hydrogen price that shares the buyer's saved carbon permits, a renewable power contract and, at port sites, removal credits for stored CO₂) turn it into a profit of about {{lev_all_rng}} million a year with a pay-back of {{lev_pb_rng}} years (Section 10). Size is a regional setting; the modular architecture can be scaled up or down to match local feedstock.
 
-A carbon ledger that keeps permanent removal, avoided emissions and the facility's own emissions apart gives, for a port facility, about 26,000 tonnes of CO₂ permanently removed and 35,000 tonnes of CO₂e avoided per year, against about 9,000 tonnes emitted: a net benefit of about 53,000 tonnes CO₂e (range 30,000 to 70,000). These figures require validation through a full life-cycle assessment, planned as part of the phased pilot program described in Section 12.
+A carbon ledger that keeps permanent removal, avoided emissions and the facility's own emissions apart gives, for a port facility, about {{port_rem}} tonnes of CO₂ permanently removed and {{port_avo}} tonnes of CO₂e avoided per year, against about {{port_emi}} tonnes emitted: a net benefit of about {{port_net}} tonnes CO₂e (range {{port_net_rng}}). These figures require validation through a full life-cycle assessment, planned as part of the phased pilot program described in Section 12.
 
 Scaled across Flanders' estimated 8.44 million tonnes of annual organic waste, a network of strategically scaled facilities could address a meaningful share of the region's organic waste management and fertilizer import dependence. This paper presents the facility's process architecture, mass and carbon balances, capital, operating cost and revenue projections, a hub-and-spoke alternative, and a phased experimental rollout strategy to validate the core chemistry at pilot scale ahead of commercial deployment.
 
@@ -32,7 +32,7 @@ Scaled across Flanders' estimated 8.44 million tonnes of annual organic waste, a
 
 Human civilization is built upon a profound metabolic rift: we extract vast quantities of essential nutrients from rural soils, ship them to urban centers as food, and concentrate them as toxic liabilities in municipal sewage systems, while burning fossil fuels to synthesize replacement fertilizers. This linear, degenerative architecture is not an immutable physical law of food production; it is a fundamental system design flaw.
 
-For years, pioneering research from institutions like Ghent University, and specifically the Biorefine Cluster Europe, has laid the groundwork for correcting this flaw. They have proven that digestate is not a waste end product, but a profound reservoir of biobased fertilizers, recovered nitrogen, and clean water. The Elementals Recycling blueprint builds directly upon this scientific paradigm. It takes the foundational concepts of nutrient recovery championed by regional bioeconomy leaders and scales them through a 200,000-tonne Public-Private Partnership model.
+For years, pioneering research from institutions like Ghent University, and specifically the Biorefine Cluster Europe, has laid the groundwork for correcting this flaw. They have proven that digestate is not a waste end product, but a profound reservoir of biobased fertilizers, recovered nitrogen, and clean water. The Elementals Recycling blueprint builds directly upon this scientific paradigm. It takes the foundational concepts of nutrient recovery championed by regional bioeconomy leaders and scales them through a Public-Private Partnership model of facilities of about {{feed}} tonnes a year.
 
 This blueprint does not claim to invent plasma electrolysis, anaerobic digestion, or membrane nutrient recovery. Its novelty lies in the integration of these mature and emerging technologies into a single, unified, closed-loop regional architecture. Crucially, this blueprint introduces a novel thermochemical mechanism—continuous plasma electrolysis combined with carbon black adsorption—to overcome the final, most stubborn barrier to total circularity: the PFAS, microplastic, and heavy metal toxicity of municipal sludge.
 
@@ -44,7 +44,7 @@ The ERF is a new class of centralized industrial infrastructure, operating as a 
 
 To maintain regulatory compliance under VLAREMA—and critically, to avoid legally reclassifying clean agricultural feedstocks as toxic municipal waste—incoming waste streams are processed in structurally isolated, hydraulically independent containment zones using a modular four-digester configuration:
 
-- **The Clean Line (190,000 tonnes per year):** This track utilizes three large, modular digesters to process safe, non-toxic organics—including agricultural manure, crop residues, source-separated household organics, and homogeneous agro-industrial byproducts (e.g., spoiled harvest batches, vegetable processing rejects). The three-digester setup provides critical operational redundancy; if one unit is taken offline for maintenance, the remaining two maintain continuous biomethane production for the plasma torches.
+- **The Clean Line ({{clean_feed}} tonnes per year):** This track utilizes several large, modular digesters to process safe, non-toxic organics—including agricultural manure, crop residues, source-separated household organics, and homogeneous agro-industrial byproducts (e.g., spoiled harvest batches, vegetable processing rejects). The multi-digester setup provides critical operational redundancy; if one unit is taken offline for maintenance, the others maintain continuous biomethane production for the plasma torches.
 - **The Toxic Line (10,000 tonnes per year):** This track utilizes one smaller, physically isolated digester dedicated exclusively to concentrated municipal sewage sludge. To overcome the poor Carbon-to-Nitrogen ratio of pure sludge and prevent ammonia toxicity, the sludge is co-fed with low-grade structural greens (e.g., roadside grass clippings). The 10,000-tonne annual capacity reflects this combined biological ratio. If this digester requires maintenance, sludge tanker fleets are dynamically rerouted to the nearest active ERF in the regional network.
 
 <div class="flow">
@@ -67,9 +67,9 @@ Raw Organic Waste Input flows into Anaerobic Digestion, which splits into two st
 
 ### Mechanical Separation and the Nutrient Split
 
-Following a 30 to 40 day retention time, the 190,000 tonnes of digestate from The Clean Line undergo mechanical separation via screw press or centrifuge. This yields two distinct fractions engineered for specific nutrient recovery pathways:
+Following a 30 to 40 day retention time, the digestate from The Clean Line undergo mechanical separation via screw press or centrifuge. This yields two distinct fractions engineered for specific nutrient recovery pathways:
 
-- **The Solid Fraction (approx. 15 to 20% by mass):** About 30,000 tonnes a year at roughly 28% dry matter, rich in organic matter and structural phosphorus. Because Flanders has a phosphorus surplus, it is hygienised and composted into a soil improver for export to regions short of organic matter. Phosphorus recovery and hydrothermal carbonisation are options; pyrolysis to biochar (about 3,360 tonnes a year) is an optional add-on, no longer part of the base design (December 2026; see Section 3 and Section 10).
+- **The Solid Fraction (approx. 15 to 20% by mass):** About {{solids_t}} tonnes a year at roughly 28% dry matter, rich in organic matter and structural phosphorus. Because Flanders has a phosphorus surplus, it is hygienised and composted into a soil improver for export to regions short of organic matter. Phosphorus recovery and hydrothermal carbonisation are options; pyrolysis to biochar (about {{bc_t}} tonnes a year) is an optional add-on, no longer part of the base design (December 2026; see Section 3 and Section 10).
 - **The Liquid Fraction (approx. 80 to 85% by mass):** High in soluble ammonium and potassium, this is routed to the Ultrafiltration (UF) and Reverse Osmosis (RO) lines for concentration into potent liquid fertilizer.
 
 Both The Clean Line and The Toxic Line capture and pool their biomethane into a centralized chemical upgrading process, but their solid and liquid digestates remain permanently separated.
@@ -92,23 +92,29 @@ Operating at a continuous steady-state powered by the facility's renewable micro
 
 Crucially, no carbon dioxide is produced in this split. The extracted hydrogen flows forward into an adjacent synthesis loop, while the nanostructured carbon black functions as the primary operational currency for the facility's internal filtration requirements, soil remediation, and advanced material exports.
 
-By mass, this reaction splits methane into approximately 75% solid carbon and 25% hydrogen, translating to approximately 6,000 tonnes per year of carbon black and 2,000 tonnes per year of green hydrogen from the facility's 8,000 tonnes per year of methane throughput.
+By mass, this reaction splits methane into approximately 75% solid carbon and 25% hydrogen, translating to approximately {{carbon}} tonnes per year of carbon black and {{h2}} tonnes per year of green hydrogen from the facility's {{ch4}} tonnes per year of methane throughput.
+
+### How Much Gas Is in a Tonne of Waste?
+
+The first edition assumed about 100 m³ of biogas per tonne of feed. Real feedstocks differ by a factor of ten: liquid pig slurry gives roughly 11–36 m³ per tonne, cattle slurry 16–25, household food and garden waste about 120, and food waste about 220. The model now derives the yield from the feed mix ({{manure_pct}} manure, 45% crop residues and organics, 5% sludge), which gives about {{biogas_per_t}} m³ per tonne (range {{biogas_per_t_lo}}–{{biogas_per_t_hi}}) and {{ch4}} tonnes of methane at the standard size. Europe's largest manure biogas plant, Korskro in Denmark, confirms the order of magnitude: it processes about 708,000 tonnes a year, three quarters of it slurry, into about 37 million m³ of biogas, roughly 52 m³ per tonne. The correction lowered methane per tonne by about 29%, and every figure in this edition uses the lower value.
+
+The yield can be raised with known practice: collecting manure fresh, before it loses gas in barn pits (which also cuts methane emissions); delivering the fibre-rich solid fraction of separated slurry rather than its water; co-digesting energy-rich residues such as food waste, fats and glycerine, as Korskro does; mechanical, thermal or steam pretreatment of straw-rich manure and grass; longer retention with a covered after-digester; and stable temperature, trace elements and steady feeding. Together these can lift the yield towards the top of the range. The economics use the central value.
 
 ### The Parasitic Energy Load and the Heat Balance
 
-Splitting methane is endothermic: the reaction itself absorbs about 74.8 kJ per mole of methane, equivalent to roughly 5.2 kWh per kilogram of hydrogen. The plasma torches therefore draw a large, steady electrical load. At an assumed 12 kWh per kilogram of hydrogen (HiiROC states its process needs about one fifth of the electricity of water electrolysis), a facility producing 2,000 tonnes of hydrogen uses around 24 GWh of electricity a year for the split alone.
+Splitting methane is endothermic: the reaction itself absorbs about 74.8 kJ per mole of methane, equivalent to roughly 5.2 kWh per kilogram of hydrogen. The plasma torches therefore draw a large, steady electrical load. At an assumed 12 kWh per kilogram of hydrogen (HiiROC states its process needs about one fifth of the electricity of water electrolysis), a facility producing {{h2}} tonnes of hydrogen uses around {{plasma_gwh}} GWh of electricity a year for the split alone.
 
-The part of that electricity that is not stored in the products leaves the torches as high-temperature heat, which is recovered by heat exchangers. In the base design this heat has one job: warming the digester feed to a steady mesophilic (37°C) temperature and covering tank losses. The first edition also dried the solid digestate for pyrolysis; that dryer and the pyrolysis unit have been taken out of the base design (December 2026), because drying took about 18.6 of the 26.7 GWh of heat demand while biochar earned about €1.0 million a year.
+The part of that electricity that is not stored in the products leaves the torches as high-temperature heat, which is recovered by heat exchangers. In the base design this heat has one job: warming the digester feed to a steady mesophilic (37°C) temperature and covering tank losses. The first edition also dried the solid digestate for pyrolysis; that dryer and the pyrolysis unit have been taken out of the base design (December 2026), because drying would take more than twice as much heat as the digesters while biochar sales are small (Section 10).
 
 | Heat balance, GWh per year | Favourable | Central | Tough |
 |---|---|---|---|
-| Warming the digesters | 7.8 | 8.1 | 13.6 |
-| Recoverable plasma heat (60% of losses) | 11.8 | 8.2 | 5.8 |
-| **Balance over the year** | **+4.0** | **0.0** | **−7.8** |
+| Warming the digesters | {{heat_fav_dig}} | {{heat_cen_dig}} | {{heat_tough_dig}} |
+| Recoverable plasma heat (60% of losses) | {{heat_fav_pl}} | {{heat_cen_pl}} | {{heat_tough_pl}} |
+| **Balance over the year** | **{{heat_fav_bal}}** | **{{heat_cen_bal}}** | **{{heat_tough_bal}}** |
 
-<p class="note">Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55°C, 45 K temperature rise). Digester losses 20–30% on top of feed heating. Calculation: analysis/calc.py in the project repository.</p>
+<p class="note">Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55°C, 45 K temperature rise). Digester losses 20–30% on top of feed heating. Calculation: analysis/ledger.py in the project repository.</p>
 
-In the central case recovered plasma heat covers the digesters over the year, but winter demand exceeds the flat plasma heat by about 1.6 GWh; a small heat pump on the torch cooling water (about 0.5 GWh of electricity) or a heat buffer closes it. The tough case shows that the digesters should stay mesophilic. If the optional pyrolysis add-on is installed, the central case needs about 26.7 GWh of heat against about 15.7 GWh available (plasma heat plus burned pyrolysis gas), a gap of about 11 GWh: the earlier claim that waste heat completely eliminates external drying energy remains withdrawn. When a site produces ammonia, the exothermic Haber-Bosch loop adds heat, but a urea section consumes most of that heat again as steam.
+In the central case recovered plasma heat covers about {{heat_cover}} of the digesters' heat demand over the year. A heat pump on the torch cooling water closes the gap with about {{heatpump_gwh}} GWh of electricity, which is included in the power demand and the carbon ledger. The tough case shows that the digesters should stay mesophilic. If the optional pyrolysis add-on is installed, drying the solid digestate needs about {{bc_drying}} GWh of heat, leaving a gap of about {{bc_gap}} GWh after burning the pyrolysis gas: the earlier claim that waste heat completely eliminates external drying energy remains withdrawn. When a site produces ammonia, the exothermic Haber-Bosch loop adds heat, but a urea section consumes most of that heat again as steam.
 
 ## 4. The Carbon Black Adsorption Engine
 
@@ -117,6 +123,10 @@ Municipal sewage sludge contains the exact phosphorus and potassium that resourc
 1. **Liquid Digestate Filtration:** The liquid fraction of the toxic digestate passes through an internal carbon black filter bed, which binds heavy metals, PFAS, microplastics, and pharmaceutical complexes. This yields a pristine liquid stream safe for multi-stage membrane concentration.
 2. **Flue Gas Capture:** Building upon the high-temperature heavy metal volatilization principles demonstrated by the European DreiSATS project, heavily contaminated toxic solids are dried and incinerated off-site at a minimum of 1,000°C with a residence time exceeding 2 seconds to ensure complete PFAS mineralization. The flue gas must be cleaned of volatilized heavy metal vapors, furans and gaseous PFAS by conventional means. Carbon black cannot serve as a hot filter, because it would burn in hot, oxygen-containing exhaust; at most it could be used as an injected or fixed-bed adsorbent after the gas has been cooled, as with activated carbon today, and its lower surface area must be tested against activated carbon. (To be revised in the sludge analysis.)
 3. **Acid Wash Filtration:** The resulting incinerator ash is treated with a mild acid to dissolve the phosphorus, potassium, and heavy metals. This solution passes through a final carbon black filter that selectively binds the heavy metals, leaving a clean, nutrient-rich liquid solution ready for K-Struvite precipitation.
+
+### Can Plasma Carbon Black Be a Filter?
+
+Activated carbon works because it is full of micropores; carbon black as it leaves the torches consists of small solid spheres with far less internal surface. It can adsorb some pollutants from liquids at ambient temperature, but less per kilogram, and it cannot serve as a filter in hot, oxygen-containing gas, where it burns. It can be activated on site: heating it to about 850–900 °C in CO₂ or steam gasifies part of the carbon (C + CO₂ → 2 CO), opening pores and raising the surface area; studies of carbon black treated in CO₂ at 850 °C report such an increase. The plant has both ingredients, pure biogenic CO₂ and high-temperature heat, and the carbon monoxide can be burned for heat. The price is carbon: activation typically burns off a fifth to a half of the material, so it pays only where it replaces purchased activated carbon. Chemical activation with potassium hydroxide gives higher surface areas but needs chemicals and washing water. The ledger assumes 5% of all carbon is consumed inside the plant (range 0–15%). Phase 1 must compare plasma carbon black, as made and after CO₂ activation, with commercial activated carbon on real Flemish sludge liquids. If it falls short, the plant buys activated carbon and sells all of its carbon black; the business case does not depend on the internal filter.
 
 ### Regeneration and Vitrification
 
@@ -139,7 +149,7 @@ Once the waste streams are stripped of toxins, the ERF concentrates the material
 
 ### The Clean Water Loop
 
-The Reverse Osmosis step yields pure permeate water. A portion is re-channeled internally to maintain digester hydration balances, while the remainder is stored in large regional buffer ponds covered by floating solar arrays to block evaporative loss. These ponds can serve as a local water buffer for nearby farms in dry summers; the volumes available still have to be checked.
+The Reverse Osmosis step yields pure permeate water. A portion is re-channeled internally to maintain digester hydration balances, while the remainder is stored in large regional buffer ponds covered by floating solar arrays to block evaporative loss. These ponds form a regional water buffer for nearby farms in dry summers. Flanders needs one: together with Brussels it ranks fourth lowest of all OECD regions in water available per inhabitant, below Spain and Portugal, and in recent dry summers farmers in West Flanders, East Flanders and Antwerp were barred from pumping from rivers and ditches. One standard facility can release about {{water_m3}} m³ of clean water a year, enough to irrigate roughly {{water_ha}} hectares in a dry summer. A network of {{facilities}} facilities would hold about {{fl_water}} million m³ a year spread over the farming regions, enough for {{fl_water_ha}} hectares: a real regional resource in a drought, though not enough to secure water for all of Flemish agriculture.
 
 Furthermore, the floating solar panels benefit from the cooling effect of the water beneath them, operating at a higher electrical efficiency. Meanwhile, any residual suspended solids slowly precipitate to the bottom of the pond, where they are periodically recovered as an additional nutrient fraction.
 
@@ -162,17 +172,17 @@ Rather than forcing a rigid deployment model, the facility customizes its carbon
 
 ### Hydrogen Offtake Pathways
 
-The ERF does not need to convert its hydrogen into fertilizer. Each facility produces about 2,000 tonnes of hydrogen a year (5.5 tonnes a day), and the hydrogen can leave the plant at three levels of processing. Each additional step adds equipment, capital and value.
+The ERF does not need to convert its hydrogen into fertilizer. Each standard facility produces about {{h2}} tonnes of hydrogen a year ({{h2_day}} tonnes a day), and the hydrogen can leave the plant at three levels of processing. Each additional step adds equipment, capital and value.
 
 | Pathway | Extra equipment | Extra capital | Sales per year | Net per year | Value per kg H₂ |
 |---|---|---|---|---|---|
-| Hydrogen to pipeline | Compressor, connection | €0.5M to €1.5M | €6.0M to €10.0M | €5.3M to €9.3M | €3.00 to €5.00 |
-| Ammonia (11,260 t) | PSA nitrogen unit, Haber-Bosch loop | €8.1M to €12.6M | €6.2M to €8.4M | €4.2M to €6.4M | €3.10 to €4.20 |
-| Urea (19,860 t) | PSA, Haber-Bosch, urea reactor and granulator | €22.1M to €30.4M | €10.9M to €13.9M | €6.6M to €9.6M | €5.50 to €7.00 |
+| Hydrogen to pipeline | Compressor, connection | {{rt_pipe_capex}} | {{rt_pipe_rev}} | {{rt_pipe_net}} | {{rt_pipe_kg}} |
+| Ammonia ({{nh3}} t) | PSA nitrogen unit, Haber-Bosch loop | {{rt_nh3_capex}} | {{rt_nh3_rev}} | {{rt_nh3_net}} | {{rt_nh3_kg}} |
+| Urea ({{urea}} t) | PSA, Haber-Bosch, urea reactor and granulator | {{rt_urea_capex}} | {{rt_urea_rev}} | {{rt_urea_net}} | {{rt_urea_kg}} |
 
 <p class="note">Prices: hydrogen €3–5/kg, ammonia €550–750/t, urea €550–700/t (European urea traded at €605–745/t in early November 2026). Net equals sales minus extra electricity at €100/MWh, capital recovery at 10% a year and 3% maintenance; plasma electricity, shared by all pathways, is excluded. Extra capital uses the Section 7 estimates.</p>
 
-Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving €20–30 million of capital, about a third of the facility budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the facility's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertilizer.
+Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving {{urea_capex_save}} of capital, roughly a quarter of the facility budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the facility's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertilizer.
 
 The ERF is therefore designed modularly: every site shares the same core of digesters, gas cleaning and plasma splitting, and the hydrogen pathway is chosen per location. Port and industrial sites in Antwerp, Ghent, Rotterdam and the Belgian–Dutch border region feed existing hydrogen pipelines and send their CO₂ to permanent storage. Rural sites produce urea for surrounding farms or supply compressed hydrogen to nearby industry. Sites in industrial parks sell hydrogen over the fence to factories replacing natural gas. These pipelines largely exist already: Belgium has about 613 km of hydrogen pipelines around the ports of Antwerp and Ghent, built mainly by Air Liquide since the 1960s and connected to its cross-border network from northern France to Rotterdam. The Netherlands opened the first 32 km of its new national hydrogen network in Rotterdam in May 2026, and Fluxys is developing an open-access network in Belgium. Access terms for third-party producers on private networks must be negotiated per site.
 
@@ -190,7 +200,7 @@ Not all carbon is stored. Biogenic carbon leaves the facility as vitrification e
 
 ## 7. Fully Loaded Capital Economics
 
-To transition from conceptual mass balances to physical infrastructure, the capital expenditure (CAPEX) must reflect a fully loaded, 200,000-tonne greenfield facility. This includes the extensive civil engineering baseline, the biological digestion engines, and the modular, skid-mounted chemical synthesis architectures. These capital requirement metrics represent engineered projections based on currently available market information and technology baselines, subject to change upon final site-specific vendor scoping.
+To transition from conceptual mass balances to physical infrastructure, the capital expenditure (CAPEX) must reflect a fully loaded, {{feed}}-tonne greenfield facility. This includes the extensive civil engineering baseline, the biological digestion engines, and the modular, skid-mounted chemical synthesis architectures. These capital requirement metrics represent engineered projections based on currently available market information and technology baselines, subject to change upon final site-specific vendor scoping.
 
 Unlike legacy petrochemical mega-plants, the chemical upgrading loops are decentralized mini-plants explicitly designed to operate dynamically alongside a renewable microgrid. By incorporating the Battery Energy Storage System (BESS) directly into the facility's civil works budget, the ERF maintains a continuous, steady-state baseload that maximizes chemical yield and prolongs the lifespan of the synthesis machinery.
 
@@ -199,47 +209,47 @@ Unlike legacy petrochemical mega-plants, the chemical upgrading loops are decent
 | Infrastructure & Machinery Module | Operational Capacity / Scope | Estimated CAPEX |
 |---|---|---|
 | *Core, every site* | | |
-| Industrial Anaerobic Digesters (x4) | 200,000 tonnes per year wet waste | €18.0M to €24.0M |
-| Civil Works, Buffer Ponds & BESS | Site prep, ATEX piping, battery | €6.0M to €10.0M |
-| Mechanical Separation & Membrane Array | Decanters, UF, and RO water purification | €4.5M to €7.0M |
-| Biogas Conditioning & Upgrading Array | 2,300 Nm³/h purification & membrane upgrading | €2.5M to €4.5M |
-| HiiROC Thermal Plasma Electrolysis Array | 8,000 tonnes per year plasma electrolysis | €6.0M to €9.0M |
-| Grid Connection and Substation | ~6 MW high-voltage connection | €1.0M to €3.0M |
-| **Core subtotal** | | **€38.0M to €57.5M** |
+| Industrial Anaerobic Digesters | {{feed}} tonnes per year wet waste | {{cx_dig}} |
+| Civil Works, Buffer Ponds & BESS | Site prep, ATEX piping, battery | {{cx_civil}} |
+| Mechanical Separation & Membrane Array | Decanters, UF, and RO water purification | {{cx_sep}} |
+| Biogas Conditioning & Upgrading Array | {{upgrading_nm3h}} Nm³/h purification & membrane upgrading | {{cx_upg}} |
+| HiiROC Thermal Plasma Electrolysis Array | {{ch4}} tonnes per year of methane | {{cx_plasma}} |
+| Grid Connection and Substation | ~{{mw}} MW high-voltage connection | {{cx_grid}} |
+| **Core subtotal** | | **{{cx_core}}** |
 | *Hydrogen pathway, chosen per site* | | |
-| Hydrogen Compressor and Pipeline Connection | ~5.5 tonnes per day | €0.5M to €1.5M |
-| or: Pressure Swing Adsorption Unit | 28 tonnes per day nitrogen extraction | €0.9M to €1.6M |
-| + Modular Haber-Bosch Reactor | 34 tonnes per day ammonia synthesis | €7.2M to €11.0M |
-| + Urea Reactor and Granulator | 60 tonnes per day solid urea production | €14.0M to €17.8M |
+| Hydrogen Compressor and Pipeline Connection | ~{{h2_day}} tonnes per day | {{cx_pipe}} |
+| or: Pressure Swing Adsorption Unit | {{n2_day}} tonnes per day nitrogen extraction | {{cx_psa}} |
+| + Modular Haber-Bosch Reactor | {{nh3_day}} tonnes per day ammonia synthesis | {{cx_hb}} |
+| + Urea Reactor and Granulator | {{urea_day}} tonnes per day solid urea production | {{cx_urea}} |
 | *CO₂ pathway, chosen per site* | | |
-| CO₂ Drying, Compression, Liquefaction & Buffer | Port sites, for geological storage | €3.0M to €6.0M |
-| or: CO₂ Compression and Line to Greenhouses | Industrial parks | €1.0M to €2.0M |
-| **Port site (pipeline + CO₂ storage)** | | **€41.5M to €65.0M** |
-| **Rural site (urea, remaining CO₂ vented)** | | **€60.1M to €87.9M** |
-| **Industrial park (pipeline + CO₂ to greenhouses)** | | **€39.5M to €61.0M** |
+| CO₂ Drying, Compression, Liquefaction & Buffer | Port sites, for geological storage | {{cx_co2store}} |
+| or: CO₂ Compression and Line to Greenhouses | Industrial parks | {{cx_co2line}} |
+| **Port site (pipeline + CO₂ storage)** | | **{{port_capex_rng}}** |
+| **Rural site (urea, remaining CO₂ vented)** | | **{{rural_capex_rng}}** |
+| **Industrial park (pipeline + CO₂ to greenhouses)** | | **{{park_capex_rng}}** |
 
-<p class="note">*All CAPEX figures are Class 5 engineering projections based on scaled vendor estimates. The first edition's total of €61.0M to €89.3M combined the urea pathway with a €1.9M to €4.4M continuous pyrolysis unit; the pyrolysis unit has left the base design (December 2026) and a grid connection and CO₂ conditioning have been added. Final costs require vendor-specific quotes. The Haber-Bosch and urea synthesis train in particular is operating below the scale where industry cost curves are well established, which increases the uncertainty on those two line items relative to the rest of the table.</p>
+<p class="note">*All CAPEX figures are Class 5 engineering projections based on scaled vendor estimates. Each module is scaled from a 200,000-tonne reference with its own exponent: digesters, civil works and separation 0.75, gas upgrading 0.7, plasma 0.9 (modular torches give little economy of scale), grid connection 0.5, hydrogen pathways 0.6–0.7. The first edition's total of €61.0M to €89.3M combined the urea pathway with a €1.9M to €4.4M continuous pyrolysis unit; the pyrolysis unit has left the base design (December 2026) and a grid connection and CO₂ conditioning have been added. Final costs require vendor-specific quotes. The Haber-Bosch and urea synthesis train in particular is operating below the scale where industry cost curves are well established, which increases the uncertainty on those two line items relative to the rest of the table.</p>
 
 ## 8. The Carbon Ledger
 
 The ledger follows every tonne of carbon through the facility and books it in one of three boxes that are never mixed. **Removal** is carbon that plants took from the air and that is now stored for at least a century: solid carbon in durable uses and biogenic CO₂ sent to geological storage (and biochar in soil, where the optional pyrolysis add-on is used). **Avoided emissions** are fossil emissions that no longer happen because a product replaces a fossil one (grey hydrogen, oil-based carbon black, fossil urea) or because manure no longer emits methane in open storage. **Emissions** are what the facility itself causes: electricity, methane losses and transport. The net climate benefit is removal plus avoided minus emitted; only the removal box can ever back removal credits. Figures use GWP100 values from IPCC AR5 (methane = 28), as in EU and Belgian inventory reporting. All values are modelled, and must be measured and independently audited during the Phase 2 micro-pilot.
 
-### Single Facility Mass Balance (200,000 tonnes wet waste per year)
+### Single Facility Mass Balance ({{feed}} tonnes wet waste per year)
 
 | Metric | Value |
 |---|---|
-| Wet Organic Waste Input | 200,000 tonnes per year |
-| Biogas Yield (55% CH₄, 45% CO₂) | ~20,000,000 Nm³ per year |
-| Methane (CH₄) Mass | 8,000 tonnes per year |
-| Biogenic CO₂ in the biogas | ~17,800 tonnes per year |
-| Hydrogen (H₂) from Plasma | ~2,000 tonnes per year |
-| Carbon Black Generated | ~6,000 tonnes per year |
-| Solid Digestate (soil improver) | ~30,000 tonnes per year wet, ~28% dry matter |
-| Green Urea (urea sites only) | ~19,860 tonnes per year |
-| K-Struvite Produced | ~250 tonnes per year |
+| Wet Organic Waste Input | {{feed}} tonnes per year |
+| Biogas Yield (55% CH₄, 45% CO₂) | ~{{biogas_m3}} million Nm³ per year ({{biogas_per_t}} m³ per tonne) |
+| Methane (CH₄) Mass | {{ch4}} tonnes per year |
+| Biogenic CO₂ in the biogas | ~{{co2}} tonnes per year |
+| Hydrogen (H₂) from Plasma | ~{{h2}} tonnes per year |
+| Carbon Black Generated | ~{{carbon}} tonnes per year |
+| Solid Digestate (soil improver) | ~{{solids_t}} tonnes per year wet, ~28% dry matter |
+| Green Urea (urea sites only) | ~{{urea}} tonnes per year |
+| K-Struvite Produced | ~250 tonnes per year (from the 10,000 t sludge line) |
 | Vitrified Slag | ~1,500 tonnes per year |
 
-<p class="note">The first edition listed 13,200 tonnes of biochar by applying the 40% pyrolysis yield to wet digestate; the yield applies to dry matter, which gives about 3,360 tonnes (analysis/calc.py). Since December 2026 pyrolysis is an optional add-on rather than part of the base design. Urea is produced only at sites that choose the urea pathway (Section 6).</p>
+<p class="note">The first edition listed 13,200 tonnes of biochar by applying the 40% pyrolysis yield to wet digestate; the yield applies to dry matter, which at the current size gives about {{bc_t}} tonnes (analysis/economics.py). Since December 2026 pyrolysis is an optional add-on rather than part of the base design. Urea is produced only at sites that choose the urea pathway (Section 6).</p>
 
 ### The Ledger for One Port Facility
 
@@ -248,22 +258,22 @@ A port facility sends its hydrogen into a pipeline and its biogenic CO₂ to geo
 | Line | Basis | Central | Range |
 |---|---|---|---|
 | *Removal* | | | |
-| Carbon black in durable uses | 6,000 t C, 5% lost in internal filters, half sold into concrete, asphalt, soil and durable plastics | 10,400 | 9,300 to 11,000 |
-| Biogenic CO₂ to storage | 17,800 t CO₂, 90% stored after capture, conditioning and shipping | 16,000 | 15,100 to 16,900 |
-| **Total removal** | | **26,400** | **24,500 to 27,900** |
+| Carbon black in durable uses | {{carbon}} t C, 5% lost in internal filters, half sold into concrete, asphalt, soil and durable plastics | {{cb_dur}} | {{cb_dur_rng}} |
+| Biogenic CO₂ to storage | {{co2}} t CO₂, 90% stored after capture, conditioning and shipping | {{ccs}} | {{ccs_rng}} |
+| **Total removal** | | **{{port_rem}}** | **{{port_rem_rng}}** |
 | *Avoided* | | | |
-| Hydrogen replacing grey hydrogen | 2,000 t at 11 kg CO₂e per kg (IEA: 10 to 12) | 22,100 | 20,100 to 24,100 |
-| Carbon black replacing furnace black | Other half of sold carbon at 3.3 t CO₂ per t | 9,400 | 4,800 to 12,000 |
-| Manure methane | 100,000 t manure, 1.4 kg CH₄ per t no longer emitted in storage | 3,900 | 1,100 to 7,600 |
-| **Total avoided** | | **35,400** | **26,100 to 43,700** |
+| Hydrogen replacing grey hydrogen | {{h2}} t at 11 kg CO₂e per kg (IEA: 10 to 12) | {{av_h2}} | {{av_h2_rng}} |
+| Carbon black replacing furnace black | Other half of sold carbon at 3.3 t CO₂ per t | {{av_cb}} | {{av_cb_rng}} |
+| Manure methane | {{manure_t}} t manure, 1.4 kg CH₄ per t no longer emitted in storage | {{av_ch4}} | {{av_ch4_rng}} |
+| **Total avoided** | | **{{port_avo}}** | **{{port_avo_rng}}** |
 | *Emitted* | | | |
-| Electricity | 41 GWh at 150 g CO₂e/kWh (0 to 300) | 6,100 | 0 to 13,900 |
-| Methane losses | 1% of methane (0.5 to 2.5%) | 2,200 | 1,100 to 5,600 |
-| Trucking | 200,000 t over 25 km | 400 | 300 to 700 |
-| **Total emitted** | | **8,800** | **1,400 to 20,200** |
-| **Net climate benefit** | | **53,100** | **30,300 to 70,200** |
+| Electricity | {{port_gwh}} GWh at 150 g CO₂e/kWh (0 to 300) | {{em_el}} | {{em_el_rng}} |
+| Methane losses | 1% of methane (0.5 to 2.5%) | {{em_ch4}} | {{em_ch4_rng}} |
+| Trucking | {{feed}} t over {{haul_km}} km average haul | {{em_truck}} | {{em_truck_rng}} |
+| **Total emitted** | | **{{port_emi}}** | **{{port_emi_rng}}** |
+| **Net climate benefit** | | **{{port_net}}** | **{{port_net_rng}}** |
 
-<p class="note">Electricity: plasma torches 24 GWh (12 kWh/kg H₂), hydrogen compression 6 GWh, CO₂ conditioning 2 GWh, other plant loads about 8 GWh (biogas upgrading ~4.4, UF/RO ~1.3, pumps, mixers, separation and buildings; range 6 to 11), winter heat-pump top-up 0.5 GWh. The solid digestate is not booked as removal. Carbon black is booked either as removal (durable uses) or as avoided furnace black (tyres and rubber, which are usually burned at end of life), never both; the split changes the box but hardly the total of about 20,000 t. No approved removal methodology yet exists for plasma carbon black; stored biogenic CO₂ (BioCCS) and biochar are covered by the EU Carbon Removal Certification Framework methodologies adopted in February 2026 (Delegated Regulation (EU) 2026/285) and by voluntary standards. Vitrification exhaust is biogenic carbon that is simply not stored, and is therefore not booked as removal. Calculation: analysis/ledger.py.</p>
+<p class="note">Electricity: plasma torches {{plasma_gwh}} GWh (12 kWh/kg H₂), hydrogen compression {{compress_gwh}} GWh, CO₂ conditioning {{co2cond_gwh}} GWh, other plant loads about {{other_gwh}} GWh (biogas upgrading, UF/RO, pumps, mixers, separation and buildings), heat pump {{heatpump_gwh}} GWh. The solid digestate is not booked as removal. Carbon black is booked either as removal (durable uses) or as avoided furnace black (tyres and rubber, which are usually burned at end of life), never both; the split changes the box but hardly the total of about {{cb_total}} t. No approved removal methodology yet exists for plasma carbon black; stored biogenic CO₂ (BioCCS) and biochar are covered by the EU Carbon Removal Certification Framework methodologies adopted in February 2026 (Delegated Regulation (EU) 2026/285) and by voluntary standards. Vitrification exhaust is biogenic carbon that is simply not stored, and is therefore not booked as removal. Calculation: analysis/ledger.py.</p>
 
 ### Site Types
 
@@ -271,28 +281,28 @@ The hydrogen and CO₂ pathways chosen per site (Section 6) change the ledger. U
 
 | Site type | Removal | Avoided | Emitted | Net |
 |---|---|---|---|---|
-| Port: hydrogen pipeline + CO₂ storage | 26,400 | 35,400 | 8,800 | **53,100** |
-| Rural: urea, remaining CO₂ vented | 10,400 | 43,300 | 8,900 | **44,800** |
-| Industrial park: hydrogen sold, CO₂ to greenhouses | 10,400 | 35,400 | 8,500 | **37,400** |
+| Port: hydrogen pipeline + CO₂ storage | {{port_rem}} | {{port_avo}} | {{port_emi}} | **{{port_net}}** |
+| Rural: urea, remaining CO₂ vented | {{rural_rem}} | {{rural_avo}} | {{rural_emi}} | **{{rural_net}}** |
+| Industrial park: hydrogen sold, CO₂ to greenhouses | {{park_rem}} | {{park_avo}} | {{park_emi}} | **{{park_net}}** |
 
 ### Split Rather Than Burn: the Climate Side
 
-A conventional biogas plant that burns its 8,000 tonnes of methane for heat replaces natural gas and avoids about 24,100 tonnes of CO₂ a year. Splitting the same methane removes or avoids about 37,400 tonnes after plasma and compression electricity on the Belgian grid, and about 41,900 tonnes on renewable power: roughly 55 to 75% more climate benefit from the same gas.
+A conventional biogas plant that burns {{ch4}} tonnes of methane for heat replaces natural gas and avoids about {{burn}} tonnes of CO₂ a year. Splitting the same methane removes or avoids about {{split_grid}} tonnes after plasma and compression electricity on the Belgian grid, and about {{split_ren}} tonnes on renewable power: roughly {{split_pct}} more climate benefit from the same gas.
 
 ### The Regional Blueprint: Flanders Integration
 
 | Metric | Value |
 |---|---|
 | Total Organic Waste in Flanders | ~8.44 million tonnes per year (order of magnitude; not yet traced to a published source) |
-| ERFs Required (at 200k base scale) | ~42 (fewer with scaled-up nodes) |
+| ERFs required (at the {{feed}}-tonne standard size) | ~{{facilities}} (more, smaller plants where feedstock is sparse) |
 | Assumed site mix | 30% port, 40% rural, 30% industrial park |
-| Permanent removal | ~0.6 million tonnes CO₂ per year (0.6 to 0.7) |
-| Avoided emissions | ~1.6 million tonnes CO₂e per year (1.2 to 2.1) |
-| Facility emissions | ~0.4 million tonnes CO₂e per year (0.1 to 0.8) |
-| **Net climate benefit** | **~1.9 million tonnes CO₂e per year (0.9 to 2.7)** |
-| Share of Flemish Region emissions (66.4 Mt, 2024) | ~3% (2.8%; 1.4 to 4.1%) |
+| Permanent removal | ~{{fl_rem}} million tonnes CO₂ per year ({{fl_rem_rng}}) |
+| Avoided emissions | ~{{fl_avo}} million tonnes CO₂e per year ({{fl_avo_rng}}) |
+| Facility emissions | ~{{fl_emi}} million tonnes CO₂e per year ({{fl_emi_rng}}) |
+| **Net climate benefit** | **~{{fl_net}} million tonnes CO₂e per year ({{fl_net_rng}})** |
+| Share of Flemish Region emissions (66.4 Mt, 2024) | {{fl_share_round}} ({{fl_share}}; {{fl_share_rng}}) |
 
-<p class="note">The first edition stated about 90,000 tonnes CO₂e per facility and 3.78 million tonnes for Flanders (5.8%). That figure was not derived line by line, counted urea as carbon storage, used a biochar tonnage four times too high (biochar has since left the base design), and did not subtract the facility's own emissions; it is withdrawn and replaced by the ledger above. Not yet counted: enhanced rock weathering (field-measured rates are far below the theoretical maximum), mineral fertiliser replaced by recovered nutrients, and nitrous oxide from storage and fields. These will be added with the nitrogen analysis and the formal Life-Cycle Assessment (Research Priorities, Item 4).</p>
+<p class="note">Version 1.3 lowered the regional figure from about 3% to about 2% because the biogas yield was corrected from about 100 to {{biogas_per_t}} m³ per tonne (Section 3); facility size does not change the regional total. The first edition stated about 90,000 tonnes CO₂e per facility and 3.78 million tonnes for Flanders (5.8%). That figure was not derived line by line, counted urea as carbon storage, used a biochar tonnage four times too high (biochar has since left the base design), and did not subtract the facility's own emissions; it is withdrawn and replaced by the ledger above. Not yet counted: enhanced rock weathering (field-measured rates are far below the theoretical maximum), mineral fertiliser replaced by recovered nutrients, and nitrous oxide from storage and fields. These will be added with the nitrogen analysis and the formal Life-Cycle Assessment (Research Priorities, Item 4).</p>
 
 ### Global Consolidated Carbon Mitigation
 
@@ -326,7 +336,7 @@ The economic engine of the ERF is anchored in a diversified revenue model operat
 
 Municipalities and wastewater utilities currently face intense regulatory costs to dispose of toxic sludge cake. The ERF charges a municipal processing fee to handle these liabilities. The agricultural side operates on a nutrient exchange. The first edition assumed the ERF takes manure at zero cost, sparing farmers their current processing fees, with farmers receiving a discount on the outgoing bio-based fertilizers. The feedstock price is now a setting in the model (see Feedstock Price below), because whether the plant can take manure for free, needs a gate fee, or could one day pay for it is one of the main economic questions.
 
-The product revenue comes from hydrogen or green urea, carbon black, sludge fees and smaller nutrient and aggregate streams. Their prices, above all carbon black and hydrogen, decide whether a facility is profitable; the operating cost model below shows that at central prices a facility roughly breaks even.
+The product revenue comes from hydrogen or green urea, carbon black, sludge fees and smaller nutrient and aggregate streams. Their prices, above all carbon black and hydrogen, decide whether a facility is profitable; the operating cost model below shows that at central prices and with all support switched off a facility falls a little short of an 8% return, and How to Make It Pay shows the levers that close the gap.
 
 ### Why Split Rather Than Burn: The Value of a Tonne of Methane
 
@@ -340,25 +350,25 @@ Conventional biogas plants burn their gas for heat, generate electricity in a co
 | **Split: hydrogen + carbon black, after electricity** | **€1,192** | **€1,662** | **€1,250** |
 | Split, with removal credits at €100/t CO₂ on durable carbon | €1,323 | €1,793 | €1,381 |
 
-<p class="note">Hydrogen valued at €3/kg (gas €40) and €5/kg (gas €80); carbon black at €950/t, or €400/t in the low-grade case; plasma electricity 12 kWh/kg H₂ at €90–100/MWh; biomethane certificate €15/MWh; methane 15.4 MWh/t (HHV) for gas sales and 13.9 MWh/t (LHV) for CHP at 40% electrical and 45% thermal efficiency, heat sold at €20/MWh. Per facility (8,000 t methane), splitting earns €9.5M (gas €40) to €13.3M (gas €80) against €6.8M to €11.7M for biomethane.</p>
+<p class="note">Hydrogen valued at €3/kg (gas €40) and €5/kg (gas €80); carbon black at €950/t, or €400/t in the low-grade case; plasma electricity 12 kWh/kg H₂ at €90–100/MWh; biomethane certificate €15/MWh; methane 15.4 MWh/t (HHV) for gas sales and 13.9 MWh/t (LHV) for CHP at 40% electrical and 45% thermal efficiency, heat sold at €20/MWh. Per standard facility ({{ch4}} t methane) at gas €80, splitting earns about {{fac_split}} against {{fac_biomethane}} for biomethane and {{fac_heat}} for heat.</p>
 
 Splitting earns the most in both price scenarios, by 40% over biomethane when gas is cheap and by about 14% when gas is expensive, and it roughly doubles the value of burning biogas for heat at normal gas prices. The decisive variable is the price of the carbon: if plasma carbon black sells only as a low-grade filler at about €400 per tonne, splitting merely matches burning for heat and falls behind biomethane. Proving carbon black quality and finding buyers is therefore a first-order commercial priority alongside the adsorption tests of Phase 1. Removal credits for solid carbon placed in durable uses (about half of sales, net of the 5% used in the plant's own filters) would add about €131 per tonne of methane at €100 per tonne of CO₂; no methodology exists for them yet, and they are excluded from the revenue projection. A further caution: manure-derived biomethane sold with its certificates into transport-fuel markets averaged about €103/MWh in 2025 against a TTF gas price of €37.7/MWh (ACER, Danish, Dutch and German markets), equal to about €1,590 per tonne of methane. Where biomethane can reach those markets, selling it earns more than splitting it at central prices; splitting is then justified by keeping the carbon solid, not by revenue alone.
 
-### Excess Carbon Black Upgrading
+### Carbon Black: Uses and Upgrading
 
-While the carbon black is primarily used internally as a filtration engine, the facility generates a substantial surplus. This elemental carbon can be upgraded into conductive additives for electric vehicle batteries. At battery-grade specifications, this material could command roughly €5,000 to €11,000 per tonne depending on purity—a meaningful future upside, though realizing it requires dedicated purification equipment and a supplier qualification process (typically 12 to 24 months) that this blueprint defers to a later operating phase once the base facility is running and commodity-grade sales are established.
+Carbon black is a family of grades. Tyre and rubber grades (about €950 per tonne for N550) are the largest market today, but tyres are mostly burned at the end of their life, so that carbon counts only as avoided furnace black. Concrete and cement products, asphalt, durable plastics, pipes and cables, and conductive materials (antistatic packaging, conductive concrete, electromagnetic shielding) keep the carbon out of the air and count as removal; inks and toners, activated carbon and metallurgy do not. Volume is the hard problem: splitting methane yields three kilograms of carbon per kilogram of hydrogen, so a full Flemish network would make about {{fl_carbon}} tonnes a year, and at global hydrogen scale the carbon would exceed all of today's carbon materials outside steel. Only construction materials can absorb that much, and they are also the uses that store the carbon. The plan is therefore to start with tyre and rubber grades, build concrete and asphalt outlets in parallel, use some activated carbon in the plant itself (Section 4), and test higher grades as upside. The carbon can be upgraded into conductive additives for electric vehicle batteries. At battery-grade specifications, this material could command roughly €5,000 to €11,000 per tonne depending on purity—a meaningful future upside, though realizing it requires dedicated purification equipment and a supplier qualification process (typically 12 to 24 months) that this blueprint defers to a later operating phase once the base facility is running and commodity-grade sales are established.
 
-### Estimated Annual Revenue Projection (200,000-Tonne Facility)
+### Estimated Annual Revenue Projection ({{feed}}-Tonne Facility)
 
 | Revenue Stream (rural urea site, central prices) | Annual Volume | Estimated Value |
 |---|---|---|
-| Toxic Line Municipal Processing Fees | 10,000 tonnes at €100 | €1.0M |
-| Green Urea Sales | 20,000 tonnes at €620 | €12.4M |
-| Carbon Black Sales | 5,700 tonnes at €950 | €5.4M |
-| K-Struvite, Liquid Fertilizer & Aggregate | Variable | €0.5M |
-| **Total Estimated Annual Revenue** | | **€19.3M** |
+| Toxic Line Municipal Processing Fees | 10,000 tonnes at €100 | €{{rural_rev_sludge}}M |
+| Green Urea Sales | {{urea}} tonnes at €620 | €{{rural_rev_urea}}M |
+| Carbon Black Sales | {{carbon_sold}} tonnes at €950 | €{{rural_rev_cb}}M |
+| K-Struvite, Liquid Fertilizer & Aggregate | Variable | €{{rural_rev_minor}}M |
+| **Total Estimated Annual Revenue** | | **€{{rural_R}}M** |
 
-<p class="note">Urea at €620/t (European urea traded at €605–745/t in early November 2026); carbon black at €950/t (N550 averaged about €0.93/kg FOB in Europe in Q1 2026), net of the 5% consumed as filtration media inside the facility. Sites that feed a hydrogen pipeline sell about 2,000 t of hydrogen (€8.0M at €4/kg) instead of urea, for total revenue of about €14.9M (port) or €15.3M (industrial park, including CO₂ sold to greenhouses). The first edition listed €18.2M, with urea at €500/t, biochar at €1.0M and 6,000 t of carbon black sold. Battery-grade conductive carbon black is a separate market with different specifications. Carbon credits and subsidies are not included.</p>
+<p class="note">Urea at €620/t (European urea traded at €605–745/t in early November 2026); carbon black at €950/t (N550 averaged about €0.93/kg FOB in Europe in Q1 2026), net of the 5% consumed as filtration media inside the facility. Sites that feed a hydrogen pipeline sell about {{h2}} t of hydrogen (€{{port_rev_h2}}M at €4/kg) instead of urea, for total revenue of about €{{port_R}}M (port) or €{{park_R}}M (industrial park, including CO₂ sold to greenhouses). The first edition listed €18.2M, with urea at €500/t, biochar at €1.0M and 6,000 t of carbon black sold. Battery-grade conductive carbon black is a separate market with different specifications. Carbon credits and subsidies are not included.</p>
 
 ### Operating Costs and Profitability
 
@@ -366,22 +376,22 @@ The first edition gave no operating costs. The model (analysis/economics.py) now
 
 | € million per year, central case | Port: pipeline + CO₂ storage | Rural: urea | Industrial park |
 |---|---|---|---|
-| Revenue | 14.9 | 19.3 | 15.3 |
-| Electricity (€100/MWh all-in) | 4.1 | 4.2 | 3.9 |
-| Staff (35 FTE, 24/7 shifts) | 2.8 | 2.8 | 2.8 |
-| Maintenance 3%, insurance and overheads 1% of capital | 2.1 | 3.0 | 2.0 |
-| Membranes, chemicals, plasma consumables, laboratory | 0.8 | 0.8 | 0.8 |
-| CO₂ transport and storage (€125/t) | 2.2 | – | – |
-| Solid digestate export, sludge-solids incineration | 0.8 | 0.8 | 0.8 |
-| **Cash margin (EBITDA)** | **2.1** | **7.8** | **5.0** |
-| Capital charge (8%, 20 years) | 5.4 | 7.5 | 5.1 |
-| **Profit after capital charge** | **−3.3** | **+0.2** | **−0.1** |
-| Simple pay-back | 25 years | 9.5 years | 10 years |
-| Low case / high case profit | −15.7 / +6.8 | −11.8 / +9.0 | −12.3 / +9.7 |
+| Revenue | {{port_R}} | {{rural_R}} | {{park_R}} |
+| Electricity (€100/MWh all-in) | {{port_cost_el}} | {{rural_cost_el}} | {{park_cost_el}} |
+| Staff ({{staff}} FTE, 24/7 shifts) | {{port_cost_staff}} | {{rural_cost_staff}} | {{park_cost_staff}} |
+| Maintenance 3%, insurance and overheads 1% of capital | {{port_cost_maint}} | {{rural_cost_maint}} | {{park_cost_maint}} |
+| Membranes, chemicals, plasma consumables, laboratory | {{port_cost_cons}} | {{rural_cost_cons}} | {{park_cost_cons}} |
+| CO₂ transport and storage (€125/t) | {{port_cost_ccs}} | – | – |
+| Solid digestate export, sludge-solids incineration | {{port_cost_out}} | {{rural_cost_out}} | {{park_cost_out}} |
+| **Cash margin (EBITDA)** | **{{port_ebitda}}** | **{{rural_ebitda}}** | **{{park_ebitda}}** |
+| Capital charge (8%, 20 years) | {{port_capch}} | {{rural_capch}} | {{park_capch}} |
+| **Profit after capital charge** | **{{port_profit}}** | **{{rural_profit}}** | **{{park_profit}}** |
+| Simple pay-back | {{port_payback}} years | {{rural_payback}} years | {{park_payback}} years |
+| Low case / high case profit | {{port_low}} / {{port_high}} | {{rural_low}} / {{rural_high}} | {{park_low}} / {{park_high}} |
 
-<p class="note">Low case: hydrogen €3/kg, carbon black €400/t, urea €550/t, electricity €130/MWh, top of the capital range, 45 staff, maintenance 4%. High case: €5.5/kg, €1,200/t, €700/t, €75/MWh (renewable PPA), bottom of the capital range, 28 staff, 2.5%. CO₂ transport and storage in the North Sea is estimated at €100–150/t (Table.Media, February 2026). Before tax and without subsidies.</p>
+<p class="note">Low case: hydrogen €3/kg, carbon black €400/t, urea €550/t, electricity €130/MWh, top of the capital range, more staff, maintenance 4%, low biogas yield. High case: €5.5/kg, €1,200/t, €700/t, €75/MWh (renewable PPA), bottom of the capital range, fewer staff, 2.5%, high biogas yield. CO₂ transport and storage in the North Sea is estimated at €100–150/t (Table.Media, February 2026). Before tax and without subsidies. The farmers' trucking to the plant is not a plant cost; it is shown in the size analysis below.</p>
 
-At central prices rural and industrial-park facilities earn back their capital with an 8% return and nothing to spare; port facilities lose money because storing CO₂ costs about €2.2 million a year without earning anything unless removal credits are sold. The range is wide: in the low case every site type loses €12–16 million a year, in the high case each earns €7–10 million. The swing factors are the hydrogen and carbon black prices (each worth about €5 million a year between low and high), then electricity (about €2 million). A gate fee from farmers changes the picture: at €15 per tonne of clean-line feed, below the €19–23 per tonne that separating pig slurry costs today (Wageningen research), profit rises by about €2.9 million a year and pay-back for rural and park sites falls to 6–7 years.
+At central prices and with every form of support switched off, no site type quite earns its 8% return: rural and industrial-park sites fall short by about €1–2 million a year, and port sites by about €{{port_loss}} million, because storing CO₂ costs about €{{port_cost_ccs}} million a year without earning anything unless removal credits are sold. The range is wide: in the low case every site type loses {{low_loss_rng}} million a year, in the high case each earns {{high_gain_rng}} million. The swing factors are the hydrogen and carbon black prices, then the biogas yield and electricity. A gate fee from farmers changes the picture: at €15 per tonne of clean-line feed, below the €19–23 per tonne that separating pig slurry costs today (Wageningen research), profit rises by about €{{gate15}} million a year and pay-back for rural and park sites falls to about 7 years.
 
 ### How to Make It Pay
 
@@ -389,21 +399,21 @@ The central case already includes an 8% return on capital, and it switches every
 
 | Lever | Port | Rural | Industrial park |
 |---|---|---|---|
-| Central case, no support | −3.3 | +0.2 | −0.1 |
-| Gate fee €15/t on clean feed | +2.9 | +2.9 | +2.9 |
-| Hydrogen €4.70/kg (buyer shares its saved EU carbon permits, ~9 kg CO₂/kg) | +1.4 | – | +1.4 |
-| Power €80/MWh via a wind or solar contract | +0.8 | +0.8 | +0.8 |
-| BioCCS removal credits €200/t | +2.7 | – | – |
-| **All four levers** | **+4.5 (pay-back 5.4 yr)** | **+3.9 (6.5 yr)** | **+4.9 (5.0 yr)** |
-| … plus solid-carbon credits at €135/t, once a methodology exists | +5.8 | +5.1 | +6.1 |
+| Central case, no support | {{port_profit}} | {{rural_profit}} | {{park_profit}} |
+| Gate fee €15/t on clean feed | {{port_lev_gate}} | {{rural_lev_gate}} | {{park_lev_gate}} |
+| Hydrogen €4.70/kg (buyer shares its saved EU carbon permits, ~9 kg CO₂/kg) | {{port_lev_h2}} | – | {{park_lev_h2}} |
+| Power €80/MWh via a wind or solar contract | {{port_lev_power}} | {{rural_lev_power}} | {{park_lev_power}} |
+| BioCCS removal credits €200/t | {{port_lev_ccs}} | – | – |
+| **All four levers** | **{{port_lev_all}} (pay-back {{port_lev_pb}} yr)** | **{{rural_lev_all}} ({{rural_lev_pb}} yr)** | **{{park_lev_all}} ({{park_lev_pb}} yr)** |
+| … plus solid-carbon credits at €135/t, once a methodology exists | {{port_lev_sc}} | {{rural_lev_sc}} | {{park_lev_sc}} |
 
-The single largest sensitivity is the carbon black price: each €100 per tonne is worth about €0.6 million a year. A further, unproven upside is battery-grade conductive carbon at roughly €5,000–11,000 per tonne: every 500 tonnes sold that way instead of at commodity grade would add about €2–5 million a year before purification costs, although the battery market absorbs far smaller volumes than tyres and qualification takes 12–24 months. Subsidies (EU Innovation Fund, Flemish support, the Belgian biomethane premium) would come on top.
+The single largest sensitivity is the carbon black price: each €100 per tonne is worth about €{{cb_price_lever}} million a year. A further, unproven upside is battery-grade conductive carbon at roughly €5,000–11,000 per tonne: every 500 tonnes sold that way instead of at commodity grade would add about €2–5 million a year before purification costs, although the battery market absorbs far smaller volumes than tyres and qualification takes 12–24 months. Subsidies (EU Innovation Fund, Flemish support, the Belgian biomethane premium) would come on top.
 
-Seen per tonne of CO₂ removed, a port facility sells about €565 of products for every tonne it removes, and the products cover about 82% of all costs, capital included. The remaining gap before credits and gate fees is about €125 per tonne removed, or about €190 if the plant's own emissions are first subtracted from the removal. Direct air capture suppliers report needing about $670 per tonne just to break even (CDR.fyi and OPIS durable CDR pricing survey, 2025), because they sell nothing else. About 10,400 of the 26,400 tonnes removed is carbon in concrete and asphalt, which cannot yet earn credits.
+Seen per tonne of CO₂ removed, a port facility sells about {{per_t_rev}} of products for every tonne it removes, and the products cover about {{per_t_share}} of all costs, capital included. The remaining gap before credits and gate fees is about {{per_t_gap}} per tonne removed, or about {{per_t_gap_net}} if the plant's own emissions are first subtracted from the removal. Direct air capture suppliers report needing about $670 per tonne just to break even (CDR.fyi and OPIS durable CDR pricing survey, 2025), because they sell nothing else. About {{cb_dur}} of the {{port_rem}} tonnes removed is carbon in concrete and asphalt, which cannot yet earn credits.
 
 ### Power Supply
 
-A facility draws about 41 GWh a year, roughly 5 MW continuously: plasma torches 24 GWh, hydrogen compression 6 GWh (pipeline sites), urea synthesis about 9 GWh (urea sites, replacing compression), CO₂ conditioning 2 GWh (port sites), other plant loads about 8 GWh (built up from biogas upgrading about 4.4, membrane filtration about 1.3, and pumps, mixers, separation and buildings; this replaces the earlier 7 GWh placeholder) and a winter heat-pump top-up of about 0.5 GWh. Covering this with on-site solar would need roughly 43 MW of panels, about 40 hectares, so the realistic supply is a high-voltage grid connection (now in the capital list) with a power purchase agreement for new wind or solar capacity, rooftop and floating solar for part of the daytime load, and flexibility: a few hours of gas storage lets the torches follow power prices, which swung by €111/MWh within the average day in Belgium in 2025 (Electricity Maps). Contracted renewable power counts in the carbon ledger only if it is additional.
+A standard facility draws about {{port_gwh}} GWh a year, roughly {{mw}} MW continuously: plasma torches {{plasma_gwh}} GWh, hydrogen compression {{compress_gwh}} GWh (pipeline sites; urea synthesis instead at urea sites), CO₂ conditioning {{co2cond_gwh}} GWh (port sites), other plant loads about {{other_gwh}} GWh (biogas upgrading, membrane filtration, pumps, mixers, separation and buildings) and a heat pump of about {{heatpump_gwh}} GWh. Covering this with on-site solar would need roughly 65 MW of panels, about 60 hectares, so the realistic supply is a high-voltage grid connection (in the capital list) with a power purchase agreement for new wind or solar capacity, rooftop and floating solar for part of the daytime load, and flexibility: a few hours of gas storage lets the torches follow power prices, which swung by €111/MWh within the average day in Belgium in 2025 (Electricity Maps). Contracted renewable power counts in the carbon ledger only if it is additional.
 
 ### The Carbon Credit Layer
 
@@ -411,15 +421,15 @@ Carbon credits are kept out of the base case and added as a separate layer. Only
 
 | Stream | Tonnes per year | Creditable? | Price used (low / central / high, €/t CO₂) |
 |---|---|---|---|
-| Biogenic CO₂ to geological storage (port sites) | ~15,700 net of conditioning electricity | Yes: EU CRCF BioCCS methodology (Delegated Regulation (EU) 2026/285); CO₂ sent to utilisation earns no permanent removal units | 100 / 200 / 350 |
-| Solid carbon in durable uses | ~10,400 | No approved methodology yet | 0 / 0 / 135 |
-| Biochar (optional add-on only) | ~3,700 | Yes: CRCF and voluntary standards | ~135 |
-| Hydrogen, carbon black, urea replacing fossil products | 32,000–39,000 | No (already counted in EU ETS / CBAM) | – |
-| Manure methane avoided | ~3,900 | No (national inventory; would double count) | – |
+| Biogenic CO₂ to geological storage (port sites) | ~{{ccs_credit_base}} net of conditioning electricity | Yes: EU CRCF BioCCS methodology (Delegated Regulation (EU) 2026/285); CO₂ sent to utilisation earns no permanent removal units | 100 / 200 / 350 |
+| Solid carbon in durable uses | ~{{cb_dur}} | No approved methodology yet | 0 / 0 / 135 |
+| Biochar (optional add-on only) | ~{{bc_removal}} | Yes: CRCF and voluntary standards | ~135 |
+| Hydrogen, carbon black, urea replacing fossil products | ~45,000–56,000 | No (already counted in EU ETS / CBAM) | – |
+| Manure methane avoided | ~{{av_ch4}} | No (national inventory; would double count) | – |
 
 <p class="note">Indicative BioCCS credit prices €210–390/t (Senken, 2026); biochar about €135/t (Puro.earth index, August 2026). Offtake contracts for engineered removals fell from 24 million credits in January–August 2025 to 6 million in the same months of 2026, mainly because BioCCS demand fell (Argus Media, September 2026). EU allowance price about €81/t (OPIS, November 2026). Verification, registry fees and buffer contributions are deducted at €0.1M plus 10% of credit revenue.</p>
 
-At €200 per tonne, BioCCS credits add about €2.7 million a year net to a port facility. That covers the cost of storage, cuts its pay-back from 25 to 11 years and, with a €15 gate fee, gives a profit of about €2.3 million a year after the capital charge. Rural and industrial-park sites earn no credits in the central case. If a methodology for solid carbon in durable uses appears at biochar-like prices, every site would gain about €1.2 million a year. Because the removal market is thin and dominated by a few buyers, credits are treated as upside, not as the basis of the business case.
+At €200 per tonne, BioCCS credits add about €{{port_cred}} million a year net to a port facility. That covers the cost of storage, cuts its pay-back from {{port_payback}} to {{port_cred_pb}} years and, with a €15 gate fee, gives a profit of {{port_gate_cred_profit}} million euros a year after the capital charge. Rural and industrial-park sites earn no credits in the central case. If a methodology for solid carbon in durable uses appears at biochar-like prices, every site would gain about €{{solid_c_credit}} million a year. Because the removal market is thin and dominated by a few buyers, credits are treated as upside, not as the basis of the business case.
 
 ### Feedstock Price
 
@@ -427,22 +437,34 @@ The feedstock price is a setting: negative values are gate fees paid by farmers,
 
 | € per tonne of feed | Low | Central | High |
 |---|---|---|---|
-| Port: pipeline + CO₂ storage | −83 | −17 | +36 |
-| Port, with removal credits | −76 | −3 | +70 |
-| Rural: urea | −62 | +1 | +47 |
-| Industrial park | −65 | −1 | +51 |
+| Port: pipeline + CO₂ storage | {{port_maxf_low}} | {{port_maxf_central}} | {{port_maxf_high}} |
+| Port, with removal credits | {{port_maxfc_low}} | {{port_maxfc_central}} | {{port_maxfc_high}} |
+| Rural: urea | {{rural_maxf_low}} | {{rural_maxf_central}} | {{rural_maxf_high}} |
+| Industrial park | {{park_maxf_low}} | {{park_maxf_central}} | {{park_maxf_high}} |
 
-At central prices a facility can take manure for free but cannot pay for it. Paying farmers for their waste, as collectors now pay for sorted plastic, becomes possible only with high carbon black and hydrogen prices, or with removal credits for solid carbon.
+At central prices a facility needs a small gate fee rather than taking manure for free: a few euros per tonne at rural and park sites, more at port sites without credits. Farmers in Flanders already pay more than that to process surplus manure. Paying farmers for their waste, as collectors now pay for sorted plastic, becomes possible only with high carbon black and hydrogen prices ({{maxf_high_rng}} per tonne in the high case), or with removal credits for solid carbon.
 
 ### Facility Size
 
-Facility size is now a regional setting rather than a fixed 200,000 tonnes. Plant cost per tonne falls with size (capital scaled with exponent 0.75, plasma 0.9, staff 0.5), while the haul radius grows with the square root of capacity. With Flanders' dense feedstock (8.44 Mt over 13,625 km², of which about 40% is assumed available to a new plant), trucking stays cheap: plant cost falls from about €115 per tonne at 60,000 t to €91 at 200,000 t, €82 at 400,000 t and €74 at 800,000 t, while trucking rises only from €4.4 to €8.0 per tonne. Cost alone therefore does not cap the size; truck traffic (about 30 truckloads per working day at 200,000 t, 119 at 800,000 t), permits, competition with existing digesters and concentration risk do. The recommended range for dense regions is 200,000–400,000 t. A single plant in Antwerp for all of Flanders would need about 1,250 truckloads per working day, cost some €116 million a year in transport and emit about 57,000 t of CO₂ from trucks.
+The machines have to be paid for, so size matters. Larger plants are cheaper per tonne, but manure is mostly water and every extra tonne has to be trucked from further away. The model scales each module with its own exponent (Section 7), staff with the square root of size, and trucking at €2.5 per tonne plus €0.15 per tonne-km over a haul radius that grows with the square root of capacity, assuming 250 t of collectable feedstock per km² a year and 20% of the tonnage trucked back out.
+
+| Feed per year | Methane | Capital | Profit, no support | Profit, four levers | Trucking per t | Truckloads per working day |
+|---|---|---|---|---|---|---|
+| 100,000 t | {{sz_100k_ch4}} t | €{{sz_100k_capex}}M | {{sz_100k_base}} | {{sz_100k_lev}} | €{{sz_100k_trk}} | {{sz_100k_trucks}} |
+| 200,000 t | {{sz_200k_ch4}} t | €{{sz_200k_capex}}M | {{sz_200k_base}} | {{sz_200k_lev}} | €{{sz_200k_trk}} | {{sz_200k_trucks}} |
+| **400,000 t (standard)** | **{{sz_400k_ch4}} t** | **€{{sz_400k_capex}}M** | **{{sz_400k_base}}** | **{{sz_400k_lev}}** | **€{{sz_400k_trk}}** | **{{sz_400k_trucks}}** |
+| 600,000 t | {{sz_600k_ch4}} t | €{{sz_600k_capex}}M | {{sz_600k_base}} | {{sz_600k_lev}} | €{{sz_600k_trk}} | {{sz_600k_trucks}} |
+| 800,000 t | {{sz_800k_ch4}} t | €{{sz_800k_capex}}M | {{sz_800k_base}} | {{sz_800k_lev}} | €{{sz_800k_trk}} | {{sz_800k_trucks}} |
+
+<p class="note">Port site, central prices, € million per year after an 8% return on capital. Four levers as in How to Make It Pay. Trucking is paid by farmers today and is shown here because it limits size, not as a plant cost.</p>
+
+Small plants do not pay: below about 200,000 tonnes the fixed costs eat the margin even with all four levers. In Flanders feedstock is dense enough that trucking stays cheap as plants grow, so profit with the levers keeps rising with size, but more slowly beyond about 400,000 tonnes, while truck traffic, collection area, permits and concentration risk keep growing. The standard facility is therefore {{feed}} tonnes a year, with an average haul of about {{haul_km}} km and about {{trucks_day}} truckloads a working day. Europe's largest manure biogas plant, Korskro in Denmark, already handles about 700,000 tonnes a year from some 100 farmers within 25 km, so the size is proven for digestion. Larger plants make sense where feedstock is very dense, smaller ones where it is sparse or as spokes of a hub. A single plant in Antwerp for all of Flanders would need about {{giant_trucks}} truckloads per working day, cost some €{{giant_meur}} million a year in transport and emit about {{giant_co2}} t of CO₂ from trucks.
 
 ### Hub-and-Spoke: Move Gas, Not Manure
 
-An alternative layout was explored. Local digesters of around 60,000 t (new, or existing biogas plants retrofitted) upgrade their biogas and inject biomethane into the gas grid; a central plasma hub in the Port of Antwerp withdraws the same quantity against green-gas certificates and splits it next to the existing hydrogen pipelines and the planned CO₂ network. The Flemish regulator has issued guarantees of origin for green gas since 2020, and Belgium's first direct injection into the Fluxys high-pressure network took place in 2025. A hub splitting 100,000 t of methane a year would be fed by about 42 spokes, produce about 25,000 t of hydrogen and 75,000 t of carbon, need about 48 MW of power and cost about €100 million.
+An alternative layout was explored. Local digesters of around 60,000 t (new, or existing biogas plants retrofitted) upgrade their biogas and inject biomethane into the gas grid; a central plasma hub in the Port of Antwerp withdraws the same quantity against green-gas certificates and splits it next to the existing hydrogen pipelines and the planned CO₂ network. The Flemish regulator has issued guarantees of origin for green gas since 2020, and Belgium's first direct injection into the Fluxys high-pressure network took place in 2025. A hub splitting 100,000 t of methane a year would be fed by about {{hub_spokes}} spokes, produce about 25,000 t of hydrogen and 75,000 t of carbon, need about 48 MW of power and cost about €100 million.
 
-At central prices splitting earns about €85 per MWh of biomethane after electricity, against about €62/MWh to produce biomethane and move it through the grid (EU average production cost 2025: €61/MWh, ACER; Ifri puts the European average at €75–80/MWh) and about €13/MWh for the hub's own capital and running costs: a thin chain margin of about €9/MWh. The decisive risk is the certificate market. Manure biomethane with its certificates fetched about €103/MWh in transport-fuel markets in 2025; if spokes can sell there, the hub cannot match that price unless hydrogen or carbon prices are high. Further trade-offs: the biogenic CO₂ is separated at the spokes in small quantities and is vented unless liquefied and delivered to Antwerp, so the stored-CO₂ removal is lost; under mass balance the carbon at the hub physically derives from grid gas, which supports avoided-emission claims but is unlikely to support removal credits for the solid carbon; distribution grids saturate in summer and may need reverse-flow compression into the transmission grid (ENTSOG); and many small upgraders mean many sources of methane slip. The gains are no long-distance manure haulage, local digestate handling under local nutrient rules, faster deployment through existing plants, and scale where it matters: one plasma plant, one power connection, one carbon-black logistics site and direct access to hydrogen pipelines. Hub-and-spoke is presented as an explored option; the stand-alone facility remains the base design.
+At central prices splitting earns about {{hub_split}} per MWh of biomethane after electricity, against about {{hub_spoke}}/MWh to produce biomethane and move it through the grid (EU average production cost 2025: €61/MWh, ACER; Ifri puts the European average at €75–80/MWh) and about {{hub_cost}}/MWh for the hub's own capital and running costs: a thin chain margin of about {{hub_margin}}/MWh. The decisive risk is the certificate market. Manure biomethane with its certificates fetched about €103/MWh in transport-fuel markets in 2025; if spokes can sell there, the hub cannot match that price unless hydrogen or carbon prices are high. Further trade-offs: the biogenic CO₂ is separated at the spokes in small quantities and is vented unless liquefied and delivered to Antwerp, so the stored-CO₂ removal is lost; under mass balance the carbon at the hub physically derives from grid gas, which supports avoided-emission claims but is unlikely to support removal credits for the solid carbon; distribution grids saturate in summer and may need reverse-flow compression into the transmission grid (ENTSOG); and many small upgraders mean many sources of methane slip. The gains are no long-distance manure haulage, local digestate handling under local nutrient rules, faster deployment through existing plants, and scale where it matters: one plasma plant, one power connection, one carbon-black logistics site and direct access to hydrogen pipelines. Hub-and-spoke is presented as an explored option; the stand-alone facility remains the base design.
 
 ### Retrofitting Existing Biogas Plants
 
@@ -450,11 +472,11 @@ Flanders has dozens of agricultural and food-industry digesters that burn biogas
 
 ### The Optional Biochar Add-On
 
-Pyrolysis of the solid digestate remains available as a bolt-on. In the central case it would yield about 3,360 t of biochar (€1.0M at €300/t) and about 3,700 t of removal credits (about €0.5M at €135/t), avoid about €0.3M of soil-improver export, and cost a pyrolysis unit and belt dryer (about €5.4M), electricity for a heat pump to close the 11 GWh heat gap, maintenance and staff. Net of its capital charge it earns about €0.2 million a year (range −€1.0M to +€1.5M): worth adding where removal credit prices are higher, where solar drying is available, or where the solids cannot be exported.
+Pyrolysis of the solid digestate remains available as a bolt-on. At the standard size and in the central case it would yield about {{bc_t}} t of biochar (€{{bc_sales}}M at €300/t) and about {{bc_removal}} t of removal credits (about €{{bc_credits}}M at €135/t), avoid part of the soil-improver export, and cost a pyrolysis unit and belt dryer (about €{{bc_capex}}M), electricity for a heat pump to close a heat gap of about {{bc_gap}} GWh, maintenance and staff. Net of its capital charge it earns about {{bc_net}} million euros a year (range {{bc_net_rng}} million): a modest gain at the larger size, worth adding where removal credit prices are higher, where solar drying is available, or where the solids cannot be exported, but not part of the base design.
 
 ## 11. Logistical Geography: The Flemish Deployment Model
 
-Scaling to the processing capacity required for Flanders' estimated 8.44 million tonnes of organic waste demands localized sizing and waterway integration. The network will not consist of 42 identical footprints. Larger ERFs of up to about 400,000 tonnes will serve regions with dense feedstock (Section 10, Facility Size), or the network can be organised as hub-and-spoke around a port hub. Standard 200,000-tonne ERFs will serve medium-size cities. Rural, agriculture-heavy regions will host Ag-skewed ERFs featuring maximum bio-track capacities with minimal toxic sludge infrastructure.
+Scaling to the processing capacity required for Flanders' estimated 8.44 million tonnes of organic waste demands localized sizing and waterway integration. At the {{feed}}-tonne standard size that is about {{facilities}} facilities, but the network will not consist of identical footprints. Larger ERFs will serve regions with dense feedstock, or the network can be organised as hub-and-spoke around a port hub fed by existing biogas plants (Section 10). Smaller ERFs will serve areas with sparse feedstock. Rural, agriculture-heavy regions will host Ag-skewed ERFs featuring maximum bio-track capacities with minimal toxic sludge infrastructure.
 
 - **The Canal and Port Imperative:** Road transport is impractical for the export of bulk Green Urea and carbon black and for any import of crushed basalt rock dust. ERFs should therefore be zoned within existing port infrastructure or along the primary inland waterway backbone like the Albert Canal. Where the optional Enhanced Rock Weathering route is used, the facility can establish long-term bulk procurement contracts with existing European basalt quarries (for example, the Eifel region in Germany), leveraging the extensive Rhine-Meuse-Scheldt canal network to guarantee low-emission, uninterrupted mineral delivery.
 - **Ammonia-Powered Barges:** Because the ERFs inherently produce clean, green ammonia as the immediate precursor to urea, the logistics network can decarbonize its own transport. Inland barges running on the facility's own green ammonia will reduce the Scope 3 emissions of regional waste and fertilizer transport.

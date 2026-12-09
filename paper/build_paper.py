@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Builds the Elementals Recycling Blueprint PDF from paper.md + paper.css.
 Usage: python3 build_paper.py [output.pdf]"""
-import sys, pathlib, markdown
+import sys, pathlib, json, re, subprocess, markdown
 from weasyprint import HTML
 
 HERE = pathlib.Path(__file__).resolve().parent
-VERSION = "Version 1.3 draft, December 2026"
+VERSION = "Version 1.4 draft, December 2026"
 
-md = (HERE / "paper.md").read_text()
+subprocess.run([sys.executable, str(HERE.parent / "analysis" / "numbers.py")], check=True, stdout=subprocess.DEVNULL)
+NUM = json.loads((HERE.parent / "analysis" / "numbers.json").read_text())
+md = re.sub(r"\{\{([A-Za-z0-9_]+)\}\}", lambda m: str(NUM[m.group(1)]), (HERE / "paper.md").read_text())
 body = markdown.markdown(md, extensions=["tables", "md_in_html", "sane_lists"])
 # version string goes right after the cover so the cover stays on page 1
 body = body.replace('<div class="abstract">', f'<p class="version">{VERSION}</p><div class="abstract">', 1)
