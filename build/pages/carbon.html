@@ -1,40 +1,80 @@
-Biogenic carbon, locked into a solid instead of the atmosphere.
+Carbon black: the solid carbon that keeps biogenic CO₂ out of the air, and pays most of the bills.
 <section class="band"><div class="wrap two">
 <div>
 <h2>Carbon you can hold in your hand</h2>
-<p style="margin-top:14px">The carbon in biomethane came from plants that pulled CO₂ out of the air. Burn that biomethane and the carbon goes back up. Split it in plasma and the carbon stays behind as a fine black powder: nanostructured carbon black.</p>
-<p>Each facility makes about 6,000 tonnes of it a year. As CO₂, that much carbon would weigh about 22,000 tonnes.</p>
-<h3 style="margin-top:22px">Three jobs for one material</h3>
-<ol class="steps b">
-<li><b>Filter</b>Inside the plant it is the adsorption engine that cleans biogas and sewage sludge streams.</li>
-<li><b>Product</b>The surplus is sold as commodity carbon black, priced at about €950 per tonne (N550 grade, Q1 2026).</li>
-<li><b>Upgrade</b>Later, purified to battery-grade conductive carbon for EV batteries, worth about €5,000 to €11,000 per tonne after a 12 to 24 month qualification.</li>
-</ol>
+<p style="margin-top:14px">The carbon in biomethane came from plants that pulled CO₂ out of the air. Burn that biomethane and the carbon goes back up. Split it in plasma and the carbon stays behind as a fine black powder: carbon black, the same material that makes tyres black and strong.</p>
+<p>A standard facility makes about {{carbon}} tonnes a year. Burned, that much carbon would become about {{carbon_co2}} tonnes of CO₂. Kept solid, it is the product that pays most of the plant's bills and the part of the carbon that stays out of the air.</p>
+<p>Conventional carbon black is made by partly burning heavy oil, and every tonne releases several tonnes of CO₂. Carbon black from biomethane needs no fossil feedstock at all.</p>
 </div>
 <div>
 <div class="facts" style="margin-top:0">
-<div class="fact b"><strong>6,000 t</strong><p>solid carbon per facility per year.</p><small>Blueprint, Section 8</small></div>
-<div class="fact b"><strong>22,000 t</strong><p>CO₂ that this carbon would form if it were burned (6,000 × 44 ÷ 12).</p><small>Stoichiometry</small></div>
-<div class="fact"><strong>~20,000 t</strong><p>CO₂e a year in the ledger: about 10,400 t stored in durable uses and 9,400 t avoided where it replaces oil-based carbon black.</p><small><a href="/ledger">Carbon ledger</a>, central case</small></div>
-<div class="fact b"><strong>75%</strong><p>of the mass of methane is carbon; the rest is hydrogen.</p><small>Blueprint, Section 3</small></div>
+<div class="fact b"><strong>{{carbon}} t</strong><p>solid carbon per facility per year; about {{carbon_sold}} t sold after the plant's own filter use.</p><small>analysis/ledger.py</small></div>
+<div class="fact b"><strong>{{carbon_co2}} t</strong><p>CO₂ that this carbon would form if it were burned (× 44 ÷ 12).</p><small>Stoichiometry</small></div>
+<div class="fact"><strong>~{{cb_total}} t</strong><p>CO₂e a year in the ledger: about {{cb_dur}} t stored in durable uses and {{av_cb}} t avoided where it replaces oil-based carbon black.</p><small><a href="/ledger">Carbon ledger</a>, central case</small></div>
+<div class="fact"><strong>€{{cb_price_lever}}M</strong><p>a year more profit for every €100 a tonne the carbon fetches. No other price matters as much.</p><small><a href="/economics#levers">Economics</a></small></div>
 </div>
-<p style="margin-top:20px">Conventional carbon black is made by partially burning oil. Every tonne made from biomethane is a tonne that does not need a fossil feedstock at all.</p>
 </div>
 </div></section>
-<section class="band" id="buyers"><div class="wrap">
-<h2>Who would buy the carbon?</h2>
-<p style="margin-top:14px">The price of the carbon decides the business case: at about €950 a tonne splitting beats burning, at €400 it only ties. And where the carbon ends up decides how it is counted. So the first commercial question is not "can we make it?" but "who will use it, for what, at what price?"</p>
+
+<section class="band tint" id="uses"><div class="wrap">
+<h2>What carbon black can be used for</h2>
+<p style="margin-top:14px">Carbon black is not one product but a family of grades. Its value runs from a few hundred euros a tonne as a filler to thousands as battery material. Where it ends up also decides how the <a href="/ledger">carbon ledger</a> counts it: carbon that is never burned is stored (removal); carbon that replaces oil-based black but is burned at the end of its life only avoids emissions.</p>
 <div class="scroll"><table class="stack" style="margin-top:16px">
-<thead><tr><th>Use</th><th>What buyers need</th><th>How the ledger counts it</th></tr></thead>
+<thead><tr><th>Use</th><th>What it does there</th><th>Value</th><th>Carbon kept out of the air?</th></tr></thead>
 <tbody>
-<tr><td><b>Tyres and rubber goods</b>, by far the largest use</td><td>A steady grade close to N550 or N330, low ash and sulphur, and a long product qualification</td><td>Avoided fossil carbon black: most tyres are burned at the end of their life</td></tr>
-<tr><td><b>Plastics, pipes and cables</b> (masterbatch)</td><td>Colour, UV protection, clean and consistent powder</td><td>Removal only where the product is not incinerated at end of life</td></tr>
-<tr><td><b>Asphalt</b></td><td>Binder modification; large volumes at a lower price</td><td>Removal: the carbon stays in the road and in recycled asphalt</td></tr>
-<tr><td><b>Concrete and cement products</b></td><td>Small doses per tonne, very large total market; strength or conductivity</td><td>Removal: the carbon is locked in the concrete</td></tr>
-<tr><td><b>Inks, coatings, toners</b></td><td>Fine, very pure grades</td><td>Avoided</td></tr>
-<tr><td><b>Battery conductive carbon</b> (later)</td><td>Very high purity; 12–24 months of qualification</td><td>Avoided; worth €5,000–11,000 a tonne</td></tr>
+<tr><td><b>Tyres and rubber goods</b></td><td>Reinforcement: makes rubber strong and wear-resistant. By far the largest market today.</td><td>About €950 a tonne for N550-type grades</td><td>Avoided only: most tyres are burned at the end of their life</td></tr>
+<tr><td><b>Concrete and cement products</b></td><td>A small dose per tonne of concrete adds strength or electrical conductivity. Construction is the only sector large enough to absorb hundreds of millions of tonnes.</td><td>Lower than tyres; volume is the point</td><td>Yes: locked in the concrete for centuries</td></tr>
+<tr><td><b>Asphalt</b></td><td>Modifies the binder for longer-lasting roads.</td><td>Lower than tyres</td><td>Yes: stays in the road and in recycled asphalt</td></tr>
+<tr><td><b>Plastics, pipes and cables</b></td><td>Black colour and UV protection (masterbatch).</td><td>Similar to tyres</td><td>Only where the product is not incinerated</td></tr>
+<tr><td><b>Conductive and shielding materials</b></td><td>Antistatic packaging, conductive concrete for de-icing or grounding, electromagnetic shielding.</td><td>Higher, small volumes</td><td>Mostly yes</td></tr>
+<tr><td><b>Inks, coatings, toners</b></td><td>Pigment.</td><td>Higher for fine, pure grades</td><td>Avoided only</td></tr>
+<tr><td><b>Battery conductive additive</b></td><td>Makes lithium-ion electrodes conduct. Needs very high purity and 12–24 months of qualification.</td><td>Roughly €5,000–11,000 a tonne</td><td>Avoided only</td></tr>
+<tr><td><b>Graphite for battery anodes</b></td><td>Carbon from methane splitting can be turned into graphite by heating it to very high temperatures. Still being developed.</td><td>High</td><td>Avoided only</td></tr>
+<tr><td><b>Activated carbon for water and gas cleaning</b></td><td>After activation (below), it can adsorb pollutants, including inside our own plant.</td><td>High</td><td>No: spent carbon is regenerated or burned</td></tr>
+<tr><td><b>Steel and metallurgy</b></td><td>Carbon added to steel or used to reduce ores.</td><td>Medium</td><td>No: it turns into CO₂. Not a use we would choose.</td></tr>
 </tbody></table></div>
-<div class="two" style="margin-top:24px">
+<p class="src" style="margin-top:10px">Value bands are indicative; plasma carbon black from biomethane has yet to prove which grades it can match.</p>
+<div class="two" style="margin-top:26px">
+<div>
+<h3>The honest problem: volume</h3>
+<p style="margin-top:8px">Splitting methane makes three kilograms of carbon for every kilogram of hydrogen. If all the world's hydrogen were made this way, the world would need a market for about 210 million tonnes of solid carbon a year, more than all of today's carbon materials together, outside steel. A full Flemish network would make about {{fl_carbon}} tonnes a year. Tyres and batteries can take part of that; only construction materials can take it all, and they are also the uses that keep the carbon out of the air.</p>
+</div>
+<div class="panel">
+<h3>So the plan is</h3>
+<ul style="padding-left:20px;margin-top:8px">
+<li>Start with tyre and rubber grades, the best-paying large market.</li>
+<li>Build the concrete and asphalt outlets in parallel: they absorb volume and count as removal.</li>
+<li>Test battery grades as the high-value upside.</li>
+<li>Use some carbon, activated, as filter material in the plant itself.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="filters"><div class="wrap two">
+<div>
+<h2>Can it be a filter? Yes, but not as it comes</h2>
+<p style="margin-top:14px">Activated carbon, the material in water and air filters, works because it is full of tiny pores: a gram can have the inner surface of a few tennis courts. Carbon black as it comes out of the torches is made of tiny solid spheres with far less inner surface. It can still adsorb some pollutants from liquids at room temperature, but much less per kilogram.</p>
+<p>It also cannot be used as a filter in hot exhaust gas. Carbon burns in hot gas that contains oxygen, so in an incinerator it could only be used after the gas has been cooled, the way activated carbon is used today.</p>
+<h3 style="margin-top:22px">How to activate it</h3>
+<ol class="steps b">
+<li><b>Physical activation with CO₂ or steam</b>The carbon is heated to about 850–900 °C in CO₂ or steam. Part of the carbon reacts away (C + CO₂ → 2 CO), which opens up pores and raises the surface area. Research on carbon black treated in CO₂ at 850 °C found that its surface area increased.</li>
+<li><b>Our plant has both ingredients</b>Pure biogenic CO₂ from the gas cleaning, and high-temperature heat from the plasma torches. The carbon monoxide that comes off can be burned for heat or used.</li>
+<li><b>The price</b>Activation burns off part of the carbon, often a fifth to a half, so less is left to sell or store. That only pays where the filter replaces bought activated carbon.</li>
+<li><b>Chemical activation</b>Mixing with potassium hydroxide before heating gives the highest surface areas, but uses chemicals and washing water.</li>
+</ol>
+</div>
+<div class="honest"><h3>What the pilot has to show</h3><ul>
+<li>How well plasma carbon black, as made and after CO₂ activation, removes metals, PFAS, microplastics and medicines from real Flemish sludge liquids, compared with commercial activated carbon.</li>
+<li>How much carbon is lost in activation and in regeneration of spent filters. The ledger assumes 5% of all carbon is lost inside the plant (0–15%).</li>
+<li>If plasma carbon does not perform well enough, the plant buys activated carbon and sells all its carbon black. The business case does not depend on the filter.</li>
+</ul></div>
+</div></section>
+
+<section class="band tint" id="buyers"><div class="wrap">
+<h2>Who would buy the carbon?</h2>
+<p style="margin-top:14px">The first commercial question is not "can we make it?" but "who will use it, for what, at what price?"</p>
+<div class="two" style="margin-top:16px">
 <div>
 <h3>What we would ask carbon black users</h3>
 <ul style="padding-left:20px;margin-top:8px">
@@ -46,16 +86,24 @@ Biogenic carbon, locked into a solid instead of the atmosphere.
 </ul>
 </div>
 <div class="panel">
-<h3>One facility, one network</h3>
-<p style="margin-top:10px">One facility sells about 5,700 t a year. A network of 42 would make about 240,000 t, a real share of the European market, which was worth about $5.3 billion in 2025. Concrete and asphalt are the outlets that both absorb large volumes and keep the carbon out of the air. If you work with carbon black, we would like to <a href="mailto:danny@elementalsrecycling.org?subject=Carbon%20black">hear from you</a>.</p>
+<h3>Talk to us</h3>
+<p style="margin-top:10px">If you make tyres, rubber goods, plastics, asphalt, concrete or battery materials, we would like to <a href="mailto:danny@elementalsrecycling.org?subject=Carbon%20black">hear from you</a>. The European carbon black market was worth about $5.3 billion in 2025.</p>
 </div>
 </div>
 </div></section>
-<section class="band tint"><div class="wrap">
+
+<section class="band"><div class="wrap">
 <div class="honest"><h3>What still needs proving</h3><ul>
-<li>Carbon only counts as stored if it is never burned. Carbon black in asphalt, concrete or soil stays put; most tyres are eventually burned for energy. So the ledger counts carbon sold into durable uses as removal, and carbon sold into tyres and rubber only as avoided fossil carbon black, never both. No approved removal methodology exists yet for this kind of carbon.</li>
-<li>Carbon black used as a filter is regenerated by heat and finally vitrified above 1,200 °C. Any carbon that oxidises there becomes CO₂ again. The ledger assumes 5% is lost this way (up to 15%); the pilot must measure it.</li>
-<li>The revenue line assumes all 6,000 t are sold. How much the internal filters consume will be measured in the pilot.</li>
+<li>Which grades plasma carbon black from biomethane can match, and at what price. Siloxanes and sulphur in biogas must be removed well enough to keep the carbon clean.</li>
+<li>Carbon only counts as stored if it is never burned. The ledger counts carbon sold into durable uses as removal, and carbon sold into tyres and rubber only as avoided fossil carbon black, never both. No approved removal methodology exists yet for this kind of carbon.</li>
+<li>Carbon black used as a filter is regenerated by heat and finally vitrified above 1,200 °C. Any carbon that oxidises there becomes CO₂ again.</li>
 </ul></div>
-<div class="src" style="margin-top:24px"><b>Sources</b><ol><li>Elementals Recycling Blueprint, July 2026, Sections 3, 8 and 10.</li><li>N550 carbon black about €0.93/kg FOB in Europe, Q1 2026: Procurement Resource.</li><li>European carbon black market USD 5.31 billion in 2025: Mordor Intelligence.</li></ol></div>
+<div class="src" style="margin-top:24px"><b>Sources</b><ol>
+<li>Elementals Recycling Blueprint, revised draft December 2026; analysis/ledger.py and analysis/economics.py.</li>
+<li>N550 carbon black about €0.93/kg FOB in Europe, Q1 2026: Procurement Resource. European carbon black market USD 5.31 billion in 2025: Mordor Intelligence.</li>
+<li>Methane pyrolysis carbon markets: ~210 Mt of carbon if all hydrogen were made this way; building materials the only large enough non-metallurgical sink; metallurgical carbon becomes CO₂. MRS Bulletin (2021), doi.org/10.1557/s43577-021-00118-z. Carbon in concrete: "Sequestration of solid carbon in concrete", eScholarship (University of California).</li>
+<li>CleanTechnica, "Methane thermolysis has a carbon market problem", 29 August 2026.</li>
+<li>CO₂ activation of carbon black at 850 °C raises its specific surface area: Zhou et al., RSC Advances 14 (2024) 15656.</li>
+<li>Battery-grade conductive carbon €5,000–11,000/t: Elementals Recycling Blueprint, Section 10.</li>
+</ol></div>
 </div></section>

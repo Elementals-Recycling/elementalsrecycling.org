@@ -1,24 +1,24 @@
-<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>The plan: prove it small, then build it across Flanders</h1><p>A €4.5–7.0 million pilot, then 200,000-tonne facilities on the canals, or a hub in the port fed by local digesters. Every figure here is a Class 5 engineering projection.</p></div></div></section>
+<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>The plan: prove it small, then build it across Flanders</h1><p>A €4.5–7.0 million pilot, retrofits of existing biogas plants, then {{feed}}-tonne facilities on the canals or a hub in the port fed by local digesters. Every figure here is a Class 5 engineering projection.</p></div></div></section>
 <section class="band"><div class="wrap two">
 <div>
-<h2>Capital for one 200,000-tonne facility</h2>
+<h2>Capital for one {{feed}}-tonne facility</h2>
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Module</th><th class="n">CAPEX</th></tr></thead>
 <tbody>
 <tr><th colspan="2">Every site</th></tr>
-<tr><td>Anaerobic digesters (×4)</td><td class="n">€18.0–24.0M</td></tr>
-<tr><td>Civil works, buffer ponds, battery storage</td><td class="n">€6.0–10.0M</td></tr>
-<tr><td>Mechanical separation and membranes</td><td class="n">€4.5–7.0M</td></tr>
-<tr><td>Biogas cleaning and upgrading</td><td class="n">€2.5–4.5M</td></tr>
-<tr><td>Thermal plasma array</td><td class="n">€6.0–9.0M</td></tr>
-<tr><td>Grid connection and substation</td><td class="n">€1.0–3.0M</td></tr>
-<tr><th>Core</th><th class="n">€38.0–57.5M</th></tr>
+<tr><td>Anaerobic digesters</td><td class="n">{{cx_dig}}</td></tr>
+<tr><td>Civil works, buffer ponds, battery storage</td><td class="n">{{cx_civil}}</td></tr>
+<tr><td>Mechanical separation and membranes</td><td class="n">{{cx_sep}}</td></tr>
+<tr><td>Biogas cleaning and upgrading</td><td class="n">{{cx_upg}}</td></tr>
+<tr><td>Thermal plasma array</td><td class="n">{{cx_plasma}}</td></tr>
+<tr><td>Grid connection and substation</td><td class="n">{{cx_grid}}</td></tr>
+<tr><th>Core</th><th class="n">{{cx_core}}</th></tr>
 <tr><th colspan="2">Chosen per site</th></tr>
-<tr><td>Hydrogen compressor and pipeline connection</td><td class="n">€0.5–1.5M</td></tr>
-<tr><td>Or: nitrogen unit, Haber-Bosch and urea (rural sites)</td><td class="n">€22.1–30.4M</td></tr>
-<tr><td>CO₂ conditioning for storage (port sites)</td><td class="n">€3.0–6.0M</td></tr>
-<tr><td>Or: CO₂ line to greenhouses (industrial parks)</td><td class="n">€1.0–2.0M</td></tr>
-<tr><th>Port / rural / industrial park</th><th class="n">€41.5–65.0M / €60.1–87.9M / €39.5–61.0M</th></tr>
+<tr><td>Hydrogen compressor and pipeline connection</td><td class="n">{{cx_pipe}}</td></tr>
+<tr><td>Or: nitrogen unit, Haber-Bosch and urea (rural sites)</td><td class="n">{{cx_ureatrain}}</td></tr>
+<tr><td>CO₂ conditioning for storage (port sites)</td><td class="n">{{cx_co2store}}</td></tr>
+<tr><td>Or: CO₂ line to greenhouses (industrial parks)</td><td class="n">{{cx_co2line}}</td></tr>
+<tr><th>Port / rural / industrial park</th><th class="n">{{port_capex_rng}} / {{rural_capex_rng}} / {{park_capex_rng}}</th></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px">The continuous pyrolysis unit (€1.9–4.4M) has left the base design; it is now an optional add-on (see <a href="/digestate">Solid digestate</a>). The grid connection is a new line.</p>
 </div>
@@ -27,13 +27,13 @@
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Stream, rural urea site</th><th class="n">Volume</th><th class="n">Value</th></tr></thead>
 <tbody>
-<tr><td>Green urea at €620/t</td><td class="n">20,000 t</td><td class="n">€12.4M</td></tr>
-<tr><td>Carbon black at €950/t</td><td class="n">5,700 t</td><td class="n">€5.4M</td></tr>
+<tr><td>Green urea at €620/t</td><td class="n">{{urea}} t</td><td class="n">€{{rural_rev_urea}}M</td></tr>
+<tr><td>Carbon black at €950/t</td><td class="n">{{carbon_sold}} t</td><td class="n">€{{rural_rev_cb}}M</td></tr>
 <tr><td>Sludge processing fees</td><td class="n">10,000 t</td><td class="n">€1.0M</td></tr>
-<tr><td>K-struvite, liquid fertiliser, aggregate</td><td class="n">varies</td><td class="n">€0.5M</td></tr>
-<tr><th>Total</th><th></th><th class="n">€19.3M</th></tr>
+<tr><td>K-struvite, liquid fertiliser, aggregate</td><td class="n">varies</td><td class="n">€{{rural_rev_minor}}M</td></tr>
+<tr><th>Total</th><th></th><th class="n">€{{rural_R}}M</th></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:10px">Sites that send hydrogen into a pipeline sell about 2,000 t of hydrogen (€8.0M at €4/kg) instead of urea. Carbon black is net of the 5% used up in the plant's own filters. The first edition listed €18.2M with urea at €500/t and €1.0M of biochar. Running costs, profit, pay-back and carbon credits are on the <a href="/economics">economics page</a>: at central prices a facility roughly breaks even.</p>
+<p class="src" style="margin-top:10px">Sites that send hydrogen into a pipeline sell about {{h2}} t of hydrogen (€{{port_rev_h2}}M at €4/kg) instead of urea. Carbon black is net of the 5% used up in the plant's own filters. The first edition listed €18.2M for a 200,000-t plant, with urea at €500/t, €1.0M of biochar and a biogas yield that was too high. Running costs, profit, pay-back and carbon credits are on the <a href="/economics">economics page</a>: at central prices a facility roughly breaks even.</p>
 </div>
 </div></section>
 <section class="band tint"><div class="wrap two">
@@ -47,9 +47,9 @@
 </div>
 <div>
 <h2>A network, not one plant</h2>
-<p style="margin-top:14px">The blueprint estimates 8.44 million tonnes of organic waste a year in Flanders: enough for about 42 standard facilities, or fewer larger ones. We have not yet traced that figure to a published source, so treat it as an order of magnitude. For comparison, Flemish farms had 39.3 million kg of manure nitrogen processed or exported in 2025, and households collected about 3 million tonnes of waste of all kinds in 2024.</p>
+<p style="margin-top:14px">The blueprint estimates 8.44 million tonnes of organic waste a year in Flanders: enough for about {{facilities}} standard facilities of {{feed}} t. We have not yet traced that figure to a published source, so treat it as an order of magnitude. For comparison, Flemish farms had 39.3 million kg of manure nitrogen processed or exported in 2025, and households collected about 3 million tonnes of waste of all kinds in 2024.</p>
 <ul style="padding-left:20px">
-<li><b>Larger facilities</b> (up to about 400,000 t) where feedstock is dense; the <a href="/economics#size">size analysis</a> shows why not much bigger.</li>
+<li><b>Standard facilities of about {{feed}} t</b>, the most economical practical size from the <a href="/economics#size">size analysis</a>; larger where feedstock is very dense.</li>
 <li><b>Standard facilities</b> for medium-size cities.</li>
 <li><b>Farm-heavy facilities</b> in rural regions, with little or no sludge line.</li>
 <li><b>On the water</b>: every site on a port or a canal such as the Albert Canal, for basalt in and urea out by barge.</li>

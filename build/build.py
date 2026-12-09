@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static Elementals Recycling site into ../site from page fragments."""
-import pathlib, html, shutil
+import pathlib, html, shutil, json, re, subprocess, sys
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "docs"
 FRAG = pathlib.Path(__file__).resolve().parent / "pages"
@@ -9,12 +9,12 @@ FRAG = pathlib.Path(__file__).resolve().parent / "pages"
 THEMES = [
     ("methane", "CH₄", "Route 1", "Methane capture", "g", "Stop manure and waste from leaking a gas 80× stronger than CO₂."),
     ("hydrogen", "H₂", "Route 2", "Clean hydrogen", "b", "Split biomethane with plasma. Hydrogen out, no CO₂ from the split."),
-    ("carbon", "C", "Route 3", "Solid carbon", "b", "Lock biogenic carbon into solid carbon black instead of air."),
+    ("carbon", "C", "Route 3", "Carbon black", "b", "Solid carbon from biomethane: tyres, concrete, asphalt, batteries and filters."),
     ("digestate", "SD", "Route 4", "Solid digestate", "g", "The pressed solids leave as soil improver; phosphorus recovery and biochar are options."),
     ("rock", "Ca", "Route 5", "Rock weathering", "g", "Optional add-on: basalt dust that slowly turns CO₂ into bicarbonate."),
     ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea, K-struvite and liquid fertiliser replace fossil inputs."),
     ("sludge", "F", "Route 7", "Clean sludge", "b", "Keep PFAS and heavy metals off food soils, recover the nutrients."),
-    ("water", "H₂O", "Route 8", "Water and Azolla", "g", "Clean water buffers under floating solar, with a protein fern on top."),
+    ("water", "H₂O", "Route 8", "Water and Azolla", "g", "A regional drought buffer of clean water under floating solar, with a protein fern on top."),
     ("co2", "CO₂", "Route 9", "Every CO₂ molecule", "b", "Pure biogenic CO₂ to urea, storage, greenhouses or protein."),
 ]
 EXTRA = [("plan", "The plan")]
@@ -59,7 +59,23 @@ FOOT = '''<footer class="band"><div class="wrap">
 </div></footer>'''
 
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+subprocess.run([sys.executable, str(ROOT / "analysis" / "numbers.py")], check=True, stdout=subprocess.DEVNULL)
+NUM = json.loads((ROOT / "analysis" / "numbers.json").read_text())
+
+
+def fill(text):
+    """Replace {{key}} with the figure from analysis/numbers.json; unknown keys stop the build."""
+    def sub(mo):
+        k = mo.group(1)
+        if k not in NUM:
+            raise KeyError(f"unknown number {{{{{k}}}}}")
+        return NUM[k]
+    return re.sub(r"\{\{([a-z0-9_]+)\}\}", sub, text)
+
+
 def page(pid, title, body, desc):
+    body = fill(body)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">

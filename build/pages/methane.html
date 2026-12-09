@@ -3,7 +3,7 @@ Every tonne of manure in a sealed digester is methane that never reaches the sky
 <div>
 <h2>Catch the strongest short-term greenhouse gas at the source</h2>
 <p style="margin-top:14px">Manure in an open pit or a lagoon rots without oxygen and releases methane straight into the air. Put the same manure in a sealed anaerobic digester and that methane becomes a captured fuel stream instead of a climate problem.</p>
-<p>Each Elementals Recycling Facility runs four sealed digesters with a 30 to 40 day retention time. Waste heat from the chemistry downstream keeps them at a steady 37 °C (mesophilic) or 55 °C (thermophilic), without burning natural gas.</p>
+<p>Each standard facility runs a set of sealed digesters with a 30 to 40 day retention time, kept at a steady 37 °C (mesophilic) mostly with heat recovered from the plasma torches and a heat pump, without burning natural gas.</p>
 <ol class="steps">
 <li><b>Seal it</b>Manure, crop residues and household organics go straight from truck to tank. No open storage, no leaking lagoon.</li>
 <li><b>Digest it</b>Microbes turn the organic matter into biogas: about 55% methane and 45% CO₂.</li>
@@ -13,13 +13,32 @@ Every tonne of manure in a sealed digester is methane that never reaches the sky
 <div class="panel">
 <h3>One facility, one year</h3>
 <div class="scroll"><table style="margin-top:10px"><tbody>
-<tr><td>Wet waste in</td><td class="n">200,000 t</td></tr>
-<tr><td>Biogas captured</td><td class="n">~20 million m³</td></tr>
-<tr><td>Methane in that biogas</td><td class="n">~8,000 t</td></tr>
-<tr><td>Upgrading capacity</td><td class="n">2,300 Nm³/h</td></tr>
+<tr><td>Wet waste in</td><td class="n">{{feed}} t</td></tr>
+<tr><td>Biogas captured</td><td class="n">~{{biogas_m3}} million m³</td></tr>
+<tr><td>Methane in that biogas</td><td class="n">~{{ch4}} t</td></tr>
+<tr><td>Upgrading capacity</td><td class="n">~{{upgrading_nm3h}} Nm³/h</td></tr>
 <tr><td>Biomethane purity</td><td class="n">98–99%</td></tr>
 </tbody></table></div>
-<p class="src" style="margin:10px 0 0">Blueprint projections, Section 8.</p>
+<p class="src" style="margin:10px 0 0">Half manure, half crop residues, household and food-industry organics: about {{biogas_per_t}} m³ of biogas per tonne. analysis/ledger.py.</p>
+</div>
+</div></section>
+<section class="band" id="yield"><div class="wrap two">
+<div>
+<h2>How much gas is in a tonne of waste?</h2>
+<p style="margin-top:14px">Less than the first blueprint assumed. It counted on about 100 m³ of biogas per tonne. Real feedstocks differ by a factor of ten: liquid pig slurry gives roughly 11–36 m³ per tonne, cattle slurry 16–25, household food and garden waste about 120, and food waste about 220. For our mix of half manure and half residues and organics that works out at about {{biogas_per_t}} m³ per tonne.</p>
+<p>Europe's largest manure biogas plant confirms the order of magnitude: Korskro in Denmark takes about 708,000 tonnes a year, three quarters of it slurry, and makes about 37 million m³ of biogas, roughly 52 m³ per tonne. The correction cut our methane per tonne by about 29%, and every figure on this site now uses the lower number.</p>
+</div>
+<div>
+<h3>How to get more gas from the same waste</h3>
+<ol class="steps" style="margin-top:12px">
+<li><b>Fresh manure, fast</b>Slurry that sits for months in a barn pit loses part of its gas to the air. Collecting it within days gives more biogas and less methane escaping: a climate gain twice over.</li>
+<li><b>Take the thick, not the water</b>Separating slurry on the farm and delivering the fibre-rich solid fraction brings the gas without trucking the water.</li>
+<li><b>Feed energy-rich waste alongside manure</b>Food waste, fats, glycerine and food-industry rejects give many times more gas per tonne and help the manure digest. Korskro adds glycerine and industrial waste for this reason.</li>
+<li><b>Break up tough fibres</b>Straw-rich manure and grass digest slowly. Mechanical, thermal or steam pretreatment releases more of their gas.</li>
+<li><b>Longer retention and a covered after-digester</b>The last weeks of digestion still give gas. Covering the digestate storage collects it and stops it leaking.</li>
+<li><b>Keep the microbes happy</b>Stable temperature, trace elements and steady feeding avoid upsets that cost gas.</li>
+</ol>
+<p class="src" style="margin-top:10px">Together these can lift the yield towards the high end of our range ({{biogas_per_t_hi}} m³ per tonne). The economics use the central value.</p>
 </div>
 </div></section>
 <section class="band tint"><div class="wrap">
@@ -33,9 +52,9 @@ Every tonne of manure in a sealed digester is methane that never reaches the sky
 </div></section>
 <section class="band"><div class="wrap">
 <div class="honest"><h3>What still needs proving</h3><ul>
-<li>Methane slip: every digester leaks a little. The <a href="/ledger">carbon ledger</a> assumes 1% (about 2,200 t CO₂e a year, up to 5,600 t at 2.5%), which cancels much of the 3,900 t gained by taking manure out of open storage. The pilot must measure it.</li>
+<li>Methane slip: every digester leaks a little. The <a href="/ledger">carbon ledger</a> assumes 1% (about {{em_ch4}} t CO₂e a year, up to twice that at 2.5%), which cancels much of the {{av_ch4}} t gained by taking manure out of open storage. The pilot must measure it.</li>
 <li>The avoided-emissions credit depends on how the manure was stored before it came to us. That baseline has to be measured farm by farm.</li>
-<li>The blueprint assumes about 100 m³ of biogas per tonne of wet waste. That is realistic for food and crop waste but high for liquid manure, so the feedstock mix decides the real yield.</li>
+<li>The real gas yield. We now use about {{biogas_per_t}} m³ per tonne (range {{biogas_per_t_lo}}–{{biogas_per_t_hi}}); the first blueprint assumed 100, too high for a mix that is half manure. The pilot and the feedstock contracts decide the real figure.</li>
 </ul></div>
-<div class="src" style="margin-top:24px"><b>Sources</b><ol><li>Elementals Recycling Blueprint, July 2026.</li><li>Carbon Brief, Q&amp;A on rising methane levels. carbonbrief.org</li><li>Saunois et al., Global Methane Budget 2000–2020, Earth System Science Data 17, 2025.</li><li>CSIRO, Global Methane Budget 2024 release.</li></ol></div>
+<div class="src" style="margin-top:24px"><b>Sources</b><ol><li>Elementals Recycling Blueprint, July 2026.</li><li>Biogas yields per tonne of fresh material: AFBINI (Agri-Food and Biosciences Institute), cattle and pig slurry; feedstock table in Recyclicity research (food waste 220, bio-bin waste 120, green waste 110, swine manure 36, cattle manure 25 m³/t).</li><li>Korskro: 708,000 t/yr of biomass, 521,000 t slurry, about 37 million Nm³ biogas a year (Efacec); about 100 farmers within 25 km (UABio).</li><li>Carbon Brief, Q&amp;A on rising methane levels. carbonbrief.org</li><li>Saunois et al., Global Methane Budget 2000–2020, Earth System Science Data 17, 2025.</li><li>CSIRO, Global Methane Budget 2024 release.</li></ol></div>
 </div></section>

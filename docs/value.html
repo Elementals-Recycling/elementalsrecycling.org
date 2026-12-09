@@ -90,7 +90,7 @@ function draw(){
   ['Split + removal credits',split+2.75*0.95*0.5*cr,'b']];
  const mx=Math.max(...rows.map(r=>r[1]),1),best=rows.reduce((a,b)=>b[1]>a[1]?b:a);
  bars.innerHTML=rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:10px 0"><span style="font-weight:${r===best?700:400}">${r[0]}</span><span style="height:22px;border-radius:5px;background:${r[2]==='b'?'#1677e0':'#1f9d57'};width:${Math.max(0,r[1])/mx*100}%;opacity:${r===best?1:.75}"></span><span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700">${eur(r[1])}</span></div>`).join('');
- pf.textContent=`Per facility with 8,000 t of methane a year: heat €${(rows[0][1]*8/1000).toFixed(1)}M, biomethane €${(rows[2][1]*8/1000).toFixed(1)}M, split €${(rows[3][1]*8/1000).toFixed(1)}M${cr?`, split with credits €${(rows[4][1]*8/1000).toFixed(1)}M`:''}. Values per tonne of methane; the split assumes full conversion and 12 kWh of electricity per kg of hydrogen.`;
+ pf.textContent=`Per standard facility with 11,400 t of methane a year: heat €${(rows[0][1]*11.39/1000).toFixed(1)}M, biomethane €${(rows[2][1]*11.39/1000).toFixed(1)}M, split €${(rows[3][1]*11.39/1000).toFixed(1)}M${cr?`, split with credits €${(rows[4][1]*11.39/1000).toFixed(1)}M`:''}. Values per tonne of methane; the split assumes full conversion and 12 kWh of electricity per kg of hydrogen.`;
 }
 sl.addEventListener('input',draw);
 pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.p];for(const k in p)document.getElementById('s-'+k).value=p[k];draw()});

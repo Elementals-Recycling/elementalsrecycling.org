@@ -7,32 +7,32 @@
 <p>The plant also emits: it uses electricity, some methane escapes, and trucks bring in the waste. Those tonnes are subtracted before we state a net figure.</p>
 </div>
 <div class="facts" style="margin-top:0">
-<div class="fact g"><strong>~26,000 t</strong><p>CO₂ permanently removed per year by a port-site facility: solid carbon in durable uses and biogenic CO₂ sent to storage.</p><small>Central case, range 24,500–27,900 t</small></div>
-<div class="fact b"><strong>~35,000 t</strong><p>CO₂e of fossil emissions avoided: hydrogen replacing grey hydrogen, carbon black replacing oil-based black, manure methane kept out of the air.</p><small>Central case, range 26,100–43,700 t</small></div>
-<div class="fact"><strong>~9,000 t</strong><p>CO₂e emitted by the plant itself, mostly from grid electricity. With renewable power this falls to about 1,400 t.</p><small>Central case, range 1,400–20,200 t</small></div>
+<div class="fact g"><strong>{{port_rem_k}} t</strong><p>CO₂ permanently removed per year by a port-site facility: solid carbon in durable uses and biogenic CO₂ sent to storage.</p><small>Central case, range {{port_rem_rng}} t</small></div>
+<div class="fact b"><strong>{{port_avo_k}} t</strong><p>CO₂e of fossil emissions avoided: hydrogen replacing grey hydrogen, carbon black replacing oil-based black, manure methane kept out of the air.</p><small>Central case, range {{port_avo_rng}} t</small></div>
+<div class="fact"><strong>{{port_emi_k}} t</strong><p>CO₂e emitted by the plant itself, mostly from grid electricity. With renewable power this falls to about {{ren_emi}} t.</p><small>Central case, range {{port_emi_rng}} t</small></div>
 </div>
 </div></section>
 
 <section class="band tint"><div class="wrap">
 <h2>One facility, line by line</h2>
-<p style="margin-top:14px;color:var(--soft)">A port facility that sends its hydrogen into a pipeline and its CO₂ to geological storage. 200,000 t of wet waste a year; tonnes of CO₂-equivalent a year (GWP100, IPCC AR5).</p>
+<p style="margin-top:14px;color:var(--soft)">A port facility that sends its hydrogen into a pipeline and its CO₂ to geological storage. {{feed}} t of wet waste a year, giving about {{ch4}} t of methane; tonnes of CO₂-equivalent a year (GWP100, IPCC AR5).</p>
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Line</th><th>How it is worked out</th><th class="n">Central</th><th class="n">Range</th></tr></thead>
 <tbody>
 <tr><th colspan="4">Removal</th></tr>
-<tr><td>Solid carbon in durable uses</td><td>6,000 t carbon, 5% lost in the plant's own filters, half sold into concrete, asphalt, soil and durable plastics</td><td class="n">10,400</td><td class="n">9,300–11,000</td></tr>
-<tr><td>Biogenic CO₂ to storage</td><td>17,800 t CO₂ separated from the biogas, 90% stored after capture and shipping losses</td><td class="n">16,000</td><td class="n">15,100–16,900</td></tr>
+<tr><td>Solid carbon in durable uses</td><td>{{carbon}} t carbon, 5% lost in the plant's own filters, half sold into concrete, asphalt, soil and durable plastics</td><td class="n">{{cb_dur}}</td><td class="n">{{cb_dur_rng}}</td></tr>
+<tr><td>Biogenic CO₂ to storage</td><td>{{co2}} t CO₂ separated from the biogas, 90% stored after capture and shipping losses</td><td class="n">{{ccs}}</td><td class="n">{{ccs_rng}}</td></tr>
 <tr><th colspan="4">Avoided</th></tr>
-<tr><td>Hydrogen into the pipeline</td><td>2,000 t hydrogen replacing hydrogen made from natural gas at 11 kg CO₂e per kg</td><td class="n">22,100</td><td class="n">20,100–24,100</td></tr>
-<tr><td>Carbon black for tyres and rubber</td><td>The other half of the sold carbon, replacing furnace black at 3.3 t CO₂ per tonne</td><td class="n">9,400</td><td class="n">4,800–12,000</td></tr>
-<tr><td>Manure methane</td><td>100,000 t manure going straight into sealed digesters instead of open storage, 1.4 kg methane per tonne</td><td class="n">3,900</td><td class="n">1,100–7,600</td></tr>
+<tr><td>Hydrogen into the pipeline</td><td>{{h2}} t hydrogen replacing hydrogen made from natural gas at 11 kg CO₂e per kg</td><td class="n">{{av_h2}}</td><td class="n">{{av_h2_rng}}</td></tr>
+<tr><td>Carbon black for tyres and rubber</td><td>The other half of the sold carbon, replacing furnace black at 3.3 t CO₂ per tonne</td><td class="n">{{av_cb}}</td><td class="n">{{av_cb_rng}}</td></tr>
+<tr><td>Manure methane</td><td>{{manure_t}} t manure going straight into sealed digesters instead of open storage, 1.4 kg methane per tonne</td><td class="n">{{av_ch4}}</td><td class="n">{{av_ch4_rng}}</td></tr>
 <tr><th colspan="4">Emitted by the plant</th></tr>
-<tr><td>Electricity</td><td>41 GWh (plasma torches 24, hydrogen compression 6, CO₂ conditioning 2, other plant loads 8, winter heat top-up 0.5) at 150 g CO₂ per kWh</td><td class="n">−6,100</td><td class="n">0 to −13,900</td></tr>
-<tr><td>Methane losses</td><td>1% of the methane escaping from digesters, gas cleaning and storage</td><td class="n">−2,200</td><td class="n">−1,100 to −5,600</td></tr>
-<tr><td>Trucking</td><td>200,000 t hauled an average of 25 km</td><td class="n">−400</td><td class="n">−300 to −700</td></tr>
-<tr><th colspan="2">Net climate benefit</th><th class="n">~53,100</th><th class="n">30,300–70,200</th></tr>
+<tr><td>Electricity</td><td>{{port_gwh}} GWh (plasma torches {{plasma_gwh}}, hydrogen compression {{compress_gwh}}, CO₂ conditioning {{co2cond_gwh}}, other plant loads {{other_gwh}}, heat pump {{heatpump_gwh}}) at 150 g CO₂ per kWh</td><td class="n">−{{em_el}}</td><td class="n">{{em_el_rng}}</td></tr>
+<tr><td>Methane losses</td><td>1% of the methane escaping from digesters, gas cleaning and storage</td><td class="n">−{{em_ch4}}</td><td class="n">{{em_ch4_rng}}</td></tr>
+<tr><td>Trucking</td><td>{{feed}} t hauled an average of 25 km</td><td class="n">−{{em_truck}}</td><td class="n">{{em_truck_rng}}</td></tr>
+<tr><th colspan="2">Net climate benefit</th><th class="n">~{{port_net}}</th><th class="n">{{port_net_rng}}</th></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:10px">The carbon black split matters for which box a tonne lands in, not for the total: carbon sold into tyres replaces fossil black (avoided), carbon sold into concrete or asphalt stays stored (removal). Either way it adds about 20,000 t. Low and high ends combine every uncertain factor in the same direction, so the true figure is very likely inside the range. There is no biochar line: since December 2026 pyrolysis is no longer part of the base design (see <a href="/digestate">Solid digestate</a>). The pressed solids leave as soil improver, and their carbon is not counted as removal because most of it breaks down within years. Calculation: analysis/ledger.py in the project repository.</p>
+<p class="src" style="margin-top:10px">The carbon black split matters for which box a tonne lands in, not for the total: carbon sold into tyres replaces fossil black (avoided), carbon sold into concrete or asphalt stays stored (removal). Either way it adds about {{cb_total}} t. Low and high ends combine every uncertain factor in the same direction, so the true figure is very likely inside the range. There is no biochar line: since December 2026 pyrolysis is no longer part of the base design (see <a href="/digestate">Solid digestate</a>). The pressed solids leave as soil improver, and their carbon is not counted as removal because most of it breaks down within years. Calculation: analysis/ledger.py in the project repository.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -42,17 +42,17 @@
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Site type</th><th class="n">Removal</th><th class="n">Avoided</th><th class="n">Emitted</th><th class="n">Net</th></tr></thead>
 <tbody>
-<tr><td>Port: hydrogen pipeline + CO₂ storage</td><td class="n">26,400</td><td class="n">35,400</td><td class="n">8,800</td><td class="n"><b>53,100</b></td></tr>
-<tr><td>Rural: urea for local farms</td><td class="n">10,400</td><td class="n">43,300</td><td class="n">8,900</td><td class="n"><b>44,800</b></td></tr>
-<tr><td>Industrial park: hydrogen sold, CO₂ to greenhouses</td><td class="n">10,400</td><td class="n">35,400</td><td class="n">8,500</td><td class="n"><b>37,400</b></td></tr>
+<tr><td>Port: hydrogen pipeline + CO₂ storage</td><td class="n">{{port_rem}}</td><td class="n">{{port_avo}}</td><td class="n">{{port_emi}}</td><td class="n"><b>{{port_net}}</b></td></tr>
+<tr><td>Rural: urea for local farms</td><td class="n">{{rural_rem}}</td><td class="n">{{rural_avo}}</td><td class="n">{{rural_emi}}</td><td class="n"><b>{{rural_net}}</b></td></tr>
+<tr><td>Industrial park: hydrogen sold, CO₂ to greenhouses</td><td class="n">{{park_rem}}</td><td class="n">{{park_avo}}</td><td class="n">{{park_emi}}</td><td class="n"><b>{{park_net}}</b></td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px">Tonnes of CO₂e per year, central case. CO₂ used in greenhouses or drinks returns to the air within days, so it is counted as zero.</p>
 </div>
 <div>
 <h2>Flanders as a whole</h2>
 <div class="facts" style="margin-top:14px">
-<div class="fact b"><strong>~1.9 Mt</strong><p>CO₂e net per year from 42 facilities, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small>Range 0.9–2.7 Mt</small></div>
-<div class="fact g"><strong>~3%</strong><p>of the 66.4 Mt the Flemish Region emitted in 2024 (2.8%). About 0.6 Mt of it is permanent removal.</p><small>Range 1.4–4.1%</small></div>
+<div class="fact b"><strong>~{{fl_net}} Mt</strong><p>CO₂e net per year from {{facilities}} facilities of {{feed}} t, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small>Range {{fl_net_rng}} Mt</small></div>
+<div class="fact g"><strong>{{fl_share_round}}</strong><p>of the 66.4 Mt the Flemish Region emitted in 2024 ({{fl_share}}). About {{fl_rem}} Mt of it is permanent removal.</p><small>Range {{fl_share_rng}}</small></div>
 </div>
 <p style="margin-top:18px">Earlier versions of the blueprint claimed about 90,000 t per facility and 3.8 Mt for Flanders. That figure was never derived step by step, it counted urea as carbon storage, it used a biochar tonnage four times too high (biochar has since left the base design), and it did not subtract the plant's own emissions. We have withdrawn it.</p>
 </div>
@@ -61,20 +61,20 @@
 <section class="band dark"><div class="wrap two">
 <div>
 <h2>Split or burn: the climate side</h2>
-<p style="margin-top:14px;color:#c6dde8">An ordinary biogas plant that burns its 8,000 t of methane for heat replaces natural gas and avoids about 24,000 t of CO₂ a year. Splitting the same methane into hydrogen and solid carbon avoids or removes about 37,000 t after the plasma electricity on today's Belgian grid, and about 42,000 t on renewable power.</p>
+<p style="margin-top:14px;color:#c6dde8">An ordinary biogas plant that burns {{ch4}} t of methane for heat replaces natural gas and avoids about {{burn}} t of CO₂ a year. Splitting the same methane into hydrogen and solid carbon avoids or removes about {{split_grid}} t after the plasma electricity on today's Belgian grid, and about {{split_ren}} t on renewable power.</p>
 <div class="cta"><a class="btn" href="/value">The money side: why split?</a></div>
 </div>
 <div class="figs" style="margin-top:0">
-<div class="g"><strong>24,100 t</strong><span>CO₂ a year when the methane is burned for heat</span></div>
-<div class="b"><strong>37,400 t</strong><span>when it is split, on the Belgian grid</span></div>
-<div class="b"><strong>41,900 t</strong><span>when it is split on renewable power</span></div>
-<div class="g"><strong>+55–75%</strong><span>more climate benefit from the same gas</span></div>
+<div class="g"><strong>{{burn}} t</strong><span>CO₂ a year when the methane is burned for heat</span></div>
+<div class="b"><strong>{{split_grid}} t</strong><span>when it is split, on the Belgian grid</span></div>
+<div class="b"><strong>{{split_ren}} t</strong><span>when it is split on renewable power</span></div>
+<div class="g"><strong>{{split_pct}}</strong><span>more climate benefit from the same gas</span></div>
 </div>
 </div></section>
 
 <section class="band tint"><div class="wrap">
 <div class="honest"><h3>What still needs proving</h3><ul>
-<li>The methane figure, 8,000 t per facility, rests on about 100 m³ of biogas per tonne of waste. That is high for a manure-heavy mix; the feedstock mix will be checked and every line above scales with it.</li>
+<li>The methane figure rests on the biogas yield of the feed mix: about {{biogas_per_t}} m³ per tonne for half manure, half residues and household organics (range {{biogas_per_t_lo}}–{{biogas_per_t_hi}}). The first blueprint assumed about 100 m³, which is too high for a manure-heavy mix; it was corrected in December 2026. Every line above scales with it, and the pilot must measure it.</li>
 <li>Manure methane depends on how the manure was stored before. Measured storage losses in northern Europe are often well below inventory defaults, which is why the range is wide.</li>
 <li>Carbon black in durable uses has no approved removal methodology yet. Stored biogenic CO₂ has one: the EU adopted certification methodologies for BioCCS, biochar and direct air capture in February 2026 (Delegated Regulation (EU) 2026/285). What credits could add is on the <a href="/economics#credits">economics page</a>.</li>
 <li>Grid electricity is the largest emission. Contracted renewable power only counts if it is genuinely additional.</li>
