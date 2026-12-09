@@ -27,9 +27,9 @@ def nav(cur):
     links = []
     for href, label in items:
         on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
-        h = href if "#" in href else href + ".html"
+        h = "/" + ("" if href.startswith("index") else href) if "#" not in href else "/" + href.split("#",1)[0].replace("index","") + "#" + href.split("#",1)[1]
         links.append(f'<a href="{h}"{on}>{label}</a>')
-    return f'''<header class="nav"><div class="wrap"><a class="brand" href="index.html"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
+    return f'''<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
 
 
 def tile(t, link=True, extra=""):
@@ -37,7 +37,7 @@ def tile(t, link=True, extra=""):
     inner = f'<span class="no">{no}</span><span class="sym">{sym}</span><span class="nm">{name}</span>'
     if link:
         inner += f'<span class="ds">{desc}</span><span class="go">Read the route →</span>'
-        return f'<a class="tile {col}" href="{tid}.html">{inner}</a>'
+        return f'<a class="tile {col}" href="/{tid}">{inner}</a>'
     return f'<div class="tile {col}" aria-hidden="true">{inner}</div>'
 
 
@@ -57,7 +57,7 @@ def page(pid, title, body, desc):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">
-{FONTS}<link rel="stylesheet" href="site.css"></head>
+{FONTS}<link rel="stylesheet" href="/site.css"></head>
 <body>{nav(pid)}<main>{body}</main>{FOOT}</body></html>
 '''
 
@@ -69,8 +69,8 @@ def theme_page(i, t):
     prev_t = THEMES[i - 1] if i > 0 else None
     next_t = THEMES[i + 1] if i + 1 < len(THEMES) else None
     nxt = '<section class="band tint"><div class="wrap next">'
-    nxt += f'<a href="{prev_t[0]}.html">← {prev_t[3]}</a>' if prev_t else '<a href="index.html">← All routes</a>'
-    nxt += f'<a href="{next_t[0]}.html">{next_t[3]} →</a>' if next_t else '<a href="plan.html">The plan →</a>'
+    nxt += f'<a href="/{prev_t[0]}">← {prev_t[3]}</a>' if prev_t else '<a href="/#routes">← All routes</a>'
+    nxt += f'<a href="/{next_t[0]}">{next_t[3]} →</a>' if next_t else '<a href="/plan">The plan →</a>'
     nxt += "</div></section>"
     headband = f'''<section class="band pagehead"><div class="wrap">{tile(t, link=False)}<div><h1>{head_title}</h1><p>{desc}</p></div></div></section>'''
     return page(tid, f"{name} | Elementals", headband + rest + nxt, desc)
