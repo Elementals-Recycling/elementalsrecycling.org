@@ -10,35 +10,43 @@ HHV_CH4 = 15.4          # MWh per tonne CH4 (gas is traded on HHV)
 LHV_CH4 = 13.9          # MWh per tonne CH4
 
 # ---------- HEAT BALANCE (GWh per year) ----------
-def heat(kwh_per_kg_h2, ds_press, wet_solids_t, dryer_mwh_per_t_water, pyro_surplus_frac, temp_rise, digester_loss):
-    # demand 1: heat digester feed (200,000 t, water-like, cp 4.18 MJ/t.K) plus tank losses
+# Base design (Dec 2026): no pyrolysis and no digestate dryer. The only heat demand is warming the digesters;
+# the only heat source counted is recovered plasma heat. The optional pyrolysis add-on is costed separately below.
+def heat(kwh_per_kg_h2, temp_rise, digester_loss):
+    # demand: heat the digester feed (200,000 t, water-like, cp 4.18 MJ/t.K) plus tank losses
     feed = 200_000 * 4.18 * temp_rise / 3600 / 1000          # GWh
     digester = feed * (1 + digester_loss)
-    # demand 2: dry the pressed solid fraction to 90% dry solids before pyrolysis
+    # supply: plasma. Electricity in minus enthalpy stored in products (74.8 kJ/mol CH4 = 5.2 kWh/kg H2), 60% recoverable
+    plasma_in = H2_T * kwh_per_kg_h2 / 1000                  # GWh electricity
+    plasma_heat = (plasma_in - H2_T * 5.2 / 1000) * 0.60
+    # winter margin: monthly demand peaks ~25% above the annual average while plasma heat is flat
+    peak_gap = max(0, digester * 1.25 - plasma_heat) / 1.25
+    return dict(digester=digester, plasma_in=plasma_in, plasma_heat=plasma_heat, gap=digester - plasma_heat,
+                peak_gap=peak_gap, heat_pump_gwh=max(0, digester - plasma_heat) / 3.0)
+
+cases = {
+    "favourable": heat(15, 28, 0.20),
+    "central":    heat(12, 28, 0.25),
+    "tough":      heat(10, 45, 0.30),   # thermophilic, efficient plasma = less waste heat
+}
+biogas_energy = CH4_T * LHV_CH4 / 1000   # GWh
+print("HEAT BALANCE, base design without pyrolysis (GWh/yr)")
+for k, h in cases.items():
+    print(f" {k:10s} digesters {h['digester']:4.1f} | plasma heat {h['plasma_heat']:4.1f} of {h['plasma_in']:4.1f} el."
+          f" | balance {(-h['gap']):+5.1f} | winter shortfall ~{h['peak_gap']:3.1f} | heat-pump electricity if closed that way {h['heat_pump_gwh']:3.1f}")
+
+# ---------- OPTIONAL ADD-ON: PYROLYSIS OF THE SOLID DIGESTATE (why it is out of the base design) ----------
+def pyro_addon(wet_solids_t=30_000, ds_press=0.28, dryer_mwh_per_t_water=0.90, pyro_surplus_frac=0.25, yield_dm=0.40):
     dm = wet_solids_t * ds_press
     water = wet_solids_t - dm / 0.90
     drying = water * dryer_mwh_per_t_water / 1000            # GWh
-    # supply 1: plasma. Electricity in minus enthalpy stored in products (74.8 kJ/mol CH4 = 5.2 kWh/kg H2), 60% recoverable
-    plasma_in = H2_T * kwh_per_kg_h2 / 1000                  # GWh electricity
-    plasma_heat = (plasma_in - H2_T * 5.2 / 1000) * 0.60
-    # supply 2: surplus from burning pyrolysis gas, after the pyrolysis keeps itself hot (digestate DM ~13 GJ/t)
-    pyro = dm * 13 / 3.6 / 1000 * pyro_surplus_frac           # GWh
-    biochar = dm * 0.40
-    return dict(digester=digester, drying=drying, demand=digester + drying, plasma_in=plasma_in,
-                plasma_heat=plasma_heat, pyro=pyro, supply=plasma_heat + pyro, water=water, dm=dm, biochar=biochar)
-
-cases = {
-    "favourable": heat(15, 0.32, 26_000, 0.75, 0.30, 28, 0.20),
-    "central":    heat(12, 0.28, 30_000, 0.90, 0.25, 28, 0.25),
-    "tough":      heat(10, 0.25, 35_000, 1.05, 0.20, 45, 0.30),   # thermophilic, efficient plasma = less waste heat
-}
-biogas_energy = CH4_T * LHV_CH4 / 1000   # GWh
-print("HEAT BALANCE (GWh/yr)")
-for k, h in cases.items():
-    gap = h["demand"] - h["supply"]
-    print(f" {k:10s} demand {h['demand']:5.1f} (digesters {h['digester']:4.1f}, drying {h['drying']:4.1f}, water {h['water']:,.0f} t)"
-          f" | supply {h['supply']:5.1f} (plasma {h['plasma_heat']:4.1f} of {h['plasma_in']:4.1f} el., pyrolysis {h['pyro']:4.1f})"
-          f" | gap {gap:5.1f} = {max(gap,0)/biogas_energy*100:4.1f}% of biogas energy | biochar {h['biochar']:,.0f} t")
+    pyro_heat = dm * 13 / 3.6 / 1000 * pyro_surplus_frac     # GWh from burning the pyrolysis gas
+    return dict(dm=dm, water=water, drying=drying, pyro_heat=pyro_heat, biochar=dm * yield_dm)
+a = pyro_addon()
+spare = cases["central"]["plasma_heat"] - cases["central"]["digester"]
+print(f"\nPYROLYSIS ADD-ON (central): {a['dm']:,.0f} t dry matter, {a['water']:,.0f} t water to evaporate, drying {a['drying']:.1f} GWh,"
+      f" pyrolysis gas heat {a['pyro_heat']:.1f} GWh, spare plasma heat {spare:.1f} GWh -> heat gap {a['drying']-a['pyro_heat']-spare:.1f} GWh;"
+      f" biochar {a['biochar']:,.0f} t = EUR {a['biochar']*300/1e6:.1f}M at EUR 300/t; capex EUR 1.9-4.4M + dryer")
 
 # ---------- VALUE OF ONE TONNE OF METHANE (EUR) ----------
 def value(gas, go, power, h2_price, cb_price, chp_heat_price=20, removal_credit=0):
@@ -47,7 +55,7 @@ def value(gas, go, power, h2_price, cb_price, chp_heat_price=20, removal_credit=
     biomethane = HHV_CH4 * (gas + go)               # grid injection plus guarantee of origin
     split_gross = 250 * h2_price + 0.75 * cb_price  # kg H2, t carbon
     split = split_gross - 250 * 12 / 1000 * power   # 12 kWh/kg H2 plasma electricity
-    credits = 0.75 * 44 / 12 * removal_credit       # t CO2 locked in solid carbon
+    credits = 0.75 * 0.95 * 0.5 * 44 / 12 * removal_credit   # only carbon sold into durable uses (~half), net of 5% filter loss
     return dict(heat=burn_heat, chp=chp, biomethane=biomethane, split=split, split_credits=split + credits)
 
 scen = {

@@ -125,5 +125,31 @@ footer b{color:#fff;display:block;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.torch{animation:none}.tile{transition:none}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.menu a{padding:8px 8px;font-size:14px}}
 @media(max-width:760px){html{scroll-padding-top:170px}}
+/* phones: compact menu behind a button (only when scripts run; otherwise the full menu shows) */
+.menubtn{display:none}
+@media(max-width:760px){
+ .js .menubtn{display:inline-flex;align-items:center;margin-left:auto;min-height:44px;padding:0 16px;border:1px solid #2a7aa5;border-radius:8px;background:#0d4a6c;color:#fff;font:700 16px "Source Sans 3",sans-serif;cursor:pointer}
+ .js .menubtn[aria-expanded=true]{background:#1a6a93}
+ .js .menu{display:none;width:100%;margin-left:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:6px}
+ .js .menu.open{display:grid}
+ .js .menu a{justify-content:center;background:#073650;min-height:44px}
+ .js .menu a[aria-current]{background:#1a6a93;color:#fff}
+ .js .menu a.donate{grid-column:1/-1;background:var(--green)}
+ html.js{scroll-padding-top:80px}
+}
 .two .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:520px){.two .figs{grid-template-columns:minmax(0,1fr)}}
+
+/* clickable diagram */
+.machine .node{cursor:pointer;outline:none}
+.machine .node .hit{fill:transparent;stroke:transparent;stroke-width:3}
+.machine .node:hover .hit,.machine .node:focus-visible .hit{stroke:#9ed6ff;stroke-dasharray:5 4}
+.machine .node.on .hit{stroke:#fff;fill:rgba(255,255,255,.07);stroke-dasharray:none}
+.nodeinfo{position:relative;margin-top:12px;background:#06344f;border:1px solid #1a6a93;border-radius:10px;padding:16px 52px 16px 20px;color:#e3f2f9;max-width:780px}
+.nodeinfo h3{color:#fff}
+.nodeinfo p{margin:8px 0 6px}
+.nodeinfo ul{margin:0 0 10px;padding-left:20px}
+.nodeinfo a{color:#9ed6ff;font-weight:700}
+.nodeinfo .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:8px;background:#0d4a6c;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Economics | Elementals</title><meta name="description" content="Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Main"><a href="/">Home</a><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/economics" aria-current="page">Economics</a><a href="/ledger">Carbon ledger</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join">Get involved</a><a href="/#support" class="donate">Donate</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script><main><section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>Economics: does a facility pay?</h1><p>Running costs, profit and pay-back for one 200,000-tonne facility in Flanders, with carbon credits kept as a separate layer on top. The short answer: at central prices it roughly breaks even, and three prices decide the rest.</p></div></div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>The short version</h2>
+<ol class="steps b" style="margin-top:16px">
+<li><b>Roughly break-even at central prices</b>Rural (urea) and industrial-park sites earn back their capital plus an 8% return over 20 years, with nothing to spare. Pay-back is about 10 years.</li>
+<li><b>Port sites lose money without credits</b>Shipping CO₂ to North Sea storage costs about €2.2 million a year. EU-certified removal credits are what make it pay.</li>
+<li><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. With low prices every site loses €12–16 million a year; with high prices each earns €7–10 million.</li>
+<li><b>Farmers' gate fees matter</b>Farmers pay around €19–23 per tonne to have slurry processed today. A gate fee of €15 per tonne adds about €2.9 million a year and brings pay-back for rural and park sites to 6–7 years.</li>
+<li><b>Paying farmers for manure is not realistic yet</b>At central prices the plant can take manure for free but cannot pay for it. Only with high carbon and hydrogen prices could it pay €36–51 per tonne (up to €70 for a port site with credits).</li>
+</ol>
+</div>
+<div class="facts" style="margin-top:0">
+<div class="fact b"><strong>€40–88M</strong><p>capital per facility, depending on the site: about €40–65M with a hydrogen pipeline, €60–88M with a urea plant.</p><small>Class 5, ±30–50%</small></div>
+<div class="fact"><strong>€10–13M</strong><p>running costs a year, central case: electricity, staff, maintenance, consumables and disposal.</p><small>analysis/economics.py</small></div>
+<div class="fact b"><strong>~10 years</strong><p>pay-back for rural and industrial-park sites at central prices; 25 years for a port site without credits, 11 with them.</p><small>Before tax, no subsidies</small></div>
+<div class="fact"><strong>€0/t</strong><p>the most a facility could pay per tonne of feedstock at central prices and still earn 8% on its capital.</p><small>€36–51/t at high prices</small></div>
+</div>
+</div></section>
+
+<section class="band tint" id="calculator"><div class="wrap two">
+<div>
+<h2>Try your own prices</h2>
+<p style="margin-top:14px">The calculator runs the central case of the model for one facility. Choose a site type, then move the prices. Everything is in euro million a year unless stated.</p>
+<div id="ecoout" style="margin-top:18px"></div>
+<p class="src" id="econote" style="margin-top:12px"></p>
+</div>
+<div class="panel">
+<h3>Site and prices</h3>
+<div id="ecosite" class="cta" role="group" aria-label="Site type" style="margin-top:12px"></div>
+<div id="ecosl" style="margin-top:6px"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>One facility, one year (central case)</h2>
+<p style="margin-top:14px;color:var(--soft)">December 2026 prices, but with hydrogen at €4 per kg rather than today's €5, because a 20-year plant should not bank on the current gas price spike. Euro million a year.</p>
+<div class="scroll"><table style="margin-top:16px">
+<thead><tr><th>Line</th><th class="n">Port: pipeline + CO₂ storage</th><th class="n">Rural: urea</th><th class="n">Industrial park: hydrogen + CO₂ to greenhouses</th></tr></thead>
+<tbody>
+<tr><td>Capital (range)</td><td class="n">€41.5–65.0M</td><td class="n">€60.1–87.9M</td><td class="n">€39.5–61.0M</td></tr>
+<tr><th colspan="4">Revenue</th></tr>
+<tr><td>Hydrogen, 2,000 t at €4/kg</td><td class="n">8.0</td><td class="n">–</td><td class="n">8.0</td></tr>
+<tr><td>Urea, 20,000 t at €620/t</td><td class="n">–</td><td class="n">12.4</td><td class="n">–</td></tr>
+<tr><td>Carbon black, 5,700 t at €950/t</td><td class="n">5.4</td><td class="n">5.4</td><td class="n">5.4</td></tr>
+<tr><td>Sludge gate fees, 10,000 t at €100/t</td><td class="n">1.0</td><td class="n">1.0</td><td class="n">1.0</td></tr>
+<tr><td>CO₂ to greenhouses at €20/t</td><td class="n">–</td><td class="n">–</td><td class="n">0.3</td></tr>
+<tr><td>K-struvite, liquid fertiliser, aggregate</td><td class="n">0.5</td><td class="n">0.5</td><td class="n">0.5</td></tr>
+<tr><th>Total revenue</th><th class="n">14.9</th><th class="n">19.3</th><th class="n">15.3</th></tr>
+<tr><th colspan="4">Running costs</th></tr>
+<tr><td>Electricity at €100/MWh all-in</td><td class="n">4.1 (41 GWh)</td><td class="n">4.2 (42 GWh)</td><td class="n">3.9 (39 GWh)</td></tr>
+<tr><td>Staff: 35 people, 24/7 shifts</td><td class="n">2.8</td><td class="n">2.8</td><td class="n">2.8</td></tr>
+<tr><td>Maintenance 3%, insurance and overheads 1% of capital</td><td class="n">2.1</td><td class="n">3.0</td><td class="n">2.0</td></tr>
+<tr><td>Membranes, chemicals, plasma parts, laboratory</td><td class="n">0.8</td><td class="n">0.8</td><td class="n">0.8</td></tr>
+<tr><td>CO₂ transport and storage at €125/t</td><td class="n">2.2</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td>Solid digestate out as soil improver</td><td class="n">0.3</td><td class="n">0.3</td><td class="n">0.3</td></tr>
+<tr><td>Off-site incineration of sludge solids</td><td class="n">0.5</td><td class="n">0.5</td><td class="n">0.5</td></tr>
+<tr><th>Total running costs</th><th class="n">12.8</th><th class="n">11.5</th><th class="n">10.3</th></tr>
+<tr><th>Cash margin (EBITDA)</th><th class="n">2.1</th><th class="n">7.8</th><th class="n">5.0</th></tr>
+<tr><td>Capital charge: 8% return over 20 years</td><td class="n">5.4</td><td class="n">7.5</td><td class="n">5.1</td></tr>
+<tr><th>Profit after the capital charge</th><th class="n">−3.3</th><th class="n">+0.2</th><th class="n">−0.1</th></tr>
+<tr><td>Simple pay-back</td><td class="n">25 years</td><td class="n">9.5 years</td><td class="n">10 years</td></tr>
+<tr><td>Low case / high case profit</td><td class="n">−15.7 / +6.8</td><td class="n">−11.8 / +9.0</td><td class="n">−12.3 / +9.7</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">Feedstock taken at zero cost, as in the blueprint. No carbon credits, no subsidies, before tax. Low case: hydrogen €3/kg, carbon black €400/t (low-grade filler), electricity €130/MWh, expensive end of the capital range, 45 staff. High case: €5.5/kg, €1,200/t, €75/MWh (renewable PPA), cheap end of capital, 28 staff. Calculation: analysis/economics.py.</p>
+<div class="two" style="margin-top:26px">
+<div>
+<h3>Where the money goes</h3>
+<p style="margin-top:8px">Electricity is the largest running cost: about 41 GWh a year, of which the plasma torches take 24. The rest is hydrogen compression (6), the other plant loads (8: gas upgrading about 4.4, membrane filtration about 1.3, pumps, mixers and buildings), CO₂ conditioning at port sites (2) and a small heat pump for winter (0.5). The "other loads" figure was a 7 GWh placeholder; it is now built up item by item.</p>
+<p>The capital list no longer contains the pyrolysis unit (€1.9–4.4M), but now includes a grid connection (€1–3M) and, where used, CO₂ conditioning (€3–6M at port sites) or a CO₂ line to greenhouses (€1–2M).</p>
+</div>
+<div class="honest"><h3>What the numbers do not include</h3><ul>
+<li>Subsidies. Belgian biomethane investment premiums and Flemish or EU innovation grants could lower the capital; they are left out on purpose.</li>
+<li>Tax, inflation, construction time and the cost of finding customers.</li>
+<li>A price premium for low-carbon hydrogen. A refinery replacing grey hydrogen avoids about 9 kg of CO₂ per kg under the EU emissions trading system, worth some €0.7 per kg at €80 a tonne, but nobody has to pay it.</li>
+<li>Real vendor quotes. Every capital line is a scaled estimate.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band tint" id="power"><div class="wrap two">
+<div>
+<h2>Power supply</h2>
+<p style="margin-top:14px">A facility draws about 5 MW around the clock. That is too much for the site itself: covering 41 GWh a year with solar panels would take roughly 43 MW of panels, some 40 hectares. The realistic set-up is:</p>
+<ul style="padding-left:20px">
+<li><b>A high-voltage grid connection</b>, now in the capital list at €1–3 million.</li>
+<li><b>A power purchase agreement with new wind or solar.</b> The ledger only counts power as renewable if the contract adds new capacity.</li>
+<li><b>Rooftop and floating solar</b> on the buffer ponds for part of the daytime load.</li>
+<li><b>Flexibility instead of a big battery.</b> A few hours of gas storage lets the torches run harder when power is cheap and slower when it is dear. Belgian day-ahead prices swung by €111/MWh within the average day in 2025.</li>
+</ul>
+</div>
+<div class="facts" style="margin-top:0">
+<div class="fact b"><strong>~5 MW</strong><p>continuous demand of one facility; a 100,000-tonne methane hub would need about 48 MW.</p><small>analysis/economics.py</small></div>
+<div class="fact b"><strong>€82.6</strong><p>per MWh: average Belgian day-ahead price in 2025. The model uses €100 all-in with grid fees.</p><small>Electricity Maps</small></div>
+<div class="fact"><strong>150 g</strong><p>CO₂ per kWh on today's Belgian grid, which is why electricity is the plant's largest emission.</p><small><a href="/ledger">Carbon ledger</a></small></div>
+</div>
+</div></section>
+
+<section class="band" id="credits"><div class="wrap">
+<h2>Carbon credits: a separate layer on top</h2>
+<p style="margin-top:14px">Credits are not in the base case. They are added on top, with three rules: only the <b>removal</b> box of the <a href="/ledger">carbon ledger</a> can earn a removal credit; a tonne is sold once; and avoided emissions are not sold as credits, because they already count for someone else.</p>
+<div class="scroll"><table class="stack" style="margin-top:16px">
+<thead><tr><th>Stream</th><th>Tonnes a year</th><th>Can it earn credits?</th><th>Price used</th></tr></thead>
+<tbody>
+<tr><td>Biogenic CO₂ to geological storage (port sites)</td><td>~15,700 t after the conditioning electricity</td><td>Yes. The EU certification methodology for BioCCS was adopted in February 2026. CO₂ sent to greenhouses or drinks earns nothing.</td><td>€100 / €200 / €350</td></tr>
+<tr><td>Solid carbon in durable uses</td><td>~10,400 t</td><td>Not yet: there is no approved methodology for solid carbon from methane splitting. The Commission is considering methods for other permanent removals.</td><td>€0 / €0 / €135</td></tr>
+<tr><td>Biochar (only with the optional add-on)</td><td>~3,700 t</td><td>Yes, under the same EU methodology and voluntary standards.</td><td>about €135</td></tr>
+<tr><td>Hydrogen, carbon black and urea replacing fossil products</td><td>~32,000–39,000 t</td><td>No. The fossil plants they replace are in the EU emissions trading system or CBAM, so the saving already counts there. Its value shows up in what buyers will pay.</td><td>–</td></tr>
+<tr><td>Manure methane no longer escaping</td><td>~3,900 t</td><td>No. Farm methane is in Belgium's national inventory and climate target; selling it again as a credit would double count.</td><td>–</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">Prices are low / central / high in euro per tonne of CO₂. 10% of credit revenue plus €0.1 million a year is deducted for verification, registry fees and the buffer pool.</p>
+<div class="two" style="margin-top:26px">
+<div>
+<h3>What credits change</h3>
+<ul style="padding-left:20px;margin-top:8px">
+<li><b>Port sites:</b> about €2.7 million a year net at €200 a tonne. That covers the cost of storing the CO₂ and turns a 25-year pay-back into 11 years. With a €15 gate fee on top, the port site earns €2.3 million a year after its capital charge.</li>
+<li><b>Rural and park sites:</b> nothing in the central case, because their CO₂ is used rather than stored, and solid carbon has no methodology yet.</li>
+<li><b>If solid carbon gets a methodology</b> at biochar-like prices, every site gains about €1.2 million a year.</li>
+</ul>
+</div>
+<div class="honest"><h3>Why we do not count on credits</h3><ul>
+<li>The market is thin. Offtake deals for engineered removals fell from 24 million credits in January–August 2025 to 6 million in the same months of 2026, mostly because demand for BioCCS dropped.</li>
+<li>Indicative BioCCS prices are €210–390 a tonne, but a few large buyers dominate the market.</li>
+<li>The EU carbon price was about €81 a tonne in November 2026. Removals may one day enter the EU system, but nothing is decided.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band tint" id="feedstock"><div class="wrap two">
+<div>
+<h2>Feedstock: who pays whom?</h2>
+<p style="margin-top:14px">Feedstock price is a setting in the model. A negative price is a gate fee the farmer pays the plant; a positive price is the plant paying the farmer. The blueprint assumed zero.</p>
+<p>Today farmers pay to get rid of surplus manure. Separating pig slurry into an exportable solid and a liquid fraction costs about €19–23 per tonne in Dutch research; Flemish farmers with surplus manure likewise pay to have it processed or exported. A plant charging less than that still saves the farmer money.</p>
+<p>Could farmers one day be paid for their waste, as collectors now pay for sorted plastic? Only if the products are worth more. The maximum the plant can pay, and still earn its 8% return, is:</p>
+</div>
+<div class="scroll"><table style="margin-top:0">
+<thead><tr><th>Maximum feedstock price, € per tonne</th><th class="n">Low</th><th class="n">Central</th><th class="n">High</th></tr></thead>
+<tbody>
+<tr><td>Port: pipeline + CO₂ storage</td><td class="n">−83</td><td class="n">−17</td><td class="n">+36</td></tr>
+<tr><td>Port, with removal credits</td><td class="n">−76</td><td class="n">−3</td><td class="n">+70</td></tr>
+<tr><td>Rural: urea</td><td class="n">−62</td><td class="n">+1</td><td class="n">+47</td></tr>
+<tr><td>Industrial park</td><td class="n">−65</td><td class="n">−1</td><td class="n">+51</td></tr>
+</tbody></table>
+<p class="src" style="margin-top:10px">Applies to the 190,000 t of the clean line. A negative number is the gate fee the plant needs. Feedstock is assumed delivered at the gate, as farmers' transport is usually arranged today.</p>
+</div>
+</div></section>
+
+<section class="band" id="size"><div class="wrap two">
+<div>
+<h2>How big should a facility be?</h2>
+<p style="margin-top:14px">Bigger plants are cheaper per tonne, but manure is mostly water, so every extra tonne has to be trucked from further away. We modelled both, with the facility size and the local feedstock density as settings per region.</p>
+<p>In Flanders, feedstock is dense, so trucking stays cheap and does not stop plants from growing: from 200,000 to 400,000 tonnes the cost per tonne falls by about €9, while the average haul grows only from 14 to 20 km. What really limits size is everything else: twice the trucks through the same villages, permits, competition for feedstock with existing digesters, and putting too much in one place if it fails.</p>
+<p><b>So:</b> 200,000–400,000 tonnes where feedstock is dense, smaller where it is not. Regions are set in the model by filling in their own feedstock density, prices and haul costs.</p>
+</div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Feed per year</th><th class="n">Plant cost per t</th><th class="n">Trucking per t</th><th class="n">Average haul</th><th class="n">Truckloads per working day</th></tr></thead>
+<tbody>
+<tr><td>60,000 t</td><td class="n">€115</td><td class="n">€4.4</td><td class="n">8 km</td><td class="n">9</td></tr>
+<tr><td>200,000 t</td><td class="n">€91</td><td class="n">€5.5</td><td class="n">14 km</td><td class="n">30</td></tr>
+<tr><td>400,000 t</td><td class="n">€82</td><td class="n">€6.5</td><td class="n">20 km</td><td class="n">59</td></tr>
+<tr><td>800,000 t</td><td class="n">€74</td><td class="n">€8.0</td><td class="n">28 km</td><td class="n">119</td></tr>
+<tr><td>All of Flanders in one Antwerp plant (8.44 Mt)</td><td class="n">–</td><td class="n">~€14</td><td class="n">~75 km</td><td class="n">~1,250</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">Plant cost: capital charge plus running costs per tonne of feed, port site, central case, before product revenue and feedstock price. Capital scales with size to the power 0.75 (plasma 0.9), staff to the power 0.5. Collectable feedstock 250 t per km² a year (Flanders' estimated 8.44 Mt over 13,625 km², about 40% of it available to a new plant). Trucking €2.5 per tonne plus €0.15 per tonne-km, 20% of the tonnage trucked back out as fertiliser and soil improver.</p>
+<p style="margin-top:14px">One plant for all of Flanders would need about 1,250 truckloads every working day, cost some €116 million a year in transport and emit about 57,000 t of CO₂ from the trucks alone. That is why the better way to get scale is to move gas, not manure.</p>
+</div>
+</div></section>
+
+<section class="band dark" id="hub"><div class="wrap">
+<h2>Explored option: move gas, not manure</h2>
+<p style="margin-top:14px;color:#c6dde8;max-width:75ch">Instead of trucking manure to large facilities, local digesters, new or existing, clean their biogas and inject it into the gas grid. A central plasma hub in the Port of Antwerp takes the same amount of gas out of the grid, backed by green-gas certificates, splits it next to the existing hydrogen pipelines and the planned CO₂ network. Digestate stays local. This is an option we explored, not the base design.</p>
+<div class="two" style="margin-top:22px">
+<div>
+<h3 style="color:#fff">How it would work</h3>
+<ol class="steps b">
+<li><b>Spokes</b>Digesters of around 60,000 tonnes upgrade their biogas to grid quality and inject it into the Fluvius distribution grid or, for larger ones, directly into Fluxys' high-pressure grid, as Belgium's first direct injection did in 2025.</li>
+<li><b>Certificates</b>The Flemish regulator has issued guarantees of origin for green gas since 2020. The hub buys and cancels them for the gas it takes out.</li>
+<li><b>Hub</b>A 100,000-tonne methane hub, fed by about 42 spokes, makes some 25,000 t of hydrogen and 75,000 t of carbon a year and needs about 48 MW of power.</li>
+</ol>
+</div>
+<div class="figs" style="margin-top:0">
+<div class="b"><strong>€85</strong><span>per MWh of biomethane: what splitting earns at central prices, after electricity</span></div>
+<div class="g"><strong>€62</strong><span>per MWh: cost of producing biomethane and moving it through the grid (EU average production cost 2025)</span></div>
+<div class="b"><strong>€13</strong><span>per MWh: the hub's own capital and running costs (about €100M of plant)</span></div>
+<div class="g"><strong>€103</strong><span>per MWh: what manure biomethane fetched in 2025 with its certificates in transport-fuel markets</span></div>
+</div>
+</div>
+<div class="two" style="margin-top:26px">
+<div>
+<h3 style="color:#fff">What it gains</h3>
+<ul style="color:#e3f2f9;padding-left:20px">
+<li>No manure on the motorway: spokes collect within about 8 km.</li>
+<li>Existing biogas plants can join, which is faster and cheaper than new facilities.</li>
+<li>Scale where it helps: one large plasma plant, one power connection, one carbon-black logistics site in a port, hydrogen straight into the pipelines.</li>
+<li>Digestate and its nitrogen are handled locally, where the nutrient rules apply.</li>
+</ul>
+</div>
+<div>
+<h3 style="color:#fff">What it costs or risks</h3>
+<ul style="color:#e3f2f9;padding-left:20px">
+<li><b>The certificate market sets the price.</b> At central prices the whole chain earns about €9 per MWh. But if spokes can sell manure biomethane into transport-fuel markets at around €103 per MWh, the hub cannot match that unless hydrogen or carbon prices are high.</li>
+<li><b>The CO₂ stays at the spokes.</b> Each spoke separates its own CO₂ in small amounts. Unless it is liquefied and trucked to Antwerp, it is vented, and the stored-CO₂ removal disappears.</li>
+<li><b>Removal claims get weaker.</b> Under mass balance, the carbon at the hub physically comes from grid gas. Avoided-emission claims work this way; removal credits for the solid carbon are unlikely to be accepted.</li>
+<li><b>Grid limits.</b> Local distribution grids fill up in summer, when little gas is used; spokes may need reverse-flow compressors to push gas up into the transmission grid.</li>
+<li>Many small upgraders means many small sources of methane slip to control.</li>
+</ul>
+</div>
+</div>
+<div class="scroll"><table class="stack" style="margin-top:24px;color:#e3f2f9">
+<thead><tr><th></th><th>Stand-alone facilities (base design)</th><th>Hub-and-spoke</th><th>One giant Antwerp plant</th></tr></thead>
+<tbody>
+<tr><td>Manure transport</td><td>~14 km average, ~30 truckloads a day each</td><td>~8 km to the nearest spoke</td><td>~75 km, ~1,250 truckloads a day</td></tr>
+<tr><td>Stored CO₂ (removal)</td><td>At port sites</td><td>Only if spokes liquefy and ship their CO₂</td><td>Yes, but at the cost of the trucks</td></tr>
+<tr><td>Removal credits for solid carbon</td><td>Possible once a methodology exists</td><td>Unlikely under mass balance</td><td>Possible</td></tr>
+<tr><td>First step</td><td>A new 200,000-t plant</td><td>Retrofit existing digesters, then a hub</td><td>One very large project</td></tr>
+<tr><td>Main risk</td><td>Carbon black price</td><td>Certificate prices and rules</td><td>Traffic, permits, a single point of failure</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="retrofit"><div class="wrap two">
+<div>
+<h2>Retrofitting existing biogas plants</h2>
+<p style="margin-top:14px">Flanders already has dozens of farm and food-industry digesters that burn their biogas in an engine for green power. Their green-power certificates run for a fixed period, 10 to 20 years depending on the installation and when it started, with extension options, and the Flemish government expects many biogas installations to reach the end of that period in the coming years. Since September 2026, Flanders also no longer awards those certificates for hours with negative power prices.</p>
+<p>For such a plant, adding gas upgrading and a grid injection cabin turns it into a spoke. For a digester of about 60,000 tonnes this costs in the order of €2–3.5 million, and the gas can then be sold with guarantees of origin instead of burned. In 2026 the Belgian gas sector federation also offers an investment premium for biomethane installations, including ones added to an existing biogas plant.</p>
+<p>These plants are the natural first customers and the obvious hosts for the <a href="/plan">Phase 2 slipstream pilot</a>: a containerised plasma unit on a side stream of their gas, without building a new digester.</p>
+</div>
+<div class="honest"><h3>What still needs checking</h3><ul>
+<li>Injection costs and capacity with Fluvius and Fluxys, plant by plant, including whether reverse-flow compression is needed.</li>
+<li>Whether guarantees of origin and EU sustainability certificates can be combined to support low-carbon hydrogen claims at the hub.</li>
+<li>Real biomethane production costs for Flemish manure-heavy plants; the EU averages used here range from €61 to €80 per MWh.</li>
+<li>Whether spokes can liquefy and deliver their CO₂ to the Antwerp CO₂ network at a reasonable cost.</li>
+</ul></div>
+</div></section>
+
+<section class="band tint"><div class="wrap src">
+<b>Sources and assumptions</b>
+<ol>
+<li>Calculation: analysis/economics.py (with analysis/ledger.py) in the project's GitHub repository. Discount rate 8%, 20 years, before tax.</li>
+<li>Gas price: TTF front month about €79/MWh in early December 2026. OilPrice.com.</li>
+<li>Hydrogen: ACER on conventional hydrogen costs (a little over €2/kg at €30–40 gas); Elementals assumption €4/kg central.</li>
+<li>Carbon black: N550 averaged about €0.93/kg FOB in Europe in Q1 2026. Procurement Resource.</li>
+<li>Urea: €605–745/t in early November 2026. UkrAgroConsult.</li>
+<li>Electricity: Belgian day-ahead average €82.6/MWh in 2025, average daily swing €111/MWh. Electricity Maps, Grid Review 2025.</li>
+<li>CO₂ transport and storage €100–150/t: Table.Media, 19 February 2026.</li>
+<li>EU CRCF permanent-removal methodologies (BioCCS, biochar, DACCS): Delegated Regulation (EU) 2026/285, adopted 3 February 2026; CO₂ sent to utilisation earns no permanent removal units (Annex). European Commission; Council document ST-6272-2026.</li>
+<li>BioCCS credit prices €210–390/t (indicative): Senken. Biochar about €135/t: Puro.earth index, August 2026, via Regreener. Offtake volumes 6 million credits in January–August 2026 against 24 million a year earlier: Argus Media, 16 September 2026.</li>
+<li>EU carbon price about €81/t: OPIS, November 2026.</li>
+<li>Slurry processing cost €19–23/t: Wageningen University research, via Pig Business.</li>
+<li>Biomethane: EU production cost average €61/MWh in 2025, TTF €37.7 and TTF plus manure certificates €103/MWh (DK, NL, DE): ACER. European average production cost €75–80/MWh: Ifri, June 2026.</li>
+<li>Green-gas guarantees of origin in Flanders since 2020: VREG. First direct biomethane injection into Fluxys' high-pressure grid: Fluxys, 2025. Reverse flow for surplus distribution-grid biomethane: ENTSOG.</li>
+<li>Green-power certificates: support period and extensions, VEKA; biogas installations reaching the end of support, Flemish government explanatory note; no certificates at negative prices, Solar Magazine, 14 September 2026. Biomethane investment premium 2026: Gas.be.</li>
+</ol>
+</div></section>
+
+<script>
+{
+const SITE={
+ port:{label:'Port',capex:53.25,gwh:40.79,ship:17800,store:16020,use:0,urea:0},
+ rural:{label:'Rural (urea)',capex:74.0,gwh:41.61,ship:0,store:0,use:0,urea:19966},
+ park:{label:'Industrial park',capex:50.25,gwh:38.66,ship:0,store:0,use:16020,urea:0}};
+const S=[
+ {id:'h2',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.25,v:4,dec:2},
+ {id:'cb',label:'Carbon black',unit:'€/t',min:0,max:2000,step:50,v:950},
+ {id:'urea',label:'Urea (rural sites)',unit:'€/t',min:300,max:900,step:10,v:620},
+ {id:'pw',label:'Electricity, all-in',unit:'€/MWh',min:40,max:200,step:5,v:100},
+ {id:'feed',label:'Feedstock price (minus = gate fee)',unit:'€/t',min:-40,max:40,step:1,v:0},
+ {id:'ts',label:'CO₂ transport and storage (port)',unit:'€/t',min:50,max:200,step:5,v:125},
+ {id:'cr',label:'BioCCS removal credit (port)',unit:'€/t',min:0,max:400,step:10,v:0},
+ {id:'sc',label:'Solid-carbon removal credit',unit:'€/t',min:0,max:300,step:5,v:0},
+ {id:'cx',label:'Capital cost',unit:'% of central',min:70,max:150,step:5,v:100}];
+const CRF=0.08/(1-Math.pow(1.08,-20)),H2=2010.6,CB=5690,DUR=10424;
+let site='port';
+const sl=document.getElementById('ecosl'),out=document.getElementById('ecoout'),note=document.getElementById('econote'),st=document.getElementById('ecosite');
+sl.innerHTML=S.map(s=>`<label for="e-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}</span><span id="eo-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="e-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1677e0">`).join('');
+st.innerHTML=Object.entries(SITE).map(([k,v])=>`<button type="button" class="btn o" data-s="${k}" aria-pressed="${k===site}" style="min-height:40px;font-size:15px;cursor:pointer">${v.label}</button>`).join('');
+const v=id=>+document.getElementById('e-'+id).value;
+const m=x=>(x<0?'−':'')+'€'+Math.abs(x).toFixed(1)+'M';
+function calc(){
+ const s=SITE[site],cx=s.capex*v('cx')/100;
+ const rev=(s.urea?0:H2*v('h2')/1000)+s.urea*v('urea')/1e6+CB*v('cb')/1e6+1.0+s.use*20/1e6+0.5+Math.max(0,-v('feed'))*190000/1e6;
+ const cost=s.gwh*v('pw')/1000+2.8+cx*0.04+0.8+s.ship*v('ts')/1e6+0.3+0.5+Math.max(0,v('feed'))*190000/1e6;
+ let cred=Math.max(0,s.store-s.ship*0.12/1000*150)*v('cr')/1e6+DUR*v('sc')/1e6;
+ if(cred>0)cred-=0.1+0.1*cred;
+ const ebitda=rev+cred-cost,cap=cx*CRF,profit=ebitda-cap,pb=ebitda>0?cx/ebitda:Infinity,maxf=v('feed')+profit*1e6/190000;
+ return {cx,rev,cost,cred,ebitda,cap,profit,pb,maxf};
+}
+function draw(){
+ for(const s of S){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.unit==='% of central'?x+'%':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
+ st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===site));
+ const r=calc();
+ const rows=[['Capital',m(r.cx)],['Revenue',m(r.rev)],['Running costs',m(r.cost)],['Carbon credits (net)',m(r.cred)],['Cash margin (EBITDA)',m(r.ebitda)],['Capital charge (8%, 20 yr)',m(r.cap)],['Profit after capital charge',m(r.profit)],['Simple pay-back',isFinite(r.pb)?r.pb.toFixed(1)+' years':'never'],['Most it could pay per tonne of feedstock',(r.maxf<0?'−':'')+'€'+Math.abs(r.maxf).toFixed(0)+'/t']];
+ out.innerHTML='<div class="scroll"><table><tbody>'+rows.map((x,i)=>`<tr${i===6||i===8?' style="font-weight:700"':''}><td>${x[0]}</td><td class="n" style="font-variant-numeric:tabular-nums">${x[1]}</td></tr>`).join('')+'</tbody></table></div>';
+ note.textContent=(r.maxf<0?`At these prices the plant needs a gate fee of about €${Math.abs(r.maxf).toFixed(0)} per tonne to earn an 8% return.`:`At these prices the plant could pay up to about €${r.maxf.toFixed(0)} per tonne for its feedstock and still earn an 8% return.`)+' Credits are only earned by port sites (stored CO₂) or by solid carbon once a methodology exists.';
+}
+sl.addEventListener('input',draw);
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
+draw();
+}
+</script>
+</main><footer class="band"><div class="wrap">
+<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
+<div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
+<div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
+<div><b>Support the work</b><a href="/#support">Donate to Elementals Recycling</a></div>
+<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
+</div></footer></body></html>

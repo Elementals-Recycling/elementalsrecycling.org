@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carbon ledger | Elementals</title><meta name="description" content="The Elementals Recycling carbon ledger: permanent removal, avoided emissions and the plant&#x27;s own emissions, kept apart, per facility and for Flanders.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
-<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main"><a href="/">Home</a><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/ledger" aria-current="page">Carbon ledger</a><a href="/plan">The plan</a><a href="/#join">Get involved</a><a href="/#support" class="donate">Donate</a></nav></div></header><main><section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>The carbon ledger</h1><p>Every tonne in its own box: carbon removed from the air, fossil emissions avoided, and what the plant itself emits.</p></div></div></section>
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Main"><a href="/">Home</a><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/economics">Economics</a><a href="/ledger" aria-current="page">Carbon ledger</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join">Get involved</a><a href="/#support" class="donate">Donate</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script><main><section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>The carbon ledger</h1><p>Every tonne in its own box: carbon removed from the air, fossil emissions avoided, and what the plant itself emits.</p></div></div></section>
 
 <section class="band"><div class="wrap two">
 <div>
@@ -11,9 +11,9 @@
 <p>The plant also emits: it uses electricity, some methane escapes, and trucks bring in the waste. Those tonnes are subtracted before we state a net figure.</p>
 </div>
 <div class="facts" style="margin-top:0">
-<div class="fact g"><strong>~30,000 t</strong><p>CO₂ permanently removed per year by a port-site facility: biochar, solid carbon in durable uses, and biogenic CO₂ sent to storage.</p><small>Central case, range 26,600–33,600 t</small></div>
+<div class="fact g"><strong>~26,000 t</strong><p>CO₂ permanently removed per year by a port-site facility: solid carbon in durable uses and biogenic CO₂ sent to storage.</p><small>Central case, range 24,500–27,900 t</small></div>
 <div class="fact b"><strong>~35,000 t</strong><p>CO₂e of fossil emissions avoided: hydrogen replacing grey hydrogen, carbon black replacing oil-based black, manure methane kept out of the air.</p><small>Central case, range 26,100–43,700 t</small></div>
-<div class="fact"><strong>~9,000 t</strong><p>CO₂e emitted by the plant itself, mostly from grid electricity. With renewable power this falls to about 1,400 t.</p><small>Central case, range 1,400–20,100 t</small></div>
+<div class="fact"><strong>~9,000 t</strong><p>CO₂e emitted by the plant itself, mostly from grid electricity. With renewable power this falls to about 1,400 t.</p><small>Central case, range 1,400–20,200 t</small></div>
 </div>
 </div></section>
 
@@ -24,7 +24,6 @@
 <thead><tr><th>Line</th><th>How it is worked out</th><th class="n">Central</th><th class="n">Range</th></tr></thead>
 <tbody>
 <tr><th colspan="4">Removal</th></tr>
-<tr><td>Biochar in soil</td><td>3,360 t biochar × 38% carbon × 80% still there after 100 years × 44/12</td><td class="n">3,700</td><td class="n">2,400–5,700</td></tr>
 <tr><td>Solid carbon in durable uses</td><td>6,000 t carbon, 5% lost in the plant's own filters, half sold into concrete, asphalt, soil and durable plastics</td><td class="n">10,400</td><td class="n">9,300–11,000</td></tr>
 <tr><td>Biogenic CO₂ to storage</td><td>17,800 t CO₂ separated from the biogas, 90% stored after capture and shipping losses</td><td class="n">16,000</td><td class="n">15,100–16,900</td></tr>
 <tr><th colspan="4">Avoided</th></tr>
@@ -32,12 +31,12 @@
 <tr><td>Carbon black for tyres and rubber</td><td>The other half of the sold carbon, replacing furnace black at 3.3 t CO₂ per tonne</td><td class="n">9,400</td><td class="n">4,800–12,000</td></tr>
 <tr><td>Manure methane</td><td>100,000 t manure going straight into sealed digesters instead of open storage, 1.4 kg methane per tonne</td><td class="n">3,900</td><td class="n">1,100–7,600</td></tr>
 <tr><th colspan="4">Emitted by the plant</th></tr>
-<tr><td>Electricity</td><td>43 GWh (plasma torches 24, heat pump 3.7, hydrogen compression 6, CO₂ conditioning 2, other 7) at 150 g CO₂ per kWh</td><td class="n">−6,400</td><td class="n">0 to −13,800</td></tr>
+<tr><td>Electricity</td><td>41 GWh (plasma torches 24, hydrogen compression 6, CO₂ conditioning 2, other plant loads 8, winter heat top-up 0.5) at 150 g CO₂ per kWh</td><td class="n">−6,100</td><td class="n">0 to −13,900</td></tr>
 <tr><td>Methane losses</td><td>1% of the methane escaping from digesters, gas cleaning and storage</td><td class="n">−2,200</td><td class="n">−1,100 to −5,600</td></tr>
 <tr><td>Trucking</td><td>200,000 t hauled an average of 25 km</td><td class="n">−400</td><td class="n">−300 to −700</td></tr>
-<tr><th colspan="2">Net climate benefit</th><th class="n">~56,500</th><th class="n">32,800–75,900</th></tr>
+<tr><th colspan="2">Net climate benefit</th><th class="n">~53,100</th><th class="n">30,300–70,200</th></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:10px">The carbon black split matters for which box a tonne lands in, not for the total: carbon sold into tyres replaces fossil black (avoided), carbon sold into concrete or asphalt stays stored (removal). Either way it adds about 20,000 t. Low and high ends combine every uncertain factor in the same direction, so the true figure is very likely inside the range. Calculation: analysis/ledger.py in the project repository.</p>
+<p class="src" style="margin-top:10px">The carbon black split matters for which box a tonne lands in, not for the total: carbon sold into tyres replaces fossil black (avoided), carbon sold into concrete or asphalt stays stored (removal). Either way it adds about 20,000 t. Low and high ends combine every uncertain factor in the same direction, so the true figure is very likely inside the range. There is no biochar line: since December 2026 pyrolysis is no longer part of the base design (see <a href="/digestate">Solid digestate</a>). The pressed solids leave as soil improver, and their carbon is not counted as removal because most of it breaks down within years. Calculation: analysis/ledger.py in the project repository.</p>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -47,19 +46,19 @@
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Site type</th><th class="n">Removal</th><th class="n">Avoided</th><th class="n">Emitted</th><th class="n">Net</th></tr></thead>
 <tbody>
-<tr><td>Port: hydrogen pipeline + CO₂ storage</td><td class="n">30,200</td><td class="n">35,400</td><td class="n">9,100</td><td class="n"><b>56,500</b></td></tr>
-<tr><td>Rural: urea for local farms</td><td class="n">14,200</td><td class="n">43,300</td><td class="n">9,300</td><td class="n"><b>48,200</b></td></tr>
-<tr><td>Industrial park: hydrogen sold, CO₂ to greenhouses</td><td class="n">14,200</td><td class="n">35,400</td><td class="n">8,800</td><td class="n"><b>40,800</b></td></tr>
+<tr><td>Port: hydrogen pipeline + CO₂ storage</td><td class="n">26,400</td><td class="n">35,400</td><td class="n">8,800</td><td class="n"><b>53,100</b></td></tr>
+<tr><td>Rural: urea for local farms</td><td class="n">10,400</td><td class="n">43,300</td><td class="n">8,900</td><td class="n"><b>44,800</b></td></tr>
+<tr><td>Industrial park: hydrogen sold, CO₂ to greenhouses</td><td class="n">10,400</td><td class="n">35,400</td><td class="n">8,500</td><td class="n"><b>37,400</b></td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px">Tonnes of CO₂e per year, central case. CO₂ used in greenhouses or drinks returns to the air within days, so it is counted as zero.</p>
 </div>
 <div>
 <h2>Flanders as a whole</h2>
 <div class="facts" style="margin-top:14px">
-<div class="fact b"><strong>~2.0 Mt</strong><p>CO₂e net per year from 42 facilities, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small>Range 1.0–3.0 Mt</small></div>
-<div class="fact g"><strong>~3%</strong><p>of the 66.4 Mt the Flemish Region emitted in 2024. About 0.8 Mt of it is permanent removal.</p><small>Range 1.5–4.4%</small></div>
+<div class="fact b"><strong>~1.9 Mt</strong><p>CO₂e net per year from 42 facilities, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small>Range 0.9–2.7 Mt</small></div>
+<div class="fact g"><strong>~3%</strong><p>of the 66.4 Mt the Flemish Region emitted in 2024 (2.8%). About 0.6 Mt of it is permanent removal.</p><small>Range 1.4–4.1%</small></div>
 </div>
-<p style="margin-top:18px">Earlier versions of the blueprint claimed about 90,000 t per facility and 3.8 Mt for Flanders. That figure was never derived step by step, it counted urea as carbon storage, it used a biochar tonnage four times too high, and it did not subtract the plant's own emissions. We have withdrawn it.</p>
+<p style="margin-top:18px">Earlier versions of the blueprint claimed about 90,000 t per facility and 3.8 Mt for Flanders. That figure was never derived step by step, it counted urea as carbon storage, it used a biochar tonnage four times too high (biochar has since left the base design), and it did not subtract the plant's own emissions. We have withdrawn it.</p>
 </div>
 </div></section>
 
@@ -81,16 +80,16 @@
 <div class="honest"><h3>What still needs proving</h3><ul>
 <li>The methane figure, 8,000 t per facility, rests on about 100 m³ of biogas per tonne of waste. That is high for a manure-heavy mix; the feedstock mix will be checked and every line above scales with it.</li>
 <li>Manure methane depends on how the manure was stored before. Measured storage losses in northern Europe are often well below inventory defaults, which is why the range is wide.</li>
-<li>Carbon black in durable uses has no approved removal methodology yet. Biochar and stored biogenic CO₂ do (EU Carbon Removal Certification Framework and voluntary standards). Credits are worked out in the next step of the economics.</li>
+<li>Carbon black in durable uses has no approved removal methodology yet. Stored biogenic CO₂ has one: the EU adopted certification methodologies for BioCCS, biochar and direct air capture in February 2026 (Delegated Regulation (EU) 2026/285). What credits could add is on the <a href="/economics#credits">economics page</a>.</li>
 <li>Grid electricity is the largest emission. Contracted renewable power only counts if it is genuinely additional.</li>
 <li>Not yet counted: rock weathering (field results are far below the theoretical maximum), fertiliser replaced by the recovered nutrients, and nitrous oxide from storage and fields. These come with the nitrogen work and a full life-cycle assessment.</li>
 </ul></div>
 <div class="src" style="margin-top:24px"><b>Sources</b><ol>
-<li>Elementals Recycling Blueprint, revised draft December 2026, Section 8; calculation in analysis/ledger.py.</li>
+<li>Elementals Recycling Blueprint, revised draft December 2026, Section 8; calculation in analysis/ledger.py (base design without pyrolysis).</li>
 <li>IEA, Global Hydrogen Review 2024: unabated natural-gas hydrogen emits 10–12 kg CO₂e per kg. iea.org</li>
 <li>TNO, Decarbonisation options for the Dutch carbon black industry, 2020 (about 3.3 t CO₂ per t at Cabot Rotterdam); Rosner et al., Journal of Cleaner Production 436, 2024 (global range). tno.nl, doi.org/10.1016/j.jclepro.2023.140224</li>
 <li>EU CBAM default emission intensities for urea (about 1.5–1.6 t CO₂e per t). taxation-customs.ec.europa.eu</li>
-<li>IPCC 2019 Refinement, Vol. 4, Ch. 2, Appendix 4: biochar carbon content (manure 0.38) and 100-year persistence. ipcc-nggip.iges.or.jp</li>
+<li>European Commission, Delegated Regulation (EU) 2026/285: CRCF certification methodologies for permanent carbon removals (DACCS, BioCCS, biochar), adopted 3 February 2026. climate.ec.europa.eu</li>
 <li>Petersen et al., PLOS ONE 2016, methane from pig slurry; Rodhe et al. 2012, measured storage emissions in northern Europe.</li>
 <li>Nowtricity and Electricity Maps, Belgian grid carbon intensity 2024–2025 (about 110–180 g CO₂e per kWh).</li>
 <li>Statistiek Vlaanderen, Broeikasgasemissies (2024 data).</li>

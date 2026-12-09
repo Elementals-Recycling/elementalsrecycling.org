@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solid digestate | Elementals</title><meta name="description" content="The pressed solids leave as soil improver; phosphorus recovery and biochar are options.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Main"><a href="/">Home</a><a href="/#routes" aria-current="page">Routes</a><a href="/value">Why split?</a><a href="/economics">Economics</a><a href="/ledger">Carbon ledger</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join">Get involved</a><a href="/#support" class="donate">Donate</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script><main><section class="band pagehead"><div class="wrap"><div class="tile g" aria-hidden="true"><span class="no">Route 4</span><span class="sym">SD</span><span class="nm">Solid digestate</span></div><div><h1>The pressed solids of the digestate leave as soil improver. Biochar is an option, not the plan.</h1><p>The pressed solids leave as soil improver; phosphorus recovery and biochar are options.</p></div></div></section><section class="band"><div class="wrap two">
+<div>
+<h2>What is left after digestion</h2>
+<p style="margin-top:14px">After 30 to 40 days in the digesters, a screw press or decanter splits the digestate. The liquid fraction goes to membrane filtration and becomes liquid fertiliser and clean water. The solid fraction is about 15% of the mass: some 30,000 tonnes a year in a 200,000-tonne facility, still about 70% water, rich in organic matter and phosphorus.</p>
+<p>Flanders already has more manure phosphorus than its fields may take, so these solids cannot simply go back onto local land. They have to leave the region in a useful form, or the phosphorus has to be taken out.</p>
+<h3 style="margin-top:22px">The base design: soil improver for export</h3>
+<p style="margin-top:8px">The solids are hygienised and composted, then sold or given to regions that are short of organic matter. Flemish manure processors already treat and export separated manure solids, so the route and the rules exist. The economics count it as a cost of about €10 per tonne (range €0 to €25), roughly €0.3 million a year.</p>
+</div>
+<div>
+<div class="facts" style="margin-top:0">
+<div class="fact"><strong>~30,000 t</strong><p>pressed solids a year, about 28% dry matter (8,400 t).</p><small>Blueprint mass balance, analysis/calc.py</small></div>
+<div class="fact"><strong>0 t</strong><p>CO₂ booked as removal for the solids: most of their carbon breaks down in soil within years.</p><small><a href="/ledger">Carbon ledger</a></small></div>
+<div class="fact b"><strong>8.1 GWh</strong><p>heat a year to keep the digesters warm. Recovered plasma heat, 8.2 GWh, now covers it in the central case.</p><small>analysis/calc.py</small></div>
+<div class="fact"><strong>~€0.2M</strong><p>a year: what a pyrolysis add-on would earn after paying for itself, in the central case. Between −€1.0M and +€1.5M.</p><small>analysis/economics.py</small></div>
+</div>
+</div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+<h2>Four ways to use the solids</h2>
+<div class="scroll"><table class="stack" style="margin-top:16px">
+<thead><tr><th>Option</th><th>What it does</th><th>Carbon</th><th>Status in our design</th></tr></thead>
+<tbody>
+<tr><td><b>Soil improver for export</b></td><td>Hygienised, composted solids go to arable regions short of organic matter.</td><td>Not counted: most of it returns to the air as CO₂ within years.</td><td>Base design</td></tr>
+<tr><td><b>Phosphorus recovery</b></td><td>Acid extraction or ash treatment pulls the phosphorus out as a mineral fertiliser, so it can be sold anywhere. Phosphate rock is on the EU list of critical raw materials.</td><td>Not a carbon route.</td><td>Option, to be worked out with the nutrient step</td></tr>
+<tr><td><b>Hydrothermal carbonisation</b></td><td>Cooks the wet solids under pressure at about 200 °C. No drying needed, so it fits a plant without spare heat.</td><td>The char is less stable than biochar; not counted as removal.</td><td>Option</td></tr>
+<tr><td><b>Pyrolysis to biochar</b></td><td>Dries the solids and heats them without oxygen. Biochar holds water and nutrients in soil.</td><td>Removal: about 3,700 t CO₂ a year, certifiable under the EU framework.</td><td>Optional add-on where it pays</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Why biochar left the base design</h2>
+<p style="margin-top:14px">Biochar was in the first blueprint. In December 2026 we took it out of the base design, for three reasons.</p>
+<ol class="steps">
+<li><b>Drying eats the heat</b>Pressed solids are about 70% water. Drying them to 90% dry matter takes about 18.6 GWh of heat a year, two thirds of everything the plant needed. Without the dryer, the plasma's waste heat covers the digesters on its own.</li>
+<li><b>Small money</b>About 3,360 t of biochar at €300 a tonne is €1.0 million a year. Removal credits at the August 2026 market level of about €135 a tonne add some €0.5 million.</li>
+<li><b>Real cost</b>A pyrolysis unit of €1.9–4.4 million, a belt dryer, a heat pump or extra fuel for the remaining heat gap, and staff. In the central case the add-on earns about €0.2 million a year after paying back its capital: not worth the complexity at the start.</li>
+</ol>
+<p>Pyrolysis stays available as a bolt-on. It makes sense where removal credits fetch more, where solar greenhouse dryers can do most of the drying, or where the solids cannot be exported.</p>
+</div>
+<div>
+<h3>Heat balance without the dryer</h3>
+<div class="scroll"><table style="margin-top:10px">
+<thead><tr><th>GWh per year</th><th class="n">Favourable</th><th class="n">Central</th><th class="n">Tough</th></tr></thead>
+<tbody>
+<tr><td>Warming the digesters</td><td class="n">7.8</td><td class="n">8.1</td><td class="n">13.6</td></tr>
+<tr><td>Recovered plasma heat</td><td class="n">11.8</td><td class="n">8.2</td><td class="n">5.8</td></tr>
+<tr><th>Balance over the year</th><th class="n">+4.0</th><th class="n">0.0</th><th class="n">−7.8</th></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:8px">Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55 °C). Plasma heat = 60% of the electricity not stored in the products. Calculation: analysis/calc.py.</p>
+<p style="margin-top:14px">In the central case the year balances, but winter needs about 1.6 GWh more than the torches give. A small heat pump on the torch cooling water (about 0.5 GWh of electricity) or a heat buffer closes that. The tough case shows why the digesters should stay mesophilic (37 °C).</p>
+<p>With pyrolysis added, the central case would need 26.7 GWh of heat and have about 15.7 GWh: a gap of 11 GWh, which is why the first blueprint's claim that waste heat removes all drying energy was withdrawn.</p>
+</div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+<div class="honest"><h3>What still needs proving</h3><ul>
+<li>How much solid fraction there really is, and how dry the press gets it. Both depend on the feedstock mix.</li>
+<li>The price of the export outlet. Separated manure solids are a traded product, but the price swings with nutrient rules in the receiving regions.</li>
+<li>Which phosphorus recovery route fits, and at what cost: this belongs with the nitrogen and nutrient work.</li>
+<li>If the pyrolysis add-on is used: the carbon content and stability of high-ash digestate biochar must be tested and certified before it earns credits.</li>
+</ul></div>
+<div class="src" style="margin-top:24px"><b>Sources</b><ol>
+<li>Elementals Recycling Blueprint, revised draft December 2026, Sections 2, 3 and 7; analysis/calc.py and analysis/economics.py.</li>
+<li>Biochar credit price: Puro.earth biochar index about €135 per tonne in August 2026, as reported by Regreener. regreener.earth</li>
+<li>European Commission, Delegated Regulation (EU) 2026/285: certification methodologies for permanent removals, including biochar carbon removal. climate.ec.europa.eu</li>
+<li>Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II: phosphate rock and phosphorus. eur-lex.europa.eu</li>
+</ol></div>
+</div></section>
+<section class="band tint"><div class="wrap next"><a href="/carbon">← Solid carbon</a><a href="/rock">Rock weathering →</a></div></section></main><footer class="band"><div class="wrap">
+<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
+<div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
+<div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
+<div><b>Support the work</b><a href="/#support">Donate to Elementals Recycling</a></div>
+<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
+</div></footer></body></html>

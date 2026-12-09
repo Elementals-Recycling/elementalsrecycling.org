@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elementals Recycling</title><meta name="description" content="Elementals Recycling turns Flanders&#x27; organic waste into solid carbon, clean hydrogen and fossil-free fertiliser.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
-<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/ledger">Carbon ledger</a><a href="/plan">The plan</a><a href="/#join">Get involved</a><a href="/#support" class="donate">Donate</a></nav></div></header><main><section class="band hero"><div class="wrap">
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/economics">Economics</a><a href="/ledger">Carbon ledger</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join">Get involved</a><a href="/#support" class="donate">Donate</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script><main><section class="band hero"><div class="wrap">
 <h1>Organic waste can pull carbon down instead of pushing it up.</h1>
 <p class="lead" style="margin-top:18px">Elementals Recycling takes manure, crop residues, household organics and sewage sludge, and returns them to their elements: solid carbon that stays out of the sky, clean hydrogen, fossil-free fertiliser and clean water. One facility. Nine drawdown routes.</p>
-<figure style="margin:0"><div id="machine" class="machine" role="img" aria-label="Diagram: manure, crop residues and household organics feed three clean digesters; sewage sludge feeds one isolated digester. The digesters make biogas; the cleaning unit separates it into biogenic CO₂ and methane. Plasma torches split the methane into solid carbon and hydrogen. Each site chooses where the hydrogen goes: a pipeline, or on to ammonia and urea. Urea also takes the CO₂; otherwise the CO₂ goes to storage or other uses. Digestate becomes clean water and biochar; the sludge line yields K-struvite."></div><figcaption style="font-size:15px;color:#b4cfdc;margin-top:6px">The digesters make biogas, about 55% methane and 45% CO₂, and the cleaning unit separates the two. Dashed lines are choices made per site: hydrogen goes into a pipeline, or on to ammonia and urea. Only urea needs the CO₂; otherwise it is stored or sold.</figcaption></figure>
+<figure style="margin:0"><div id="machine" class="machine" role="group" aria-label="Interactive diagram: manure, crop residues and household organics feed three clean digesters; sewage sludge feeds one isolated digester. The digesters make biogas; the cleaning unit separates it into biogenic CO₂ and methane. Plasma torches split the methane into solid carbon and hydrogen. Each site chooses where the hydrogen goes: a pipeline, or on to ammonia and urea. Urea also takes the CO₂; otherwise the CO₂ goes to storage or other uses. Digestate becomes clean water and a solid fraction used as soil improver; the sludge line yields K-struvite. Each part of the diagram is a button that opens a short explanation below it."></div>
+<div id="nodeinfo" class="nodeinfo" aria-live="polite" hidden></div>
+<figcaption style="font-size:15px;color:#b4cfdc;margin-top:6px">The digesters make biogas, about 55% methane and 45% CO₂, and the cleaning unit separates the two. Dashed lines are choices made per site: hydrogen goes into a pipeline, or on to ammonia and urea. Only urea needs the CO₂; otherwise it is stored or sold. <b style="color:#e3f2f9">Tap or click any part of the diagram</b> for a short explanation and its key numbers.</figcaption></figure>
 <div class="figs">
 <div class="g"><strong>200,000 t</strong><span>of wet organic waste a year in the example facility</span></div>
-<div class="g"><strong>~30,000 t</strong><span>CO₂ permanently removed per facility each year: biochar, solid carbon, stored CO₂</span></div>
+<div class="g"><strong>~26,000 t</strong><span>CO₂ permanently removed per facility each year: solid carbon in durable uses and stored CO₂</span></div>
 <div class="b"><strong>2,000 t</strong><span>clean hydrogen per year, no CO₂ from the split</span></div>
 <div class="b"><strong>~35,000 t</strong><span>CO₂e of fossil emissions avoided per facility each year</span></div>
-<div class="g"><strong>~56,000 t</strong><span>CO₂e net per facility per year, after the plant's own emissions</span></div>
+<div class="g"><strong>~53,000 t</strong><span>CO₂e net per facility per year, after the plant's own emissions</span></div>
 <div class="b"><strong>~3%</strong><span>of Flanders' 2024 emissions, net, with a network of 42 facilities</span></div>
 </div>
 <p style="font-size:14px;color:#9fbccb;margin-top:12px">Figures are for one example facility treating 200,000 tonnes of wet organic waste a year, about one forty-second of Flanders' estimated 8.44 million tonnes. Carbon figures are central estimates for a port site that sends its hydrogen into a pipeline and its CO₂ to storage; every line, with its range, is in the <a href="/ledger" style="color:#cfeaff">carbon ledger</a>. All are Class 5 engineering projections from the Elementals Recycling Blueprint, pending pilot validation and a full life-cycle assessment.</p>
@@ -20,13 +22,14 @@
 <section class="band" id="routes"><div class="wrap">
 <h2>Nine ways one facility draws down carbon</h2>
 <p style="margin-top:14px;color:var(--soft)">Green routes work with nature: soil, rock, water and plants. Blue routes run on clean hydrogen chemistry. Each one has its own page with the full detail.</p>
-<div class="table"><a class="tile g" href="/methane"><span class="no">Route 1</span><span class="sym">CH₄</span><span class="nm">Methane capture</span><span class="ds">Stop manure and waste from leaking a gas 80× stronger than CO₂.</span><span class="go">Read the route →</span></a><a class="tile b" href="/hydrogen"><span class="no">Route 2</span><span class="sym">H₂</span><span class="nm">Clean hydrogen</span><span class="ds">Split biomethane with plasma. Hydrogen out, no CO₂ from the split.</span><span class="go">Read the route →</span></a><a class="tile b" href="/carbon"><span class="no">Route 3</span><span class="sym">C</span><span class="nm">Solid carbon</span><span class="ds">Lock biogenic carbon into solid carbon black instead of air.</span><span class="go">Read the route →</span></a><a class="tile g" href="/biochar"><span class="no">Route 4</span><span class="sym">Bc</span><span class="nm">Biochar</span><span class="ds">Turn solid digestate into stable char that stays in soil for centuries.</span><span class="go">Read the route →</span></a><a class="tile g" href="/rock"><span class="no">Route 5</span><span class="sym">Ca</span><span class="nm">Rock weathering</span><span class="ds">Basalt dust that slowly turns CO₂ into dissolved bicarbonate.</span><span class="go">Read the route →</span></a><a class="tile g" href="/nutrients"><span class="no">Route 6</span><span class="sym">NPK</span><span class="nm">Fossil-free fertiliser</span><span class="ds">Green urea, K-struvite and liquid fertiliser replace fossil inputs.</span><span class="go">Read the route →</span></a><a class="tile b" href="/sludge"><span class="no">Route 7</span><span class="sym">F</span><span class="nm">Clean sludge</span><span class="ds">Keep PFAS and heavy metals off food soils, recover the nutrients.</span><span class="go">Read the route →</span></a><a class="tile g" href="/water"><span class="no">Route 8</span><span class="sym">H₂O</span><span class="nm">Water and Azolla</span><span class="ds">Clean water buffers under floating solar, with a protein fern on top.</span><span class="go">Read the route →</span></a><a class="tile b" href="/co2"><span class="no">Route 9</span><span class="sym">CO₂</span><span class="nm">Every CO₂ molecule</span><span class="ds">Pure biogenic CO₂ to urea, storage, greenhouses or protein.</span><span class="go">Read the route →</span></a></div>
+<div class="table"><a class="tile g" href="/methane"><span class="no">Route 1</span><span class="sym">CH₄</span><span class="nm">Methane capture</span><span class="ds">Stop manure and waste from leaking a gas 80× stronger than CO₂.</span><span class="go">Read the route →</span></a><a class="tile b" href="/hydrogen"><span class="no">Route 2</span><span class="sym">H₂</span><span class="nm">Clean hydrogen</span><span class="ds">Split biomethane with plasma. Hydrogen out, no CO₂ from the split.</span><span class="go">Read the route →</span></a><a class="tile b" href="/carbon"><span class="no">Route 3</span><span class="sym">C</span><span class="nm">Solid carbon</span><span class="ds">Lock biogenic carbon into solid carbon black instead of air.</span><span class="go">Read the route →</span></a><a class="tile g" href="/digestate"><span class="no">Route 4</span><span class="sym">SD</span><span class="nm">Solid digestate</span><span class="ds">The pressed solids leave as soil improver; phosphorus recovery and biochar are options.</span><span class="go">Read the route →</span></a><a class="tile g" href="/rock"><span class="no">Route 5</span><span class="sym">Ca</span><span class="nm">Rock weathering</span><span class="ds">Basalt dust that slowly turns CO₂ into dissolved bicarbonate.</span><span class="go">Read the route →</span></a><a class="tile g" href="/nutrients"><span class="no">Route 6</span><span class="sym">NPK</span><span class="nm">Fossil-free fertiliser</span><span class="ds">Green urea, K-struvite and liquid fertiliser replace fossil inputs.</span><span class="go">Read the route →</span></a><a class="tile b" href="/sludge"><span class="no">Route 7</span><span class="sym">F</span><span class="nm">Clean sludge</span><span class="ds">Keep PFAS and heavy metals off food soils, recover the nutrients.</span><span class="go">Read the route →</span></a><a class="tile g" href="/water"><span class="no">Route 8</span><span class="sym">H₂O</span><span class="nm">Water and Azolla</span><span class="ds">Clean water buffers under floating solar, with a protein fern on top.</span><span class="go">Read the route →</span></a><a class="tile b" href="/co2"><span class="no">Route 9</span><span class="sym">CO₂</span><span class="nm">Every CO₂ molecule</span><span class="ds">Pure biogenic CO₂ to urea, storage, greenhouses or protein.</span><span class="go">Read the route →</span></a></div>
 </div></section>
 
 <section class="band dark"><div class="wrap two">
 <div>
 <h2>Why burn biogas when you can split it?</h2>
-<p style="margin-top:14px;color:#c6dde8">Most biogas plants burn their gas for heat and power. Every carbon atom goes back into the air. Split the same methane and three quarters of its mass becomes a solid carbon product, and the rest becomes hydrogen, the most valuable gas in the energy transition.</p>
+<p style="margin-top:14px;color:#c6dde8">Most biogas plants burn their gas for heat and power. Every carbon atom goes back into the air. Split the same methane and three quarters of its mass becomes a solid carbon product, and the rest becomes hydrogen for industry that uses it today as a feedstock.</p>
+<p style="color:#c6dde8">At December 2026 prices splitting earns the most. It is not a sure thing: with cheap gas, low-grade carbon, or manure biomethane sold with transport-fuel certificates, other routes can earn more. The comparison lets you test that.</p>
 <div class="cta"><a class="btn" href="/value">Compare the value yourself</a></div>
 </div>
 <div class="figs" style="margin-top:0">
@@ -66,7 +69,7 @@
 <tbody>
 <tr><td>Green urea</td><td>Fossil urea made from natural gas</td></tr>
 <tr><td>Carbon black</td><td>Oil-based carbon black</td></tr>
-<tr><td>Biochar</td><td>Raw digestate spread on fields</td></tr>
+<tr><td>Soil improver</td><td>Raw digestate spread on saturated fields</td></tr>
 <tr><td>K-struvite</td><td>Mined phosphate and potash</td></tr>
 <tr><td>Liquid fertiliser</td><td>Synthetic ammonium and potassium</td></tr>
 <tr><td>Vitrified aggregate</td><td>Quarried construction aggregate</td></tr>
@@ -77,7 +80,7 @@
 <section class="band dark"><div class="wrap two">
 <div>
 <h2>Proof before concrete</h2>
-<p style="margin-top:14px;color:#c6dde8">We do not ask anyone to fund a €61–89 million plant on a diagram. The blueprint moves in two tested steps first.</p>
+<p style="margin-top:14px;color:#c6dde8">Nobody should fund a €40–90 million plant on a diagram. The blueprint moves in two tested steps first, and the <a href="/economics">economics</a> show honestly where it pays and where it does not yet.</p>
 <ol class="steps b">
 <li><b>Phase 1: laboratory proof</b>Test commercial plasma carbon black against real Flemish sludge for heavy metals, PFAS, microplastics and pharmaceuticals.</li>
 <li><b>Phase 2: 1-tonne-a-day pilot</b>Containerised upgrading, plasma, nitrogen and urea skids bolted onto an existing Flemish farm digester. Estimated €4.5–7.0 million.</li>
@@ -86,15 +89,18 @@
 </div>
 <div id="join">
 <h2>Get involved</h2>
-<p style="margin-top:14px;color:#c6dde8">We are looking for the partners who make the pilot real:</p>
+<p style="margin-top:14px;color:#c6dde8">Elementals Recycling is a small, independent initiative. We do not build plants ourselves: we want the idea checked, improved and built by people who can. <b style="color:#fff">We have no formal partners yet.</b></p>
+<h3 id="talk" style="margin-top:18px;color:#fff">Who we want to talk to</h3>
 <ul style="color:#e3f2f9;padding-left:20px">
-<li>Operators of Flemish farm digesters willing to host a slipstream pilot</li>
-<li>Municipalities and water utilities with sludge to treat</li>
-<li>Universities and labs for adsorption testing and the life-cycle assessment</li>
-<li>Impact investors and public funds for Phase 1 and 2</li>
+<li>Researchers in nutrient recovery and bio-based fertilisers, such as Ghent University's Biorefine group, to check the numbers and the life-cycle assessment</li>
+<li>Developers of plasma methane splitting, such as HiiROC, about running on biomethane</li>
+<li>Flemish biogas plants and manure processors, especially plants whose green-power certificates are ending, as possible pilot hosts</li>
+<li>Gas, hydrogen and CO₂ network operators and the Port of Antwerp-Bruges, about the <a href="/economics#hub">hub-and-spoke</a> option</li>
+<li>Companies that use carbon black: tyres, rubber, plastics, asphalt and concrete (<a href="/carbon#buyers">what we would ask them</a>)</li>
+<li>VLAIO and public funds, for advice on funding Phase 1 and 2</li>
 <li>Farmers who want fossil-free fertiliser in return for their manure</li>
 </ul>
-<p style="color:#e3f2f9">Write to <a href="mailto:danny@elementalsrecycling.org"><b>danny@elementalsrecycling.org</b></a></p>
+<p style="color:#e3f2f9">Being on this list does not mean they have agreed to anything. If you are one of them, write to <a href="mailto:danny@elementalsrecycling.org"><b>danny@elementalsrecycling.org</b></a>.</p>
 </div>
 </div></section>
 
@@ -132,7 +138,7 @@ const N={
  up:['col','Biogas cleaning'],pl:['torch','Plasma torches'],
  C:['el','Solid carbon','C','b'],H:['el','Hydrogen','H₂','b'],P:['pipe','Hydrogen pipeline'],A:['el','Ammonia','NH₃','b'],U:['el','Urea','N','g'],
  X:['el','Biogenic CO₂','CO₂','b'],S:['well','CO₂ storage or use'],
- B:['el','Biochar','Bc','g'],W:['el','Clean water','H₂O','b'],K:['el','K-struvite','PK','g']};
+ B:['el','Solid digestate','SD','g'],W:['el','Clean water','H₂O','b'],K:['el','K-struvite','PK','g']};
 const WIDE={in1:[.065,.08],in2:[.065,.34],in3:[.065,.60],in4:[.065,.90],dig:[.21,.32],tox:[.21,.88],up:[.36,.26],X:[.52,.07],S:[.70,.20],U:[.88,.24],pl:[.52,.42],H:[.70,.46],A:[.88,.48],P:[.88,.72],C:[.70,.72],B:[.36,.56],W:[.36,.07],K:[.52,.92]};
 const TALL={in1:[.13,.03],in2:[.38,.03],in3:[.63,.03],in4:[.87,.03],dig:[.30,.15],tox:[.85,.15],up:[.30,.29],B:[.62,.34],K:[.87,.29],pl:[.30,.45],W:[.62,.47],C:[.12,.60],H:[.42,.60],X:[.82,.58],P:[.14,.76],A:[.46,.76],S:[.84,.75],U:[.46,.92]};
 const E=[['in1','dig','g'],['in2','dig','g'],['in3','dig','g'],['in4','tox','s'],['dig','up','g'],['tox','up','s'],['up','pl','b'],['up','X','b'],['pl','C','b'],['pl','H','b'],['H','P','o'],['H','A','o'],['A','U','o'],['X','U','o'],['X','S','b'],['dig','B','g'],['dig','W','g'],['tox','K','s']];
@@ -150,6 +156,36 @@ function shape(t,x,y,r,n){
  const s=r*1.1,c=n[3]==='b'?['#1f86f0','#0b4fa3']:['#21a35c','#0c6b3a'];
  return `<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="7" fill="${c[1]}"/><rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s*.88}" rx="7" fill="${c[0]}"/><text x="${x}" y="${y+s*.12}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="${Math.round(s*.4)}" fill="#fff">${n[2]}</text>`;
 }
+const INFO={
+ in1:['Manure','About half of the feed: some 100,000 t of manure and slurry a year. Going straight from the barn into sealed tanks keeps storage methane out of the air.',['~3,900 t CO₂e a year of manure methane avoided (range 1,100–7,600)','Farmers in the region pay around €19–23 per tonne to have slurry processed today'],'/methane','Methane capture'],
+ in2:['Crop residues','Residues, spoiled harvests and processing rejects that are not used as animal feed. Feed streams stay with feed.',['Part of the 190,000 t clean line','Biogas yield per tonne still to be verified per feedstock'],'/methane','Methane capture'],
+ in3:['Household organics','Source-separated food and garden waste, kept apart from sewage sludge so it stays a clean feedstock.',['Part of the 190,000 t clean line'],'/methane','Methane capture'],
+ in4:['Sewage sludge','10,000 t a year in a separate, isolated line, so PFAS and metals never touch the clean products.',['About €100 per tonne in gate fees, minus off-site incineration of the solids','Fits around the Ghent sludge incinerator: still to be worked out'],'/sludge','Clean sludge'],
+ dig:['Clean line digesters','Three sealed tanks, 30–40 days, kept at 37 °C by heat recovered from the plasma torches.',['~20 million m³ of biogas a year, ~8,000 t of methane','1% methane loss assumed in the ledger (range 0.5–2.5%)'],'/methane','Methane capture'],
+ tox:['Isolated sludge digester','One smaller digester for sewage sludge with roadside grass. Its gas joins the shared stream only after cleaning; its solids and liquids stay separate.',['10,000 t a year'],'/sludge','Clean sludge'],
+ up:['Biogas cleaning','Dries the gas, removes hydrogen sulphide and siloxanes, and a membrane separates the CO₂ from the methane.',['~17,800 t of biogenic CO₂ separated a year','98–99% pure methane to the torches'],'/hydrogen','Clean hydrogen'],
+ pl:['Plasma torches','Electric plasma splits methane into solid carbon and hydrogen. The split itself makes no CO₂, but it needs a lot of electricity.',['8,000 t methane → 2,000 t hydrogen + 6,000 t carbon','~24 GWh electricity a year at an assumed 12 kWh per kg hydrogen','Not yet proven around the clock on biogas at this scale: that is the pilot\'s job'],'/hydrogen','Clean hydrogen'],
+ C:['Solid carbon','Carbon black, sold to industry. Only carbon that ends up in durable, never-burned uses counts as removal.',['~5,700 t sold a year','~10,400 t CO₂ stored in durable uses + ~9,400 t avoided in tyres and rubber','Price decides the business case: €400–1,200 per tonne'],'/carbon','Solid carbon'],
+ H:['Hydrogen','Used as an industrial feedstock in refineries and chemicals, replacing hydrogen made from natural gas. Not for heating or cars.',['2,000 t a year, about 5.5 t a day','~22,100 t CO₂e avoided a year'],'/hydrogen','Clean hydrogen'],
+ P:['Hydrogen pipeline','The cheapest route: compress and connect to the existing pipelines around Antwerp and Ghent.',['Belgium has about 613 km of hydrogen pipelines','€0.5–1.5M extra capital'],'/hydrogen','Clean hydrogen'],
+ A:['Ammonia','Only with a buyer next door. On its own it is the weakest route for the hydrogen.',['€8–13M extra capital','Toxic liquid to store and ship'],'/hydrogen','Clean hydrogen'],
+ U:['Urea','For rural sites far from a pipeline. Uses most of the CO₂, but releases it again on the field: urea is never counted as storage.',['~19,900 t a year','€22–30M extra capital'],'/nutrients','Fossil-free fertiliser'],
+ X:['Biogenic CO₂','Nearly half of biogas is CO₂ that plants took from the air months ago. It is already separated, so it is easy to capture.',['~17,800 t a year'],'/co2','Every CO₂ molecule'],
+ S:['CO₂ storage or use','Only geological storage is permanent removal. CO₂ in greenhouses or drinks returns to the air and counts as zero.',['Port sites: ~16,000 t stored a year','Transport and storage may cost €100–150 a tonne; EU-certified removal credits can pay for it'],'/economics#credits','Economics: credits'],
+ B:['Solid digestate','The pressed solids of the digestate. Since December 2026 they leave as soil improver; biochar is an optional add-on.',['~30,000 t a year, about 28% dry matter','Not counted as removal'],'/digestate','Solid digestate'],
+ W:['Clean water','Membranes turn the liquid digestate into concentrated fertiliser and clean water for the digesters and buffer ponds.',['Volumes still to be checked'],'/water','Water and Azolla'],
+ K:['K-struvite','Phosphorus and potassium recovered from cleaned sewage-sludge ash as a slow-release fertiliser.',['~250 t a year','Harder chemistry than ordinary struvite: needs lab work'],'/sludge','Clean sludge']};
+const inf=document.getElementById('nodeinfo');let cur=null;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function openNode(k){const d=INFO[k];if(!d)return;cur=k;
+ inf.innerHTML=`<button type="button" class="x" aria-label="Close explanation">×</button><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p><ul>${d[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a href="${d[3]}">${esc(d[4])} →</a>`;
+ inf.hidden=false;mark();const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;inf.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'});}
+function closeNode(){const k=cur;cur=null;inf.hidden=true;mark();if(k){const g=box.querySelector(`.node[data-k="${k}"]`);if(g)g.focus();}}
+function mark(){box.querySelectorAll('.node').forEach(g=>{const on=g.dataset.k===cur;g.classList.toggle('on',on);g.setAttribute('aria-expanded',on?'true':'false')})}
+box.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)openNode(g.dataset.k)});
+box.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(!g)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openNode(g.dataset.k)}});
+inf.addEventListener('click',e=>{if(e.target.closest('.x'))closeNode()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeNode()});
 const draw=()=>{
  const W=box.clientWidth,wide=W>=720,H=wide?Math.max(440,Math.min(W*.48,580)):Math.max(760,W*2.05);
  const L=wide?WIDE:TALL,r=wide?Math.min(38,W*.033):Math.min(30,W*.075),fs=wide?14:13;
@@ -159,10 +195,11 @@ const draw=()=>{
   s+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-opacity="${opt?.3:.45}" stroke-width="3" fill="none"${opt?' stroke-dasharray="7 6"':''}/><path class="flow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-width="3" fill="none" stroke-dasharray="4 14" opacity="${opt?.55:1}"/>`}
  if(wide){const lab=(a,b,t,dx,dy)=>{const [a1,b1]=P(a),[a2,b2]=P(b);return `<text x="${(a1+a2)/2+dx}" y="${(b1+b2)/2+dy}" text-anchor="middle" font-size="13" font-style="italic" fill="#9ed6ff" font-family="Source Sans 3,sans-serif" style="paint-order:stroke;stroke:#04263b;stroke-width:4px">${t}</text>`};
   s+=lab('dig','up','biogas',12,22)+lab('up','pl','methane (CH₄)',34,-4)}
- for(const k in N){const [x,y]=P(k),n=N[k];s+=shape(k,x,y,r,n);
+ for(const k in N){const [x,y]=P(k),n=N[k];s+=`<g class="node" data-k="${k}" role="button" tabindex="0" aria-controls="nodeinfo" aria-label="${n[1]}"><circle class="hit" cx="${x}" cy="${y+r*.25}" r="${r*1.25}"/>`+shape(k,x,y,r,n);
   const words=n[1].split(' '),lines=W<480&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[n[1]];
-  lines.forEach((ln,i)=>{s+=`<text x="${x}" y="${y+r*.9+fs+4+i*(fs+2)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#e3f2f9" font-family="Source Sans 3,sans-serif" style="paint-order:stroke;stroke:#04263b;stroke-width:4px">${ln}</text>`})}
- box.innerHTML=s+'</svg>';box.style.height=H+'px';
+  lines.forEach((ln,i)=>{s+=`<text x="${x}" y="${y+r*.9+fs+4+i*(fs+2)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#e3f2f9" font-family="Source Sans 3,sans-serif" style="paint-order:stroke;stroke:#04263b;stroke-width:4px">${ln}</text>`});s+='</g>'}
+ const fk=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.node')?document.activeElement.dataset.k:null;
+ box.innerHTML=s+'</svg>';box.style.height=H+'px';mark();if(fk){const g=box.querySelector(`.node[data-k="${fk}"]`);if(g)g.focus()}
 };
 const ro=new ResizeObserver(draw);ro.observe(box);
 const st=document.createElement('style');st.textContent='.flow{animation:fl 1.4s linear infinite}@keyframes fl{to{stroke-dashoffset:-18}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}';document.head.appendChild(st);

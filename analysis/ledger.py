@@ -8,6 +8,9 @@ Every figure is derived here from the settings below. Three boxes are kept apart
   EMITTED  greenhouse gas the facility itself causes (electricity, methane losses, transport)
 Net climate benefit = REMOVAL + AVOIDED - EMITTED. Only REMOVAL can ever back removal credits.
 
+Base design (Dec 2026): no pyrolysis/biochar. The solid digestate leaves as soil improver and is not
+booked as removal (its carbon is not stable enough to count). Biochar is an optional add-on, see calc.py.
+
 Units: tonnes CO2-equivalent per year, GWP100 from IPCC AR5 (CH4 = 28), as used in EU and Belgian
 inventory reporting. Run: python3 analysis/ledger.py
 """
@@ -30,7 +33,6 @@ FLANDERS = dict(
 # "low" = every factor at the end that makes the ledger look worse; "high" = the opposite.
 CASES = {
     "low": dict(
-        biochar_t=3_300, biochar_c=0.30, biochar_perm=0.65,    # IPCC manure biochar C 0.38 +/- 49%; 100-yr persistence
         cb_internal_loss=0.15,                                  # carbon black burned in filter regeneration / vitrification
         cb_durable=0.5,                                         # share of sold carbon black in durable, non-burned uses
         cb_fossil_t=1.9,                                        # t CO2 per t furnace carbon black avoided (LBNL low end)
@@ -40,22 +42,23 @@ CASES = {
         plant_ch4_loss=0.025,                                   # share of methane lost from digesters, upgrading, storage
         ccs_net=0.85,                                           # stored share of the biogenic CO2 after chain losses
         grid_g=300,                                             # g CO2e per kWh: marginal gas-fired power
-        other_gwh=10, haul_km=40),
+        heat_pump_gwh=3.0,                                      # tough heat case: thermophilic, ~9 GWh winter shortfall / COP 3
+        other_gwh=11, haul_km=40),
     "central": dict(
-        biochar_t=3_360, biochar_c=0.38, biochar_perm=0.80,
         cb_internal_loss=0.05, cb_durable=0.5, cb_fossil_t=3.3,  # TNO: Cabot Rotterdam ~3.3 t CO2/t
         h2_grey_kg=11.0, urea_fossil_t=1.5,                      # CBAM default values for urea ~1.5-1.6
         manure_ch4_kg=1.4,                                       # ~50 kg VS/t x 0.032 kg CH4/kg VS, minus residual
         plant_ch4_loss=0.01, ccs_net=0.90,
         grid_g=150,                                              # Belgian grid 2024-2025: ~110-180 depending on method
-        other_gwh=7, haul_km=25),
+        heat_pump_gwh=0.5,                                      # covers the ~1.6 GWh winter shortfall (calc.py)
+        other_gwh=8, haul_km=25),                                # bottom-up in economics.py: upgrading 4.4, UF/RO 1.3, rest 2.3
     "high": dict(
-        biochar_t=3_500, biochar_c=0.50, biochar_perm=0.89,
         cb_internal_loss=0.0, cb_durable=0.5, cb_fossil_t=4.0,
         h2_grey_kg=12.0, urea_fossil_t=2.0,
         manure_ch4_kg=2.7, plant_ch4_loss=0.005, ccs_net=0.95,
         grid_g=0,                                                # own or contracted renewable power
-        other_gwh=5, haul_km=15),
+        heat_pump_gwh=0.0,
+        other_gwh=6, haul_km=15),
 }
 
 # ---------------------------------------------------------------- site types (hydrogen and CO2 route per site)
@@ -66,7 +69,6 @@ SITES = {
 }
 
 PLASMA_KWH_PER_KG = 12       # paper Section 3
-HEAT_PUMP_GWH = 3.7          # closes the central heat gap (calc.py)
 H2_COMPRESS_KWH_PER_KG = 3   # into a pipeline
 UREA_MWH_PER_T = 0.45        # PSA, Haber-Bosch, urea synthesis (calc.py)
 CO2_COND_MWH_PER_T = 0.12    # drying, compression, liquefaction for shipping
@@ -87,7 +89,6 @@ def ledger(reg, f, site):
     cb_replacing = cb_sold - cb_durable               # tyres, rubber, inks: replaces furnace black
 
     removal = {
-        "Biochar in soil": f["biochar_t"] * f["biochar_c"] * f["biochar_perm"] * CO2_PER_C,
         "Carbon black in durable uses": cb_durable * CO2_PER_C,
         "Biogenic CO2 to geological storage": co2_free * f["ccs_net"] if s["co2"] == "storage" else 0,
     }
@@ -97,7 +98,7 @@ def ledger(reg, f, site):
         "Carbon black replacing furnace black": cb_replacing * f["cb_fossil_t"],
         "Manure methane no longer escaping": reg["manure_t"] * f["manure_ch4_kg"] / 1000 * GWP_CH4,
     }
-    gwh = (h2_t * PLASMA_KWH_PER_KG / 1000 + HEAT_PUMP_GWH + f["other_gwh"]
+    gwh = (h2_t * PLASMA_KWH_PER_KG / 1000 + f["heat_pump_gwh"] + f["other_gwh"]
            + (h2_t * H2_COMPRESS_KWH_PER_KG / 1000 if s["h2"] == "pipeline" else 0)
            + urea_t * UREA_MWH_PER_T / 1000
            + (co2_free * CO2_COND_MWH_PER_T / 1000 if s["co2"] == "storage" else 0))

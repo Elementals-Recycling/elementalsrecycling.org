@@ -10,7 +10,7 @@ THEMES = [
     ("methane", "CH₄", "Route 1", "Methane capture", "g", "Stop manure and waste from leaking a gas 80× stronger than CO₂."),
     ("hydrogen", "H₂", "Route 2", "Clean hydrogen", "b", "Split biomethane with plasma. Hydrogen out, no CO₂ from the split."),
     ("carbon", "C", "Route 3", "Solid carbon", "b", "Lock biogenic carbon into solid carbon black instead of air."),
-    ("biochar", "Bc", "Route 4", "Biochar", "g", "Turn solid digestate into stable char that stays in soil for centuries."),
+    ("digestate", "SD", "Route 4", "Solid digestate", "g", "The pressed solids leave as soil improver; phosphorus recovery and biochar are options."),
     ("rock", "Ca", "Route 5", "Rock weathering", "g", "Basalt dust that slowly turns CO₂ into dissolved bicarbonate."),
     ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea, K-struvite and liquid fertiliser replace fossil inputs."),
     ("sludge", "F", "Route 7", "Clean sludge", "b", "Keep PFAS and heavy metals off food soils, recover the nutrients."),
@@ -23,14 +23,17 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("index#join", "Get involved"), ("index#support", "Donate")]
+    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved"), ("index#support", "Donate")]
     links = []
     for href, label in items:
         on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
         h = "/" + ("" if href.startswith("index") else href) if "#" not in href else "/" + href.split("#",1)[0].replace("index","") + "#" + href.split("#",1)[1]
         cls = ' class="donate"' if label == "Donate" else ""
         links.append(f'<a href="{h}"{cls}{on}>{label}</a>')
-    return f'''<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
+    return (f'''<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a>'''
+            f'''<button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button>'''
+            f'''<nav class="menu" id="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
+            '''<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script>''')
 
 
 def tile(t, link=True, extra=""):
@@ -57,7 +60,7 @@ FOOT = '''<footer class="band"><div class="wrap">
 
 def page(pid, title, body, desc):
     return f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">
 {FONTS}<link rel="stylesheet" href="/site.css"></head>
 <body>{nav(pid)}<main>{body}</main>{FOOT}</body></html>
@@ -90,9 +93,16 @@ def main():
     (OUT / "ledger.html").write_text(page("ledger", "Carbon ledger | Elementals", ledger, "The Elementals Recycling carbon ledger: permanent removal, avoided emissions and the plant's own emissions, kept apart, per facility and for Flanders."))
     plan = (FRAG / "plan.html").read_text()
     (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Costs, revenue, rollout and the pilot that proves the Elementals Recycling Facility."))
+    for pid, title, desc in (("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders."),
+                             ("faq", "Questions and criticism | Elementals", "Honest answers to the hardest questions about Elementals Recycling: biogas, methane leaks, plasma hydrogen, carbon credits, nitrogen and biochar.")):
+        (OUT / f"{pid}.html").write_text(page(pid, title, (FRAG / f"{pid}.html").read_text(), desc))
     for i, t in enumerate(THEMES):
         (OUT / f"{t[0]}.html").write_text(theme_page(i, t))
-    print("built", len(THEMES) + 4, "pages")
+    # old address of route 4: forward to the solid digestate page
+    (OUT / "biochar.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Solid digestate | Elementals</title>'
+                                      '<link rel="canonical" href="https://elementalsrecycling.org/digestate"><meta http-equiv="refresh" content="0; url=/digestate">'
+                                      '</head><body><p>This page has moved to <a href="/digestate">Solid digestate</a>.</p></body></html>\n')
+    print("built", len(THEMES) + 6, "pages + 1 redirect")
 
 
 main()
