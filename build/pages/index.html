@@ -113,12 +113,13 @@ const N={
  in1:['heap','Manure'],in2:['heap','Crop residues'],in3:['heap','Household organics'],in4:['sludge','Sewage sludge'],
  dig:['dig','Clean line digesters'],tox:['tox','Isolated sludge digester'],
  up:['col','Biogas cleaning'],pl:['torch','Plasma core'],
- C:['el','Solid carbon','C','b'],H:['el','Hydrogen','H₂','b'],U:['el','Pipe, ammonia or urea','N','g'],X:['el','Biogenic CO₂','CO₂','b'],
+ C:['el','Solid carbon','C','b'],H:['el','Hydrogen','H₂','b'],P:['pipe','Hydrogen pipeline'],A:['el','Ammonia','NH₃','b'],U:['el','Urea','N','g'],
+ X:['el','Biogenic CO₂','CO₂','b'],S:['well','CO₂ storage or use'],
  B:['el','Biochar','Bc','g'],W:['el','Clean water','H₂O','b'],K:['el','K-struvite','PK','g']};
-const WIDE={in1:[.06,.10],in2:[.06,.38],in3:[.06,.66],in4:[.06,.92],dig:[.24,.36],tox:[.24,.86],up:[.42,.20],pl:[.60,.20],C:[.78,.06],H:[.78,.40],U:[.94,.40],X:[.60,.56],B:[.42,.52],W:[.42,.72],K:[.60,.88]};
-const TALL={in1:[.13,.03],in2:[.38,.03],in3:[.63,.03],in4:[.87,.03],dig:[.30,.18],tox:[.85,.18],up:[.30,.34],B:[.62,.30],K:[.85,.34],pl:[.30,.52],W:[.62,.44],X:[.62,.60],C:[.14,.80],H:[.46,.80],U:[.84,.80]};
-const E=[['in1','dig','g'],['in2','dig','g'],['in3','dig','g'],['in4','tox','s'],['dig','up','g'],['tox','up','s'],['up','pl','b'],['up','X','b'],['X','U','b'],['pl','C','b'],['pl','H','b'],['H','U','b'],['dig','B','g'],['dig','W','g'],['tox','K','s']];
-const col={g:'#4cd388',g2:'#4cd388',b:'#5fb4ff',s:'#9fb3bf'};
+const WIDE={in1:[.065,.08],in2:[.065,.34],in3:[.065,.60],in4:[.065,.90],dig:[.21,.32],tox:[.21,.88],up:[.36,.20],pl:[.52,.20],C:[.68,.06],H:[.68,.34],P:[.88,.20],A:[.88,.46],U:[.88,.72],X:[.52,.58],S:[.68,.86],B:[.36,.50],W:[.36,.70],K:[.52,.90]};
+const TALL={in1:[.13,.03],in2:[.38,.03],in3:[.63,.03],in4:[.87,.03],dig:[.30,.15],tox:[.85,.15],up:[.30,.29],B:[.62,.34],K:[.87,.29],pl:[.30,.45],W:[.62,.47],C:[.12,.60],H:[.42,.60],X:[.82,.58],P:[.14,.76],A:[.46,.76],S:[.84,.75],U:[.46,.92]};
+const E=[['in1','dig','g'],['in2','dig','g'],['in3','dig','g'],['in4','tox','s'],['dig','up','g'],['tox','up','s'],['up','pl','b'],['up','X','b'],['pl','C','b'],['pl','H','b'],['H','P','o'],['H','A','o'],['A','U','o'],['X','U','o'],['X','S','b'],['dig','B','g'],['dig','W','g'],['tox','K','s']];
+const col={g:'#4cd388',b:'#5fb4ff',s:'#9fb3bf',o:'#5fb4ff'};
 function shape(t,x,y,r,n){
  const k=n[0];
  if(k==='heap'||k==='sludge'){const c=k==='heap'?'#2fb36b':'#7d93a0',d=k==='heap'?'#167a44':'#566b77';
@@ -127,16 +128,18 @@ function shape(t,x,y,r,n){
  if(k==='tox'){const rr=r*.5;return `<rect x="${x-r*.95}" y="${y-r*.75}" width="${r*1.9}" height="${r*1.45}" rx="6" fill="none" stroke="#9fb3bf" stroke-dasharray="5 5"/><rect x="${x-rr}" y="${y-rr*.2}" width="${rr*2}" height="${rr*1.1}" fill="#566b77"/><path d="M${x-rr} ${y-rr*.2} A${rr} ${rr*.9} 0 0 1 ${x+rr} ${y-rr*.2}Z" fill="#7d93a0"/>`}
  if(k==='col'){const w=r*.55;return `<rect x="${x-w/2}" y="${y-r*.8}" width="${w}" height="${r*1.5}" rx="${w/2}" fill="#2a6f93"/><rect x="${x-w/2}" y="${y-r*.8}" width="${w/2.6}" height="${r*1.5}" rx="${w/5}" fill="#4a95bb"/>`}
  if(k==='torch'){return `<circle class="torch" cx="${x}" cy="${y}" r="${r*.95}" fill="url(#glow)"/><rect x="${x-r*.22}" y="${y-r*.15}" width="${r*.44}" height="${r*.9}" fill="#0b4fa3"/><path d="M${x} ${y-r*.75} Q${x+r*.3} ${y-r*.35} ${x} ${y-r*.12} Q${x-r*.3} ${y-r*.35} ${x} ${y-r*.75}Z" fill="#cfeaff"/>`}
+ if(k==='pipe'){const w=r*1.5,h=r*.42;return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#0b4fa3"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h*.4}" rx="${h/5}" fill="#5fb4ff" opacity=".7"/><rect x="${x-w/2-4}" y="${y-h*.8}" width="8" height="${h*1.6}" rx="2" fill="#1f86f0"/><rect x="${x+w/2-4}" y="${y-h*.8}" width="8" height="${h*1.6}" rx="2" fill="#1f86f0"/>`}
+ if(k==='well'){const w=r*1.4;return `<rect x="${x-w/2}" y="${y+r*.05}" width="${w}" height="${r*.5}" fill="#5b4632"/><rect x="${x-w/2}" y="${y+r*.05}" width="${w}" height="${r*.12}" fill="#8a6d4d"/><rect x="${x-r*.09}" y="${y-r*.55}" width="${r*.18}" height="${r*.95}" fill="#1f86f0"/><path d="M${x-r*.3} ${y+r*.25} L${x} ${y+r*.55} L${x+r*.3} ${y+r*.25}Z" fill="#cfeaff"/>`}
  const s=r*1.1,c=n[3]==='b'?['#1f86f0','#0b4fa3']:['#21a35c','#0c6b3a'];
  return `<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="7" fill="${c[1]}"/><rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s*.88}" rx="7" fill="${c[0]}"/><text x="${x}" y="${y+s*.12}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="${Math.round(s*.4)}" fill="#fff">${n[2]}</text>`;
 }
 const draw=()=>{
- const W=box.clientWidth,wide=W>=720,H=wide?Math.max(420,Math.min(W*.46,560)):Math.max(700,W*1.9);
+ const W=box.clientWidth,wide=W>=720,H=wide?Math.max(440,Math.min(W*.48,580)):Math.max(760,W*2.05);
  const L=wide?WIDE:TALL,r=wide?Math.min(38,W*.033):Math.min(30,W*.075),fs=wide?14:13;
  const P=k=>[L[k][0]*W,L[k][1]*(H-30)+10];
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="glow"><stop offset="0" stop-color="#7cc2ff" stop-opacity=".95"/><stop offset="1" stop-color="#1677e0" stop-opacity="0"/></radialGradient></defs>`;
- for(const [a,b,c] of E){const [x1,y1]=P(a),[x2,y2]=P(b),mx=wide?(x1+x2)/2:x1,my=wide?y1:(y1+y2)/2;
-  s+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-opacity=".45" stroke-width="3" fill="none"/><path class="flow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-width="3" fill="none" stroke-dasharray="4 14"/>`}
+ for(const [a,b,c] of E){const [x1,y1]=P(a),[x2,y2]=P(b),mx=wide?(x1+x2)/2:x1,my=wide?y1:(y1+y2)/2,opt=c==='o';
+  s+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-opacity="${opt?.3:.45}" stroke-width="3" fill="none"${opt?' stroke-dasharray="7 6"':''}/><path class="flow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-width="3" fill="none" stroke-dasharray="4 14" opacity="${opt?.55:1}"/>`}
  for(const k in N){const [x,y]=P(k),n=N[k];s+=shape(k,x,y,r,n);
   const words=n[1].split(' '),lines=W<480&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[n[1]];
   lines.forEach((ln,i)=>{s+=`<text x="${x}" y="${y+r*.9+fs+4+i*(fs+2)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#e3f2f9" font-family="Source Sans 3,sans-serif" style="paint-order:stroke;stroke:#04263b;stroke-width:4px">${ln}</text>`})}
