@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nitrogen | Elementals</title><meta name="description" content="What an Elementals Recycling facility does with manure nitrogen in Flanders: liquid concentrate, ammonium sulphate, the urea idea, ammonia emissions, and why struvite comes from the sludge line.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button><nav class="menu" id="menu" aria-label="Main"><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/economics">Economics</a><a href="/ledger">Carbon ledger</a><a href="/nitrogen" aria-current="page">Nitrogen</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join" class="cta">Get involved</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),l=b.querySelector('.lbl');const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);l.textContent=o?'Close':'Menu';document.documentElement.classList.toggle('menu-open',o)};b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script><main><section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>Nitrogen: take it out of the surplus, do not add to it</h1><p>Flanders and the Netherlands have too much manure nitrogen in too small an area. This page shows what one facility does with it, what is proven, what is only an idea, and where phosphorus and struvite fit in.</p></div></div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>The problem in four numbers</h2>
+<p style="margin-top:14px">Most of the nitrogen problem is ammonia from livestock: from barns, manure storage and spreading. It settles on nature areas and harms the habitats Europe protects. Flanders' Nitrogen Decree (Stikstofdecreet), approved in January 2024, aims to cut ammonia emissions by 40% by the end of 2030, compared with 2015.</p>
+<p>Manure is also the reason farmers in surplus areas pay to have it processed or exported. A facility that takes manure, digests it quickly in closed tanks and sends the nitrogen out of the region as a product attacks both problems. How much it really helps has to be measured, as the last section explains.</p>
+</div>
+<div class="facts" style="margin-top:0">
+<div class="fact"><strong>96%</strong><p>of Flanders' ammonia emissions come from agriculture.</p><small><a href="https://publicaties.vlaanderen.be/view-file/84713" rel="noopener">PAS progress report</a></small></div>
+<div class="fact"><strong>−40%</strong><p>ammonia by the end of 2030 compared with 2015: the target of the Flemish Nitrogen Decree.</p><small><a href="https://www.vlaanderen.be/stikstof-in-vlaanderen/maatregelen-om-stikstof-terug-te-dringen" rel="noopener">Flemish government</a></small></div>
+<div class="fact"><strong>39,300 t</strong><p>of manure nitrogen processed or exported in Flanders in 2025.</p><small><a href="https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/verwerking-en-export-van-dierlijke-mest" rel="noopener">Statistiek Vlaanderen</a></small></div>
+<div class="fact"><strong>440,000 t</strong><p>of manure nitrogen in the Netherlands in 2025, exactly at the national ceiling.</p><small><a href="https://www.cbs.nl/nl-nl/nieuws/2026/27/stikstof-in-dierlijke-mest-op-plafond-2025-fosfaat-nog-erboven" rel="noopener">CBS</a></small></div>
+</div>
+</div></section>
+
+<section class="band tint" id="facility"><div class="wrap two">
+<div>
+<h2>Where one facility's manure nitrogen goes</h2>
+<p style="margin-top:14px">A standard facility takes about 200,000 t of manure a year, carrying roughly <b>1,100 t of nitrogen</b> (800–1,400 t, depending on the animals). Digestion does not destroy nitrogen; it turns more of it into ammonium, about 700 t. That nitrogen can leave the plant in three ways:</p>
+<ol class="steps">
+<li><b>Liquid fertiliser concentrate (base design)</b>Membranes (ultrafiltration and reverse osmosis) concentrate the ammonium and potassium. If it meets the RENURE criteria, it can replace mineral fertiliser, and since February 2026 member states may allow it above the old 170 kg manure limit. It is trucked out to arable areas that need nitrogen.</li>
+<li><b>Ammonium sulphate by stripping (proven option)</b>Ammonia is stripped from the digestate and captured in acid. At a full-scale biogas plant studied by Ghent University researchers and partners, this recovered 57% of the ammonium as ammonium sulphate, for about €5.8 per tonne of digestate. For one facility that would be about 410 t of nitrogen, or 1,900 t of ammonium sulphate, a mineral fertiliser that travels well.</li>
+<li><b>Urea from manure nitrogen (an idea, not proven)</b>The stripped ammonia could in principle go into the plant's own urea reactor with its biogenic CO₂. That would make about 900 t of urea a year (1,500 t if all the ammonium were caught). Nobody does this at scale yet, and it is small next to the 28,400 t of urea a rural site makes from air nitrogen.</li>
+</ol>
+</div>
+<div>
+<div class="facts" style="margin-top:0">
+<div class="fact g"><strong>~1,100 t</strong><p>of manure nitrogen a year through one facility; about 23,000 t for a network of 21.</p><small>VLM standard values; analysis/ledger.py</small></div>
+<div class="fact b"><strong>57%</strong><p>of ammonium recovered as ammonium sulphate at full scale, at €5.8 per tonne of digestate.</p><small>Brienza et al., 2021</small></div>
+</div>
+<div class="honest" style="margin-top:20px"><h3>The rule for air-nitrogen urea</h3><ul>
+<li>Urea made with nitrogen from the air adds new nitrogen to the world. It is only a climate and nitrogen gain if it replaces imported fossil fertiliser one for one, and if it is sold where nitrogen is needed, not in surplus areas.</li>
+<li>That is why rural urea sites are one option among three, and why pipeline sites stop at hydrogen.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="ammonia"><div class="wrap two">
+<div>
+<h2>Does it lower ammonia emissions?</h2>
+<p style="margin-top:14px">Partly, and it must be measured. Manure that goes quickly from the barn into a sealed digester spends less time in open storage, where much ammonia and methane escape. But digestate has more ammonium and a higher pH than raw manure, so it can lose <i>more</i> ammonia when it is spread, unless it is injected into the soil, acidified, or turned into a concentrate or a salt first.</p>
+<p>So the honest answer is: the facility can cut ammonia, but only if the nitrogen leaves as a product (concentrate, ammonium sulphate or urea) rather than as digestate spread on nearby fields. The carbon ledger does not yet count any ammonia or nitrous oxide effect, in either direction.</p>
+</div>
+<div class="honest"><h3>Still to do</h3><ul>
+<li>Measure the ammonium share of our digestate in the pilot; the model assumes 65%.</li>
+<li>Add nitrous oxide (N₂O) from storage and spreading, and the mineral fertiliser that recovered nitrogen replaces, to the <a href="/ledger">carbon ledger</a>.</li>
+<li>Check with the VLM (Mestbank) how a facility's products count in the Flemish manure accounts, and whether they can be sold in the Netherlands.</li>
+<li>Ask nitrogen specialists, such as Ghent University's Biorefine group, which of the three exits fits Flemish rules best.</li>
+</ul></div>
+</div></section>
+
+<section class="band tint" id="struvite"><div class="wrap two">
+<div>
+<h2>Phosphorus: why struvite only from the sludge line?</h2>
+<p style="margin-top:14px">Struvite is a mineral (magnesium ammonium phosphate, or with potassium K-struvite) that forms when dissolved phosphate meets magnesium. To make it you need the phosphorus <i>dissolved</i>.</p>
+<ul style="padding-left:20px">
+<li><b>Sludge line:</b> the sludge solids are burned and almost all the phosphorus ends up in the ash. A mild acid dissolves it, the metals are filtered out, and K-struvite precipitates. That is why the blueprint puts struvite there (about 250 t a year).</li>
+<li><b>Clean line:</b> in manure digestate most of the phosphorus is not dissolved. It is bound to calcium and organic matter and leaves with the pressed solids. The liquid that goes to the membranes holds too little phosphate for a worthwhile struvite step.</li>
+</ul>
+<p>The clean line can still recover phosphorus, from the <b>solids</b>: dissolve it with acid and precipitate a phosphate salt, or ship the soil improver to regions that are short of phosphorus. Both are listed as options on the <a href="/digestate">solid digestate</a> page. Which pays best is a question for the pilot. Phosphorus matters: the EU lists phosphate rock and phosphorus as critical raw materials.</p>
+</div>
+<div class="facts" style="margin-top:0">
+<div class="fact"><strong>Ash</strong><p>Sludge line: phosphorus concentrated in incinerator ash, easy to dissolve, so struvite is the natural product.</p><small><a href="/sludge">Clean sludge</a></small></div>
+<div class="fact g"><strong>Solids</strong><p>Clean line: phosphorus sits mostly in the pressed solids, so recovery means acid treatment of the solids, not struvite from the liquid.</p><small><a href="/digestate">Solid digestate</a></small></div>
+</div>
+</div>
+<div class="wrap src" style="margin-top:24px"><b>Sources</b><ol>
+<li>Flemish government, <a href="https://www.vlaanderen.be/stikstof-in-vlaanderen/maatregelen-om-stikstof-terug-te-dringen" rel="noopener">measures to reduce nitrogen</a> (Nitrogen Decree of 24 January 2024; −40% ammonia by end of 2030).</li>
+<li>Flemish government, <a href="https://publicaties.vlaanderen.be/view-file/84713" rel="noopener">Programmatic Approach to Nitrogen (PAS) progress report</a>: agriculture 96% of ammonia emissions.</li>
+<li>Statistiek Vlaanderen, <a href="https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/verwerking-en-export-van-dierlijke-mest" rel="noopener">processing and export of animal manure</a> (39.3 million kg N in 2025). VLM, <a href="https://www.vlaanderen.be/publicaties/mestrapport" rel="noopener">Mestrapport 2026</a>.</li>
+<li>VLM, <a href="https://www.vlm.be/nl/SiteCollectionDocuments/Publicaties/mestbank/Bemestingsnormen_2026.pdf" rel="noopener">standard values 2026</a> (nitrogen per tonne of manure).</li>
+<li>CBS, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/27/stikstof-in-dierlijke-mest-op-plafond-2025-fosfaat-nog-erboven" rel="noopener">manure nitrogen at the 2025 ceiling</a>.</li>
+<li>Brienza et al., <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8216695/" rel="noopener">techno-economic assessment at full scale of a biogas refinery producing biobased fertilisers</a>, 2021 (57% recovery, €5.8/t digestate). Vingerhoets et al., <a href="https://repository.uantwerpen.be/docstore/d:irua:20305" rel="noopener">ammonia stripping and scrubbing for manure treatment</a>.</li>
+<li><a href="https://eur-lex.europa.eu/eli/dir/2026/288/oj" rel="noopener">Commission Directive (EU) 2026/288</a> (RENURE). <a href="https://eur-lex.europa.eu/eli/reg/2024/1252/oj" rel="noopener">Regulation (EU) 2024/1252</a>, Critical Raw Materials Act.</li>
+<li>Facility figures: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a> and <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/numbers.py" rel="noopener">numbers.py</a>.</li>
+</ol></div>
+</section>
+</main><footer class="band"><div class="wrap">
+<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
+<div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
+<div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
+<div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.4)</a></div>
+<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
+</div></footer></body></html>

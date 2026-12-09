@@ -31,6 +31,15 @@ N["feed"] = fmt(T, 1000); N["feed_k"] = f"{T//1000:,}"
 N["clean_feed"] = fmt(T - 10_000, 1000)
 N["manure_t"] = fmt(T * REG["feed"]["manure"], 1000)
 N["manure_pct"] = f"{REG['feed']['manure']*100:.0f}%"
+# nitrogen (Dec 2026): manure nitrogen through one facility and the network
+_mt = T * REG["feed"]["manure"]; _nlo, _nc, _nhi = REG["manure_n_kg_t"]
+N["manure_n"] = fmt(_mt * _nc / 1000, 100); N["manure_n_rng"] = f"{fmt(_mt*_nlo/1000,100)}–{fmt(_mt*_nhi/1000,100)}"
+N["nh4_n"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"], 100)
+N["strip_n"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"], 10)
+N["strip_as"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"] / 0.212, 100)   # ammonium sulphate is 21.2% N
+N["strip_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"] / 0.466, 100)   # urea is 46.6% N
+N["nh4_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] / 0.466, 100)
+N["fl_manure_n"] = f"{REG['total_t'] * REG['feed']['manure'] * _nc / 1e6:.0f}"   # million kg N in the network
 N["solids_t"] = fmt(T * 0.15, 1000)
 N["solids_dm"] = fmt(T * 0.15 * 0.28, 100)
 
@@ -152,6 +161,8 @@ for site in LG.SITES:
         N["cx_" + slug[name]] = f"€{lo_:.1f}–{hi_:.1f}M"
     core = [v for k, v in mods.items() if slug[k] in ("dig", "civil", "sep", "upg", "plasma", "grid")]
     N["cx_core"] = f"€{sum(v[0] for v in core):.1f}–{sum(v[1] for v in core):.1f}M"
+    dg = [v for k, v in mods.items() if slug[k] in ("dig", "upg")]
+    N["cx_dig_upg"] = f"€{sum(v[0] for v in dg):.0f}–{sum(v[1] for v in dg):.0f} million"
 um = EC.capex_modules("rural", L["rural"]["central"], T)
 N["cx_ureatrain"] = f"€{sum(v[0] for k,v in um.items() if slug[k] in ('psa','hb','urea')):.1f}–{sum(v[1] for k,v in um.items() if slug[k] in ('psa','hb','urea')):.1f}M"
 

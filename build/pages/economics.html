@@ -13,7 +13,7 @@
 </ol>
 </div>
 <div class="facts" style="margin-top:0">
-<div class="fact b"><strong>{{capex_all_rng}}</strong><p>capital per {{feed}}-tonne facility, depending on the site: {{capex_pipe_rng}} with a hydrogen pipeline, {{capex_urea_rng}} with a urea plant.</p><small>Class 5, ±30–50%</small></div>
+<div class="fact b"><strong>{{capex_all_rng}}</strong><p>capital per {{feed}}-tonne facility, depending on the site: {{capex_pipe_rng}} with a hydrogen pipeline, {{capex_urea_rng}} with a urea plant.</p><small>Class 5: the real cost could be 50% lower or twice as high. <a href="#capex">Where the prices come from</a></small></div>
 <div class="fact"><strong>{{run_rng}}</strong><p>running costs a year, central case: electricity, staff, maintenance, consumables and disposal.</p><small>analysis/economics.py</small></div>
 <div class="fact b"><strong>{{lev_pb_rng}} years</strong><p>pay-back with the four levers. Without any support: {{rural_payback}} years for a rural site, {{park_payback}} for an industrial park, {{port_payback}} for a port site.</p><small>Before tax, no subsidies</small></div>
 <div class="fact"><strong>{{rural_maxf_central}} €/t</strong><p>the most a rural facility could pay per tonne of feedstock at central prices and still earn 8% on its capital: in other words, it needs a small gate fee.</p><small>{{maxf_high_rng}}/t at high prices</small></div>
@@ -79,6 +79,44 @@
 <li>Real vendor quotes. Every capital line is a scaled estimate.</li>
 </ul></div>
 </div>
+</div></section>
+
+<section class="band" id="port"><div class="wrap two">
+<div>
+<h2>Why do port sites lose money?</h2>
+<p style="margin-top:14px">A port site sells almost exactly what an industrial-park site sells: hydrogen into a pipeline (€{{port_rev_h2}}M a year) and carbon black (€{{port_rev_cb}}M). The difference is the CO₂. The park site sells its CO₂ to greenhouses for a little money. The port site pays about €{{port_ccs_cost}} million a year to dry, compress and ship it to storage under the North Sea, and nothing pays it back until removal credits are sold.</p>
+<p>So the port site is the best for the climate (its stored CO₂ is permanent removal) and, without credits, the worst for the bank. With EU-certified removal credits at €200 a tonne it gains about €{{port_cred}} million a year, which more than covers the storage bill. Rural sites do better for a different reason: they turn the hydrogen into urea, which earns more ({{rural_rev_urea}}M a year) but needs more capital.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>€ million a year, central case</th><th class="n">Port</th><th class="n">Park</th><th class="n">Rural</th></tr></thead>
+<tbody>
+<tr><td>Sales</td><td class="n">{{port_R}}</td><td class="n">{{park_R}}</td><td class="n">{{rural_R}}</td></tr>
+<tr><td>Running costs (all)</td><td class="n">{{port_C}}</td><td class="n">{{park_C}}</td><td class="n">{{rural_C}}</td></tr>
+<tr><td>… of which CO₂ storage</td><td class="n">{{port_ccs_cost}}</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td>Capital charge</td><td class="n">{{port_capch}}</td><td class="n">{{park_capch}}</td><td class="n">{{rural_capch}}</td></tr>
+<tr><th>Profit after an 8% return</th><th class="n">{{port_profit}}</th><th class="n">{{park_profit}}</th><th class="n">{{rural_profit}}</th></tr>
+<tr><td>… with removal credits at €200/t</td><td class="n">{{port_cred_profit}}</td><td class="n">{{park_profit}}</td><td class="n">{{rural_profit}}</td></tr>
+</tbody></table>
+<p class="src" style="margin-top:10px">The storage cost is in the running costs. It uses €100–150 per tonne for transport and storage (Table.Media, February 2026). <a href="#levers">All levers together</a> make every site type pay.</p></div>
+</div></section>
+
+<section class="band tint" id="capex"><div class="wrap two">
+<div>
+<h2>Where the machine prices come from</h2>
+<p style="margin-top:14px">Honestly: nobody has built this plant yet, so there is no price list. Every capital line is a <b>Class 5 estimate</b> (the first of five classes in the AACE scale used in process engineering): good enough to decide whether an idea is worth a study, and expected to be anywhere from half to double the real cost.</p>
+<ul style="padding-left:20px">
+<li><b>Starting point.</b> The module prices in the July 2026 blueprint, for a 200,000-tonne plant. They are the author's estimates, not vendor quotes.</li>
+<li><b>Scaling.</b> Each module is scaled to {{feed}} t with its own exponent (digesters 0.75, upgrading 0.7, plasma 0.9). The code is open: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">economics.py</a>.</li>
+<li><b>Cross-check, digestion side.</b> Denmark's Korskro plant (Nature Energy, opened 2019) treats about 500,000–700,000 t a year. Its first phase cost about DKK 230 million (≈ €31 million) according to <a href="https://landbrugsavisen.dk/dronerne-floej-over-byggepladsen-verdens-stoerste-biogasanlaeg-holdt-rejsegilde-128346" rel="noopener">Landbrugsavisen</a>; the <a href="https://www.worldbiogasassociation.org/?p=4859" rel="noopener">World Biogas Association</a> estimates DKK 165 million for the plant and DKK 145 million for the extension. Our digesters plus gas upgrading come to {{cx_dig_upg}} for {{feed}} t, so they are in the same range or a little higher. Our plant also has membranes, buffer ponds and a separate sludge line, which Korskro does not.</li>
+<li><b>No cross-check yet for the plasma torches.</b> No company publishes the price of a commercial plasma unit for biomethane, so the {{cx_plasma}} line for {{feed}} t is the weakest number in the model. It is the first quote to ask for.</li>
+</ul>
+</div>
+<div class="honest"><h3>What it would take to firm this up</h3><ul>
+<li>Budget quotes from a digester builder, a membrane supplier and a plasma developer: that would make it a Class 4 estimate.</li>
+<li>A site, so that civil works, the grid connection and permits can be priced.</li>
+<li>Results from the pilot, which set the size of the gas cleaning and the carbon handling.</li>
+</ul>
+<p style="margin-top:10px;font-size:15px">Until then, the calculator above has a "Capital cost" slider from 70% to 150%, so you can see what a dearer plant does to the result.</p></div>
 </div></section>
 
 <section class="band dark" id="levers"><div class="wrap two">
@@ -270,20 +308,20 @@
 <section class="band tint"><div class="wrap src">
 <b>Sources and assumptions</b>
 <ol>
-<li>Calculation: analysis/economics.py (with analysis/ledger.py) in the project's GitHub repository. Discount rate 8%, 20 years, before tax.</li>
-<li>Gas price: TTF front month about €79/MWh in early December 2026. OilPrice.com.</li>
-<li>Hydrogen: ACER on conventional hydrogen costs (a little over €2/kg at €30–40 gas); Elementals assumption €4/kg central.</li>
-<li>Carbon black: N550 averaged about €0.93/kg FOB in Europe in Q1 2026. Procurement Resource.</li>
-<li>Urea: €605–745/t in early November 2026. UkrAgroConsult.</li>
-<li>Electricity: Belgian day-ahead average €82.6/MWh in 2025, average daily swing €111/MWh. Electricity Maps, Grid Review 2025.</li>
-<li>CO₂ transport and storage €100–150/t: Table.Media, 19 February 2026.</li>
-<li>EU CRCF permanent-removal methodologies (BioCCS, biochar, DACCS): Delegated Regulation (EU) 2026/285, adopted 3 February 2026; CO₂ sent to utilisation earns no permanent removal units (Annex). European Commission; Council document ST-6272-2026.</li>
-<li>BioCCS credit prices €210–390/t (indicative): Senken. Biochar about €135/t: Puro.earth index, August 2026, via Regreener. Offtake volumes 6 million credits in January–August 2026 against 24 million a year earlier: Argus Media, 16 September 2026.</li>
-<li>EU carbon price about €81/t: OPIS, November 2026.</li>
+<li>Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a> (with <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a>) in the project's GitHub repository. Discount rate 8%, 20 years, before tax.</li>
+<li>Gas price: TTF front month about €79/MWh in early December 2026. <a href="https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Falls-Below-80-for-First-Time-Since-October.html" rel="noopener">OilPrice.com</a>.</li>
+<li>Hydrogen: <a href="https://acer.europa.eu/monitoring/European-hydrogen-markets-2025" rel="noopener">ACER on conventional hydrogen costs</a> (a little over €2/kg at €30–40 gas); Elementals assumption €4/kg central.</li>
+<li>Carbon black: N550 averaged about €0.93/kg FOB in Europe in Q1 2026. <a href="https://www.procurementresource.com/resource-center/carbon-black-price-trends" rel="noopener">Procurement Resource</a>.</li>
+<li>Urea: €605–745/t in early November 2026. <a href="https://ukragroconsult.com/en/news/eu-fertilizer-prices-remain-high-amid-costly-gas-and-raw-material-supply-disruptions/" rel="noopener">UkrAgroConsult</a>.</li>
+<li>Electricity: Belgian day-ahead average €82.6/MWh in 2025, average daily swing €111/MWh. <a href="https://www.electricitymaps.com/grid-in-review-2025/belgium" rel="noopener">Electricity Maps, Grid Review 2025</a>.</li>
+<li>CO₂ transport and storage €100–150/t: <a href="https://table.media/en/climate/news-en/ccs-transportation-and-storage-likely-to-be-even-more-expensive-than-expected" rel="noopener">Table.Media, 19 February 2026</a>.</li>
+<li>EU CRCF permanent-removal methodologies (BioCCS, biochar, DACCS): <a href="https://climate.ec.europa.eu/areas-action/carbon-removals-and-carbon-farming/certification-methodologies_en" rel="noopener">Delegated Regulation (EU) 2026/285</a>, adopted 3 February 2026; CO₂ sent to utilisation earns no permanent removal units (Annex). European Commission; Council document ST-6272-2026.</li>
+<li>BioCCS credit prices €210–390/t (indicative): <a href="https://www.senken.io/carbon-removal/beccs" rel="noopener">Senken</a>. Biochar about €135/t: <a href="https://puro.earth/carbon-removal-index-price" rel="noopener">Puro.earth index</a>, August 2026, via Regreener. Offtake volumes 6 million credits in January–August 2026 against 24 million a year earlier: <a href="https://www.argusmedia.com/en/news-and-insights/market-opinion-and-analysis-blog/tech-cdr-market-contracts-jan-aug-beccs-biochar" rel="noopener">Argus Media, 16 September 2026</a>.</li>
+<li>EU carbon price about €81/t: <a href="https://www.opis.com/resources/energy-market-news-from-opis/euas-seen-range-bound-at-e75-e90-mt-for-six-months-downside-risk-dominates-lewis/" rel="noopener">OPIS, November 2026</a>.</li>
 <li>Slurry processing cost €19–23/t: Wageningen University research, via Pig Business.</li>
-<li>Biomethane: EU production cost average €61/MWh in 2025, TTF €37.7 and TTF plus manure certificates €103/MWh (DK, NL, DE): ACER. European average production cost €75–80/MWh: Ifri, June 2026.</li>
-<li>Green-gas guarantees of origin in Flanders since 2020: VREG. First direct biomethane injection into Fluxys' high-pressure grid: Fluxys, 2025. Reverse flow for surplus distribution-grid biomethane: ENTSOG.</li>
-<li>Green-power certificates: support period and extensions, VEKA; biogas installations reaching the end of support, Flemish government explanatory note; no certificates at negative prices, Solar Magazine, 14 September 2026. Biomethane investment premium 2026: Gas.be.</li>
+<li>Biomethane: EU production cost average €61/MWh in 2025, TTF €37.7 and TTF plus manure certificates €103/MWh (DK, NL, DE): <a href="https://aegis.acer.europa.eu/chest/dataitems/1226/view" rel="noopener">ACER.</a> European average production cost €75–80/MWh: <a href="https://www.ifri.org/sites/default/files/2026-06/ifri_cornot-gandolphe_european_biomethane_sector_june2026.pdf" rel="noopener">Ifri, June 2026</a>.</li>
+<li>Green-gas guarantees of origin in Flanders since 2020: <a href="https://www.vreg.be/" rel="noopener">VREG</a>. First direct biomethane injection into Fluxys' high-pressure grid: Fluxys, 2025. Reverse flow for surplus distribution-grid biomethane: ENTSOG.</li>
+<li>Green-power certificates: support period and extensions, <a href="https://www.vlaanderen.be/veka" rel="noopener">VEKA</a>; biogas installations reaching the end of support, Flemish government explanatory note; no certificates at negative prices, Solar Magazine, 14 September 2026. Biomethane investment premium 2026: Gas.be.</li>
 </ol>
 </div></section>
 

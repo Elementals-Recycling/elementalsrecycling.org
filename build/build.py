@@ -23,17 +23,17 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved")]
+    items = [("index#routes", "Routes"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Carbon ledger"), ("nitrogen", "Nitrogen"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved")]
     links = []
     for href, label in items:
         on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
         h = "/" + ("" if href.startswith("index") else href) if "#" not in href else "/" + href.split("#",1)[0].replace("index","") + "#" + href.split("#",1)[1]
-        cls = ' class="donate"' if label == "Donate" else ""
+        cls = ' class="cta"' if label == "Get involved" else ""
         links.append(f'<a href="{h}"{cls}{on}>{label}</a>')
     return (f'''<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a>'''
-            f'''<button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button>'''
+            f'''<button type="button" class="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button>'''
             f'''<nav class="menu" id="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
-            '''<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script>''')
+            '''<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),l=b.querySelector('.lbl');const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);l.textContent=o?'Close':'Menu';document.documentElement.classList.toggle('menu-open',o)};b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script>''')
 
 
 def tile(t, link=True, extra=""):
@@ -113,6 +113,7 @@ def main():
     plan = (FRAG / "plan.html").read_text()
     (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Costs, revenue, rollout and the pilot that proves the Elementals Recycling Facility."))
     for pid, title, desc in (("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders."),
+                             ("nitrogen", "Nitrogen | Elementals", "What an Elementals Recycling facility does with manure nitrogen in Flanders: liquid concentrate, ammonium sulphate, the urea idea, ammonia emissions, and why struvite comes from the sludge line."),
                              ("faq", "Questions and criticism | Elementals", "Honest answers to the hardest questions about Elementals Recycling: biogas, methane leaks, plasma hydrogen, carbon credits, nitrogen and biochar.")):
         (OUT / f"{pid}.html").write_text(page(pid, title, (FRAG / f"{pid}.html").read_text(), desc))
     for i, t in enumerate(THEMES):
@@ -121,7 +122,7 @@ def main():
     (OUT / "biochar.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Solid digestate | Elementals</title>'
                                       '<link rel="canonical" href="https://elementalsrecycling.org/digestate"><meta http-equiv="refresh" content="0; url=/digestate">'
                                       '</head><body><p>This page has moved to <a href="/digestate">Solid digestate</a>.</p></body></html>\n')
-    print("built", len(THEMES) + 6, "pages + 1 redirect")
+    print("built", len(THEMES) + 7, "pages + 1 redirect")
 
 
 main()

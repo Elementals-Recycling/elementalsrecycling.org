@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elementals Recycling</title><meta name="description" content="Elementals Recycling turns Flanders&#x27; organic waste into solid carbon, clean hydrogen and fossil-free fertiliser.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
-<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu">Menu</button><nav class="menu" id="menu" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/economics">Economics</a><a href="/ledger">Carbon ledger</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join">Get involved</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)});m.addEventListener('click',e=>{if(e.target.closest('a')){b.setAttribute('aria-expanded','false');m.classList.remove('open')}})}</script><main><section class="band hero"><div class="wrap">
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button><nav class="menu" id="menu" aria-label="Main"><a href="/#routes">Routes</a><a href="/value">Why split?</a><a href="/economics">Economics</a><a href="/ledger">Carbon ledger</a><a href="/nitrogen">Nitrogen</a><a href="/plan">The plan</a><a href="/faq">FAQ</a><a href="/#join" class="cta">Get involved</a></nav></div></header><script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),l=b.querySelector('.lbl');const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);l.textContent=o?'Close':'Menu';document.documentElement.classList.toggle('menu-open',o)};b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script><main><section class="band hero"><div class="wrap">
 <h1>Organic waste can pull carbon down instead of pushing it up.</h1>
 <p class="lead" style="margin-top:18px">Elementals Recycling takes manure, crop residues, household organics and sewage sludge, and returns them to their elements: solid carbon that stays out of the sky, clean hydrogen, fossil-free fertiliser and clean water. One facility. Nine drawdown routes.</p>
 <figure style="margin:0"><div id="machine" class="machine" role="group" aria-label="Interactive diagram: manure, crop residues and household organics feed three clean digesters; sewage sludge feeds one isolated digester. The digesters make biogas; the cleaning unit separates it into biogenic CO₂ and methane. Plasma torches split the methane into solid carbon and hydrogen. Each site chooses where the hydrogen goes: a pipeline, or on to ammonia and urea. Urea also takes the CO₂; otherwise the CO₂ goes to storage or other uses. Digestate becomes clean water and a solid fraction used as soil improver; the sludge line yields K-struvite. Each part of the diagram is a button that opens a short explanation below it."></div>
@@ -16,6 +16,7 @@
 <div class="g"><strong>~77,000 t</strong><span>CO₂e net per facility per year, after the plant's own emissions</span></div>
 <div class="b"><strong>~2%</strong><span>of Flanders' 2024 emissions, net, with a network of 21 facilities</span></div>
 </div>
+<p style="margin-top:14px;font-size:17px;color:#e3f2f9"><b>Cost:</b> about €173 per tonne of CO₂ removed after product sales, against ~$670 for direct air capture. <a href="#cost" style="color:#9ed6ff">What it costs and what has to change</a></p>
 <p style="font-size:14px;color:#9fbccb;margin-top:12px">Figures are for one standard facility treating 400,000 tonnes of wet organic waste a year, so Flanders' estimated 8.44 million tonnes would fill about 21 of them. That size came out of the <a href="/economics#size" style="color:#cfeaff">size analysis</a> as the most economical practical size. Carbon figures are central estimates for a port site that sends its hydrogen into a pipeline and its CO₂ to storage; every line, with its range, is in the <a href="/ledger" style="color:#cfeaff">carbon ledger</a>. All are Class 5 engineering projections from the Elementals Recycling Blueprint, pending pilot validation and a full life-cycle assessment.</p>
 </div></section>
 
@@ -42,16 +43,19 @@
 
 <section class="band tint" id="cost"><div class="wrap two">
 <div>
-<h2>Carbon removal the products mostly pay for</h2>
-<p style="margin-top:14px">Direct air capture makes nothing but removal, so every tonne has to be paid for in full. An Elementals facility also sells hydrogen, carbon black and fertiliser. For a port site that stores its CO₂, at central prices and with its capital paid back at 8%, the products cover about three quarters of the whole cost.</p>
+<p class="kicker" style="margin:0;font-weight:700;color:var(--blueink)">Carbon removal the products mostly pay for</p>
+<h2 style="margin-top:6px">€173 per tonne of CO₂ removed</h2>
+<p style="margin-top:14px;font-size:19px">That is what a port facility still needs per tonne it removes, after selling its hydrogen, carbon black and fertiliser and paying back all its capital at 8%. Direct air capture needs about $670 a tonne just to break even.</p>
+<p>Direct air capture makes nothing but removal, so every tonne has to be paid for in full. An Elementals facility also sells hydrogen, carbon black and fertiliser. For a port site that stores its CO₂, at central prices and with its capital paid back at 8%, the products cover about three quarters of the whole cost.</p>
 <p>The rest can be closed with four ordinary levers: a gate fee from farmers below what they pay for manure processing today, a hydrogen price that shares the carbon permits refineries save, a wind or solar power contract, and EU-certified credits for the stored CO₂. Together they turn the port site's €6.6 million yearly loss into about <b>€+6.5 million a year of profit on top of the 8% return, with pay-back in about 5.5 years</b>. Rural and industrial-park sites reach €6–7 million.</p>
+<p><b>What has to change for it to pay:</b> a gate fee of about €15 a tonne, hydrogen at about €4.70 a kg, a power contract at €80 a MWh, and removal credits at €200 a tonne. Each is explained, with its source, on the economics page.</p>
 <div class="cta"><a class="btn b" href="/economics#levers">How it pays</a><a class="btn o" href="/economics#calculator">Try your own prices</a></div>
 </div>
 <div>
 <div class="facts" style="margin-top:0">
 <div class="fact b"><strong>€557</strong><p>of product sales for every tonne of CO₂ removed.</p><small>Port site, central case</small></div>
 <div class="fact g"><strong>76%</strong><p>of all costs, capital included, paid by the products alone.</p><small>analysis/economics.py</small></div>
-<div class="fact"><strong>€173</strong><p>per tonne removed is what remains, before any credits or gate fees. About €270 if the plant's own emissions are subtracted from the removal first.</p><small>Port site, central case</small></div>
+<div class="fact"><strong>€270</strong><p>per <i>net</i> tonne, if the plant's own emissions are subtracted from the removal first. The headline €173 is per tonne removed, before any credits or gate fees.</p><small>Port site, central case</small></div>
 <div class="fact b"><strong>~$670</strong><p>per tonne: what direct air capture suppliers say they need just to break even.</p><small>CDR.fyi and OPIS survey, 2025</small></div>
 </div>
 <p class="src" style="margin-top:14px">About 14,800 of the 38,000 t removed per year is carbon locked in concrete and asphalt, which cannot yet earn removal credits. All figures are Class 5 estimates.</p>
@@ -100,7 +104,7 @@
 <h2>Proof before concrete</h2>
 <p style="margin-top:14px;color:#c6dde8">Nobody should fund a €62–130M plant on a diagram. The blueprint moves in two tested steps first, and the <a href="/economics">economics</a> show honestly where it pays and where it does not yet.</p>
 <ol class="steps b">
-<li><b>Phase 1: laboratory proof</b>Test commercial plasma carbon black against real Flemish sludge for heavy metals, PFAS, microplastics and pharmaceuticals.</li>
+<li><b>Phase 1: prove the carbon black</b>Grade, buyers and price for plasma carbon black from methane, and whether it can filter sludge, as made and after CO₂ activation, against activated carbon.</li>
 <li><b>Phase 2: 1-tonne-a-day pilot</b>Containerised gas upgrading and a plasma torch on a side stream of an existing Flemish biogas plant, ideally one whose support is ending. Estimated €4.5–7.0 million; the EU Innovation Fund's new SME call fits this size.</li>
 </ol>
 <div class="cta"><a class="btn b" href="/plan">See the full plan</a><a class="btn o" href="/Elementals-Recycling-Blueprint.pdf" download>Download the blueprint (PDF, draft v1.4)</a></div>
@@ -125,15 +129,15 @@
 <section class="band"><div class="wrap src">
 <b>Sources</b>
 <ol>
-<li>Elementals Recycling Blueprint, D. Eskens, July 2026 (facility projections).</li>
-<li>Carbon Brief, "Why methane levels are rising with no hint of a decline", on the Global Methane Budget. carbonbrief.org</li>
-<li>CSIRO, Global Methane Budget 2024 release, September 2024. csiro.au</li>
-<li>Statistiek Vlaanderen, Broeikasgasemissies (2024 data). vlaanderen.be/statistiek-vlaanderen</li>
-<li>Vlaamse overheid, VEKP-voortgangsrapport 2026. vlaanderen.be/veka</li>
+<li><a href="/Elementals-Recycling-Blueprint.pdf">Elementals Recycling Blueprint, D. Eskens, July 2026</a> (facility projections).</li>
+<li>Carbon Brief, "Why methane levels are rising with no hint of a decline", on the Global Methane Budget. <a href="https://www.carbonbrief.org/qa-why-methane-levels-are-rising-with-no-hint-of-a-decline/" rel="noopener">carbonbrief.org</a></li>
+<li><a href="https://www.globalcarbonproject.org/methanebudget/" rel="noopener">CSIRO, Global Methane Budget 2024 release</a>, September 2024. csiro.au</li>
+<li>Statistiek Vlaanderen, Broeikasgasemissies (2024 data). <a href="https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/broeikasgasemissies" rel="noopener">vlaanderen.be/statistiek-vlaanderen</a></li>
+<li>Vlaamse overheid, VEKP-voortgangsrapport 2026. <a href="https://www.vlaanderen.be/veka/vekp-voortgangsrapport-2026-uitstoot-vlaamse-esr-sectoren-22-lager-dan-in-2005" rel="noopener">vlaanderen.be/veka</a></li>
 <li>Sweco Belgium, Aquafin sludge dryers. swecobelgium.be</li>
-<li>Commission Directive (EU) 2026/288 of 9 February 2026; EEB coverage of the 80 kg N/ha allowance. eur-lex.europa.eu, eeb.org</li>
-<li>Cost per tonne removed and the levers: analysis/economics.py in the project repository; see the <a href="/economics">economics page</a> for every assumption.</li>
-<li>CDR.fyi and OPIS, Durable CDR Market Pricing Survey, 2025: direct air capture $458 (good value to buyers), $670 (supplier break-even), $822 (reasonable profit) per tonne.</li>
+<li>Commission Directive (EU) 2026/288 of 9 February 2026; EEB coverage of the 80 kg N/ha allowance. <a href="https://eur-lex.europa.eu/eli/dir/2026/288/oj" rel="noopener">eur-lex.europa.eu</a>, <a href="https://eeb.org/?p=119955" rel="noopener">eeb.org</a></li>
+<li>Cost per tonne removed and the levers: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a> in the project repository; see the <a href="/economics">economics page</a> for every assumption.</li>
+<li><a href="https://www.cdr.fyi/blog/cdr-pricing-survey-jan-2025" rel="noopener">CDR.fyi and OPIS, Durable CDR Market Pricing Survey, 2025</a>: direct air capture $458 (good value to buyers), $670 (supplier break-even), $822 (reasonable profit) per tonne.</li>
 </ol>
 </div></section>
 

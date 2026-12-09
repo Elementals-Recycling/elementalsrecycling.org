@@ -29,6 +29,9 @@ FLANDERS = dict(
     feed=dict(manure=0.50, residues=0.45, sludge=0.05),   # residues = crop residues, household food & garden waste, food-industry rejects
     ch4_share=0.55,              # methane share of the biogas (rest CO2)
     digester_kwh_per_t=40.5,     # heat to warm the feed (calc.py central: 8.1 GWh per 200,000 t)
+    manure_n_kg_t=(4.0, 5.5, 7.0),   # kg N per tonne of manure, low/central/high (VLM standard values 2026: cattle slurry 4.0-4.8, pig slurry higher)
+    ammonium_share=0.65,         # share of digestate N present as ammonium after digestion (to verify in the pilot)
+    strip_recovery=0.57,         # ammonium recovered by side-stream stripping (Brienza et al. 2021, full scale)
 )
 STANDARD_T = 200_000             # the original example size; economics.py finds the most economical size
 
