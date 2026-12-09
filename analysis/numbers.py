@@ -39,6 +39,7 @@ N["strip_n"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recover
 N["strip_as"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"] / 0.212, 100)   # ammonium sulphate is 21.2% N
 N["strip_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"] / 0.466, 100)   # urea is 46.6% N
 N["nh4_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] / 0.466, 100)
+N["fl_manure_wet"] = f"{122.5e6 / REG['manure_n_kg_t'][2] / 1e6:.0f}–{122.5e6 / REG['manure_n_kg_t'][0] / 1e6:.0f}"   # Mt wet manure implied by 122.5 million kg N (VLM 2023)
 N["fl_manure_n"] = f"{REG['total_t'] * REG['feed']['manure'] * _nc / 1e6:.0f}"   # million kg N in the network
 N["solids_t"] = fmt(T * 0.15, 1000)
 N["solids_dm"] = fmt(T * 0.15 * 0.28, 100)
@@ -259,6 +260,29 @@ N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Memb
 N["js_dig"] = f"{cp['cost']['Solid digestate out as soil improver']:.3f}"; N["js_minor"] = f"{cp['revenue']['K-struvite, liquid fertiliser, aggregate']:.3f}"
 N["js_clean"] = f"{T-10_000}"
 N["js_ch4k"] = f"{p['ch4_t']/1000:.2f}"
+
+# ---------------------------------------------------------------- Dec 10: model questions
+_c = LG.CASES["central"]; _base = L["port"]["central"]
+# catch crops / grass instead of part of the manure (10% of the wet feed moves from manure to residue-like crops)
+_cc = LG.ledger(LG.region(REG, feed=dict(manure=REG["feed"]["manure"] - 0.10, residues=REG["feed"]["residues"] + 0.10, sludge=REG["feed"]["sludge"])), _c, "port")
+N["cc_gas_pct"] = f"{(_cc['ch4_t'] / _base['ch4_t'] - 1) * 100:.0f}%"
+N["cc_rem"] = fmt(_cc["R"], 1000); N["cc_net"] = fmt(_cc["net"], 1000)
+# when gas is dear: biomethane into the grid vs splitting, per tonne of methane (central carbon black and power)
+_e = EC.ECON["central"]; _go = 15; _hhv = 15.4
+def _split(h2):  # EUR per t CH4: 250 kg H2, 95% of 750 kg carbon sold, 15 MWh/t... plasma 12 + compression 3 kWh per kg H2
+    return 250 * h2 + 0.75 * 0.95 * _e["cb"] - 250 * (12 + 3) / 1000 * _e["power"]
+for h2 in (4, 5):
+    N[f"flex_split_{h2}"] = f"€{fmt(_split(h2), 10)}"
+    N[f"flex_ttf_{h2}"] = f"€{_split(h2) / _hhv - _go:.0f}"
+N["flex_per_kg"] = f"€{250 / _hhv:.0f}"
+# a network with more rural (urea) sites
+_n = REG["total_t"] / T
+for name, mix in (("mix_base", {"port": 0.3, "rural": 0.4, "park": 0.3}), ("mix_rural", {"port": 0.2, "rural": 0.6, "park": 0.2})):
+    N[name + "_net"] = f"{sum(L[s]['central']['net'] * w for s, w in mix.items()) * _n / 1e6:.2f}"
+    N[name + "_rem"] = f"{sum(L[s]['central']['R'] * w for s, w in mix.items()) * _n / 1e6:.2f}"
+    N[name + "_profit"] = f"{sum(EC.economics(s, 'central')['profit'] * w for s, w in mix.items()) * _n:.0f}"
+    N[name + "_profit_abs"] = f"{abs(sum(EC.economics(s, 'central')['profit'] * w for s, w in mix.items()) * _n):.0f}"
+    N[name + "_urea"] = fmt(mix["rural"] * _n * float(N["urea"].replace(",", "")), 10000)
 
 out = pathlib.Path(__file__).resolve().parent / "numbers.json"
 out.write_text(json.dumps(N, indent=1, ensure_ascii=False, sort_keys=True))

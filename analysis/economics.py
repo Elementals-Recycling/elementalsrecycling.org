@@ -137,7 +137,7 @@ CREDIT_PRICES = {   # EUR per tonne CO2
 # ---------------------------------------------------------------- optional add-on: pyrolysis of the solid digestate
 def biochar_addon(k, feed_t=None):
     """Extra cash flow of adding a dryer + pyrolysis to one facility (EUR M/yr). Heat gap closed by a heat pump (COP 2.5).
-    Per 200,000 t of feed: ~30,000 t pressed solids, ~3,360 t biochar, drying 18.6 GWh, pyrolysis-gas heat 7.6 GWh (calc.py)."""
+    Per 200,000 t of feed: ~30,000 t pressed solids, ~3,360 t biochar, drying 18.6 GWh, pyrolysis-gas heat 7.6 GWh (first-edition estimate)."""
     e = ECON[k]
     T = feed_t or REG["facility_t"]; x = T / 200_000
     L = ledger(region(REG, T), CASES[k], "port")

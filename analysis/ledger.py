@@ -9,7 +9,7 @@ Every figure is derived here from the settings below. Three boxes are kept apart
 Net climate benefit = REMOVAL + AVOIDED - EMITTED. Only REMOVAL can ever back removal credits.
 
 Base design (Dec 2026): no pyrolysis/biochar. The solid digestate leaves as soil improver and is not
-booked as removal (its carbon is not stable enough to count). Biochar is an optional add-on, see calc.py.
+booked as removal (its carbon is not stable enough to count). Biochar is an optional add-on, see economics.py biochar_addon().
 
 Units: tonnes CO2-equivalent per year, GWP100 from IPCC AR5 (CH4 = 28), as used in EU and Belgian
 inventory reporting. Run: python3 analysis/ledger.py
@@ -28,7 +28,7 @@ FLANDERS = dict(
     # the blueprint's 8,000 t CH4 per 200,000 t assumed ~100 m3 biogas/t, too high for a half-manure mix.
     feed=dict(manure=0.50, residues=0.45, sludge=0.05),   # residues = crop residues, household food & garden waste, food-industry rejects
     ch4_share=0.55,              # methane share of the biogas (rest CO2)
-    digester_kwh_per_t=40.5,     # heat to warm the feed (calc.py central: 8.1 GWh per 200,000 t)
+    digester_kwh_per_t=40.5,     # heat to warm the feed (blueprint central: 8.1 GWh per 200,000 t)
     manure_n_kg_t=(4.0, 5.5, 7.0),   # kg N per tonne of manure, low/central/high (VLM standard values 2026: cattle slurry 4.0-4.8, pig slurry higher)
     ammonium_share=0.65,         # share of digestate N present as ammonium after digestion (to verify in the pilot)
     strip_recovery=0.57,         # ammonium recovered by side-stream stripping (Brienza et al. 2021, full scale)
@@ -91,7 +91,7 @@ SITES = {
 
 PLASMA_KWH_PER_KG = 12       # paper Section 3
 H2_COMPRESS_KWH_PER_KG = 3   # into a pipeline
-UREA_MWH_PER_T = 0.45        # PSA, Haber-Bosch, urea synthesis (calc.py)
+UREA_MWH_PER_T = 0.45        # PSA, Haber-Bosch, urea synthesis (blueprint estimate)
 CO2_COND_MWH_PER_T = 0.12    # drying, compression, liquefaction for shipping
 UREA_CO2_SHARE = 0.815       # share of biogas CO2 that the plant's own hydrogen can bind in urea
 TRUCK_KG_PER_TKM = 0.09      # loaded 40 t truck incl. empty return

@@ -8,7 +8,7 @@ Website: https://elementalsrecycling.org
 - `docs/` – the published website (GitHub Pages serves this folder). Generated: do not edit by hand.
 - `build/` – website sources: `pages/*.html` (one fragment per page), `site.css`, and `build.py`.
 - `paper/` – the Elementals Recycling Blueprint: `paper.md` (master text), `paper.css`, `build_paper.py`.
-- `analysis/` – the calculations behind the figures: `calc.py` (heat balance, value of methane, hydrogen routes, optional pyrolysis add-on), `ledger.py` (carbon ledger: removal, avoided and emitted, per facility and per region) and `economics.py` (operating costs, profit and pay-back per site type, carbon-credit layer, feedstock price, facility size, hub-and-spoke, retrofits).
+- `analysis/` – the calculations behind the figures: `numbers.py` (writes `numbers.json`, the figures every page and the paper use), `ledger.py` (carbon ledger: removal, avoided and emitted, per facility and per region) and `economics.py` (operating costs, profit and pay-back per site type, carbon-credit layer, feedstock price, facility size, hub-and-spoke, retrofits).
 
 ## Rebuild
 ```

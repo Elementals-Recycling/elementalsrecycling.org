@@ -5,7 +5,7 @@ import sys, pathlib, json, re, subprocess, markdown
 from weasyprint import HTML
 
 HERE = pathlib.Path(__file__).resolve().parent
-VERSION = "Version 1.4 draft, December 2026"
+VERSION = "Version 1.5 draft, December 2026"
 
 subprocess.run([sys.executable, str(HERE.parent / "analysis" / "numbers.py")], check=True, stdout=subprocess.DEVNULL)
 NUM = json.loads((HERE.parent / "analysis" / "numbers.json").read_text())

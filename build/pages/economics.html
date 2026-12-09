@@ -150,6 +150,31 @@
 </div>
 </div></section>
 
+<section class="band" id="whatif"><div class="wrap">
+<h2>Three what-ifs</h2>
+<div class="two" style="margin-top:18px">
+<div id="flex">
+<h3>1. When gas is dear: inject instead of split?</h3>
+<p style="margin-top:8px">Sometimes, yes. Selling one tonne of methane as biomethane with an ordinary guarantee of origin (about €15/MWh) earns 15.4 MWh times the gas price plus that premium. Splitting it earns hydrogen and carbon black minus the electricity: about {{flex_split_4}} a tonne with hydrogen at €4/kg, {{flex_split_5}} at €5/kg. So injecting pays more once the gas price is above about <b>{{flex_ttf_4}}/MWh</b> (hydrogen at €4) or <b>{{flex_ttf_5}}/MWh</b> (hydrogen at €5). Gas was near €79 in early December 2026, right between the two.</p>
+<p>Because hydrogen made from natural gas gets dearer when gas does, the two move together: every euro per kilo on hydrogen moves the break-even by about {{flex_per_kg}}/MWh. That makes switching an option worth having, not a rule to follow. A site with a gas-grid connection (an injection cabin, roughly €1–1.5 million, see <a href="#hub">hub-and-spoke</a>) can send biomethane to the grid when that pays, and split it when that pays.</p>
+<p><b>In a gas crisis.</b> If the government asks the plant to stop making urea and deliver gas instead, that is a service, and it should be agreed and paid in advance, as with other flexible industrial users. EU rules on gas supply security already expect compensation when gas is redirected in an emergency (Regulation (EU) 2017/1938). We have not yet checked how Belgium applies this to biomethane producers; that is a question for the regulator and Fluxys.</p>
+</div>
+<div>
+<div id="crops">
+<h3>2. Grow crops to mix with the manure?</h3>
+<p style="margin-top:8px">More plant material in the mix gives more gas. If one tenth of the feed were grass or catch crops instead of manure, a facility would make about {{cc_gas_pct}} more methane and remove about {{cc_rem}} t of CO₂ a year instead of {{port_rem}} (net {{cc_net}} t).</p>
+<p>But not with dedicated energy crops such as maize or hemp on good farmland. Flanders is short of land, crops for energy compete with food, and they need fertiliser, which adds nitrous oxide and nitrogen. What does fit: <b>catch crops</b> grown between two main crops (which the Flemish manure rules already encourage, to catch leftover nitrogen), <b>grass and cuttings</b> from nature management and roadsides, and crop residues. These add gas without taking land from food. The model keeps the base mix; this is an upside to test.</p>
+</div>
+<div id="mix" style="margin-top:22px">
+<h3>3. More rural sites, if they earn more?</h3>
+<p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €{{mix_base_profit_abs}} million to €{{mix_rural_profit_abs}} million, and the climate result hardly changes ({{mix_base_net}} → {{mix_rural_net}} Mt net). Permanent removal drops a little ({{mix_base_rem}} → {{mix_rural_rem}} Mt), because only port sites store CO₂.</p>
+<p>The limit is the urea: about {{mix_rural_urea}} t a year instead of {{mix_base_urea}}. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home.</p>
+</div>
+</div>
+</div>
+<p class="src" style="margin-top:16px">Figures from analysis/numbers.py (central case). Gas security of supply: <a href="https://eur-lex.europa.eu/eli/reg/2017/1938/oj" rel="noopener">Regulation (EU) 2017/1938</a>.</p>
+</div></section>
+
 <section class="band tint" id="power"><div class="wrap two">
 <div>
 <h2>Power supply</h2>

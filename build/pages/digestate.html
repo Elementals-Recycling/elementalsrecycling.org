@@ -49,7 +49,7 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <tr><td>Recovered plasma heat</td><td class="n">{{heat_fav_pl}}</td><td class="n">{{heat_cen_pl}}</td><td class="n">{{heat_tough_pl}}</td></tr>
 <tr><th>Balance over the year</th><th class="n">{{heat_fav_bal}}</th><th class="n">{{heat_cen_bal}}</th><th class="n">{{heat_tough_bal}}</th></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:8px">{{feed}}-tonne facility. Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55 °C). Plasma heat = 60% of the electricity not stored in the products. Calculation: analysis/calc.py.</p>
+<p class="src" style="margin-top:8px">{{feed}}-tonne facility. Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55 °C). Plasma heat = 60% of the electricity not stored in the products. Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a>.</p>
 <p style="margin-top:14px">Since the corrected biogas yield (about {{biogas_per_t}} m³ per tonne instead of 100), the torches make less heat per tonne of feed. In the central case they cover about {{heat_cover}} of the digester heat. A heat pump on the torch cooling water closes the rest with about {{heatpump_gwh}} GWh of electricity a year, already in the ledger and the costs. The tough case shows why the digesters should stay mesophilic (37 °C).</p>
 <p>With pyrolysis added, the heat gap would grow to about {{bc_gap}} GWh, which is why the first blueprint's claim that waste heat removes all drying energy was withdrawn.</p>
 </div>
@@ -63,7 +63,7 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <li>If the pyrolysis add-on is used: the carbon content and stability of high-ash digestate biochar must be tested and certified before it earns credits.</li>
 </ul></div>
 <div class="src" style="margin-top:24px"><b>Sources</b><ol>
-<li><a href="/Elementals-Recycling-Blueprint.pdf">Elementals Recycling Blueprint, revised draft December 2026</a>, Sections 2, 3 and 7; analysis/calc.py and <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a>.</li>
+<li><a href="/Elementals-Recycling-Blueprint.pdf">Elementals Recycling Blueprint, revised draft December 2026</a>, Sections 2, 3 and 7; <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a>.</li>
 <li>Biochar credit price: Puro.earth biochar index about €135 per tonne in August 2026, as reported by Regreener. <a href="https://www.regreener.earth/blog/carbon-removal-credit-prices" rel="noopener">regreener.earth</a></li>
 <li>European Commission, Delegated Regulation (EU) 2026/285: certification methodologies for permanent removals, including biochar carbon removal. <a href="https://climate.ec.europa.eu/areas-action/carbon-removals-and-carbon-farming/certification-methodologies_en" rel="noopener">climate.ec.europa.eu</a></li>
 <li>Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II: phosphate rock and phosphorus. <a href="https://eur-lex.europa.eu/eli/reg/2024/1252/oj" rel="noopener">eur-lex.europa.eu</a></li>
