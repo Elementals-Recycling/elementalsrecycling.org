@@ -23,7 +23,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index", "Home"), ("index#routes", "Routes"), ("plan", "The plan"), ("index#join", "Get involved")]
+    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("plan", "The plan"), ("index#join", "Get involved")]
     links = []
     for href, label in items:
         on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
@@ -82,11 +82,13 @@ def main():
     (OUT / ".nojekyll").write_text("")
     idx = (FRAG / "index.html").read_text().replace("{{TABLE}}", table())
     (OUT / "index.html").write_text(page("index", "Elementals Recycling", idx, "Elementals Recycling turns Flanders' organic waste into solid carbon, clean hydrogen and fossil-free fertiliser."))
+    value = (FRAG / "value.html").read_text()
+    (OUT / "value.html").write_text(page("value", "Why split? | Elementals", value, "Why splitting biogas into hydrogen and solid carbon earns more than burning it, with a calculator at current prices."))
     plan = (FRAG / "plan.html").read_text()
     (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Costs, revenue, rollout and the pilot that proves the Elementals Recycling Facility."))
     for i, t in enumerate(THEMES):
         (OUT / f"{t[0]}.html").write_text(theme_page(i, t))
-    print("built", len(THEMES) + 2, "pages")
+    print("built", len(THEMES) + 3, "pages")
 
 
 main()

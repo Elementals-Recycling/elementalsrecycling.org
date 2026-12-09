@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why split? | Elementals</title><meta name="description" content="Why splitting biogas into hydrogen and solid carbon earns more than burning it, with a calculator at current prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
+<body><header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a><nav class="menu" aria-label="Main"><a href="/">Home</a><a href="/#routes">Routes</a><a href="/value" aria-current="page">Why split?</a><a href="/plan">The plan</a><a href="/#join">Get involved</a></nav></div></header><main><section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>Why burn biogas when you can split it?</h1><p>A tonne of methane can be burned for heat, sold as biomethane, or split into hydrogen and solid carbon. Splitting earns the most, and keeps three quarters of the methane's mass out of the air.</p></div></div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>What one tonne of methane is worth</h2>
+<p style="margin-top:14px">Move the sliders to try your own prices. The defaults are December 2026 levels. Every bar is net of the main running cost it needs: electricity for the plasma split.</p>
+<div id="bars" style="margin-top:22px"></div>
+<p class="src" id="perfac" style="margin-top:14px"></p>
+</div>
+<div class="panel">
+<h3>Prices</h3>
+<div id="presets" class="cta" style="margin-top:12px"></div>
+<div id="sliders" style="margin-top:8px"></div>
+</div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+<h2>Why the split comes out on top</h2>
+<div class="facts">
+<div class="fact b"><strong>4 + 12</strong><p>Every 16 kg of methane gives 4 kg of hydrogen and 12 kg of solid carbon. Burning it gives heat, 44 kg of CO₂ and nothing to sell afterwards.</p><small>CH₄ → C + 2H₂</small></div>
+<div class="fact"><strong>2.75 t</strong><p>of CO₂ stays out of the air for every tonne of methane split, because the carbon leaves the plant as a solid.</p><small>0.75 t carbon × 44/12</small></div>
+<div class="fact b"><strong>⅕</strong><p>of the electricity of water electrolysis is needed for the split, according to HiiROC. We assume 12 kWh per kg of hydrogen.</p><small>HiiROC; Elementals assumption</small></div>
+<div class="fact"><strong>~€80/MWh</strong><p>European gas in early December 2026, nearly three times the level a year earlier. Expensive gas raises the value of every route, hydrogen included.</p><small>TTF front month, OilPrice.com</small></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>The four ways to use the gas</h2>
+<div class="scroll"><table style="margin-top:16px" class="stack">
+<thead><tr><th>Route</th><th>What you sell</th><th>Where the carbon goes</th></tr></thead>
+<tbody>
+<tr><td>Burn for heat</td><td>Heat that replaces natural gas</td><td>Back into the air as CO₂</td></tr>
+<tr><td>Combined heat and power</td><td>Electricity, some heat</td><td>Back into the air as CO₂</td></tr>
+<tr><td>Biomethane to the grid</td><td>Gas plus a green certificate</td><td>Back into the air when the customer burns it</td></tr>
+<tr><td>Split with plasma</td><td>Hydrogen and carbon black</td><td>Stays solid in the carbon product</td></tr>
+</tbody></table></div>
+</div>
+<div class="honest"><h3>What the comparison depends on</h3><ul>
+<li><b>The carbon price is the swing factor.</b> At commodity N550 prices (about €950 per tonne) splitting wins clearly. If plasma carbon only sells as a low-grade filler, at around €400, it roughly ties with burning for heat and loses to biomethane. Proving carbon quality is therefore pilot priority number one.</li>
+<li>The plant needs a steady supply of electricity; with expensive power the margin shrinks.</li>
+<li>Splitting needs more equipment than a boiler. The plasma array is estimated at €6–9 million per facility.</li>
+<li>Removal credits for the solid carbon only count where the carbon stays solid, for example in tyres, asphalt, concrete or soil. They are left out of the default numbers.</li>
+<li>Combined heat and power can earn extra support in Flanders, which this simple comparison leaves out.</li>
+</ul></div>
+</div></section>
+
+<section class="band tint"><div class="wrap src">
+<b>Sources and assumptions</b>
+<ol>
+<li>Methane energy: 15.4 MWh per tonne (higher heating value, as gas is traded) and 13.9 MWh (lower heating value, for combined heat and power at 40% electricity and 45% heat, the heat sold at €20/MWh).</li>
+<li>Gas price: TTF front month around €79/MWh in early December 2026, after topping €100/MWh in October. OilPrice.com; S&amp;P Global.</li>
+<li>Biomethane guarantees of origin: €14–16/MWh for French certificates (Argus, Nov 2025). Default €15/MWh.</li>
+<li>Electricity: Belgian day-ahead averaged €82.6/MWh in 2025 and €79–112/MWh per month in 2026 (Electricity Maps; Elexys). Default €100/MWh.</li>
+<li>Hydrogen: conventional hydrogen from natural gas cost a little over €2/kg in 2025 with gas near €30–40/MWh; renewable hydrogen about €8/kg (ACER). At €80 gas, fossil hydrogen costs roughly €4.5–5/kg. Default €5/kg.</li>
+<li>Carbon black: €950/t for N550 commodity grade, Q1 2026 (Elementals Recycling Blueprint).</li>
+<li>Calculation script: analysis/calc.py in the project's GitHub repository.</li>
+</ol>
+</div></section>
+
+<script>
+{
+const S=[
+ {id:'gas',label:'Natural gas',unit:'€/MWh',min:20,max:140,step:5,v:80},
+ {id:'go',label:'Biomethane certificate',unit:'€/MWh',min:0,max:60,step:1,v:15},
+ {id:'h2',label:'Hydrogen',unit:'€/kg',min:1,max:10,step:0.25,v:5},
+ {id:'cb',label:'Carbon black',unit:'€/t',min:0,max:2000,step:50,v:950},
+ {id:'pw',label:'Electricity',unit:'€/MWh',min:30,max:250,step:5,v:100},
+ {id:'cr',label:'Removal credit',unit:'€/t CO₂',min:0,max:250,step:10,v:0}];
+const P={'December 2026':{gas:80,go:15,h2:5,cb:950,pw:100,cr:0},'Cheap gas':{gas:40,go:15,h2:3,cb:950,pw:90,cr:0},'Low-grade carbon':{gas:80,go:15,h2:5,cb:400,pw:100,cr:0},'With removal credits':{gas:80,go:15,h2:5,cb:950,pw:100,cr:100}};
+const sl=document.getElementById('sliders'),bars=document.getElementById('bars'),pf=document.getElementById('perfac'),pr=document.getElementById('presets');
+sl.innerHTML=S.map(s=>`<label for="s-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}</span><span id="o-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="s-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1f9d57">`).join('');
+pr.innerHTML=Object.keys(P).map(k=>`<button type="button" class="btn o" data-p="${k}" style="min-height:40px;font-size:15px;cursor:pointer">${k}</button>`).join('');
+const val=id=>+document.getElementById('s-'+id).value;
+const eur=x=>'€'+Math.round(x).toLocaleString('en');
+function draw(){
+ for(const s of S){document.getElementById('o-'+s.id).textContent=(s.unit.startsWith('€/k')?'€'+val(s.id).toFixed(2):'€'+val(s.id).toLocaleString('en'))+' '+s.unit.replace('€','').replace(/^\//,'per ')}
+ const g=val('gas'),go=val('go'),h=val('h2'),cb=val('cb'),pw=val('pw'),cr=val('cr');
+ const split=250*h+0.75*cb-250*12/1000*pw;
+ const rows=[
+  ['Burn for heat',15.4*g,'g'],
+  ['Combined heat and power',13.9*0.4*pw+13.9*0.45*20,'g'],
+  ['Biomethane to the grid',15.4*(g+go),'g'],
+  ['Split: hydrogen + carbon',split,'b'],
+  ['Split + removal credits',split+2.75*cr,'b']];
+ const mx=Math.max(...rows.map(r=>r[1]),1),best=rows.reduce((a,b)=>b[1]>a[1]?b:a);
+ bars.innerHTML=rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:10px 0"><span style="font-weight:${r===best?700:400}">${r[0]}</span><span style="height:22px;border-radius:5px;background:${r[2]==='b'?'#1677e0':'#1f9d57'};width:${Math.max(0,r[1])/mx*100}%;opacity:${r===best?1:.75}"></span><span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700">${eur(r[1])}</span></div>`).join('');
+ pf.textContent=`Per facility with 8,000 t of methane a year: heat €${(rows[0][1]*8/1000).toFixed(1)}M, biomethane €${(rows[2][1]*8/1000).toFixed(1)}M, split €${(rows[3][1]*8/1000).toFixed(1)}M${cr?`, split with credits €${(rows[4][1]*8/1000).toFixed(1)}M`:''}. Values per tonne of methane; the split assumes full conversion and 12 kWh of electricity per kg of hydrogen.`;
+}
+sl.addEventListener('input',draw);
+pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.p];for(const k in p)document.getElementById('s-'+k).value=p[k];draw()});
+draw();
+}
+</script>
+</main><footer class="band"><div class="wrap">
+<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
+<div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
+<div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
+<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
+</div></footer></body></html>

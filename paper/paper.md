@@ -6,7 +6,7 @@
 
 <p class="subsub">A Blueprint for Permanent Carbon Storage and Nutrient Recovery from Municipal, Industrial, and Agricultural Waste</p>
 
-<p class="byline">Author: Danny Eskens | Date: July 9, 2026</p>
+<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft: December 2026</p>
 
 <p class="notice">Prepared for review. All mass-balance, equipment-sizing, and economic figures in this document are engineering projections (Class 5) pending pilot-scale validation as described in Section 12.</p>
 
@@ -57,13 +57,13 @@ To maintain regulatory compliance under VLAREMA—and critically, to avoid legal
 <tr><td>↓</td><td>↓</td></tr>
 <tr><td>Plasma Electrolysis</td><td>Solid &amp; Liquid Fractions</td></tr>
 <tr><td>↓</td><td>↓</td></tr>
-<tr><td>Ammonia &amp; Urea Synthesis</td><td>Pyrolysis &amp; Filtration</td></tr>
+<tr><td>Hydrogen Offtake: Pipeline, Ammonia or Urea (with biogenic CO₂)</td><td>Pyrolysis &amp; Filtration</td></tr>
 <tr><td>↓</td><td>↓</td></tr>
-<tr><td><b>Green Urea &amp; Carbon Black</b></td><td><b>Biochar, K-Struvite &amp; Clean Water</b></td></tr>
+<tr><td><b>Hydrogen or Green Urea, Carbon Black &amp; Biogenic CO₂</b></td><td><b>Biochar, K-Struvite &amp; Clean Water</b></td></tr>
 </table>
 </div>
 
-Raw Organic Waste Input flows into Anaerobic Digestion, which splits into two streams. The first is raw Biogas, which must pass through the Biogas Upgrading Train to yield pure Biomethane. This clean gas flows to Plasma Electrolysis and then to Ammonia and Urea Synthesis, producing Green Urea and Carbon Black. The second stream is Wet Digestate, which flows to Mechanical Separation and then to Pyrolysis and Filtration, producing Biochar, K-Struvite, and Clean Water.
+Raw Organic Waste Input flows into Anaerobic Digestion, which splits into two streams. The first is raw Biogas, which must pass through the Biogas Upgrading Train. This separates a concentrated stream of biogenic CO₂ from pure Biomethane. The biomethane flows to Plasma Electrolysis, producing Carbon Black and hydrogen. The hydrogen is sold into a pipeline or converted into ammonia or green urea, depending on the site (Section 6); the CO₂ goes to urea synthesis, permanent storage or other uses. The second stream is Wet Digestate, which flows to Mechanical Separation and then to Pyrolysis and Filtration, producing Biochar, K-Struvite, and Clean Water.
 
 ### Mechanical Separation and the Nutrient Split
 
@@ -94,11 +94,25 @@ Crucially, no carbon dioxide is produced in this split. The extracted hydrogen f
 
 By mass, this reaction splits methane into approximately 75% solid carbon and 25% hydrogen, translating to approximately 6,000 tonnes per year of carbon black and 2,000 tonnes per year of green hydrogen from the facility's 8,000 tonnes per year of methane throughput.
 
-### The Parasitic Energy Load and Thermal Symbiosis
+### The Parasitic Energy Load and the Heat Balance
 
-Plasma electrolysis and ammonia synthesis carry significant electrical loads. However, the ERF is designed with a closed-loop thermal symbiosis. The plasma torches and Haber-Bosch reactors are highly exothermic. Rather than venting this energy, high-temperature waste heat is recaptured via heat exchangers and routed back to the anaerobic digesters to maintain a steady mesophilic (37°C) or thermophilic (55°C) baseline.
+Splitting methane is endothermic: the reaction itself absorbs about 74.8 kJ per mole of methane, equivalent to roughly 5.2 kWh per kilogram of hydrogen. The plasma torches therefore draw a large, steady electrical load. At an assumed 12 kWh per kilogram of hydrogen (HiiROC states its process needs about one fifth of the electricity of water electrolysis), a facility producing 2,000 tonnes of hydrogen uses around 24 GWh of electricity a year for the split alone.
 
-Furthermore, this excess thermal energy is utilized to dry the wet digestate following mechanical separation. This completely eliminates the prohibitive natural gas requirements typically associated with sludge and digestate drying, keeping the facility's net energy demands strictly within its renewable microgrid.
+The part of that electricity that is not stored in the products leaves the torches as high-temperature heat, which is recovered by heat exchangers. A second heat source is the surplus gas from the pyrolysis unit, burned once the pyrolysis keeps itself hot. Together these must cover two demands: warming the digester feed to a steady mesophilic (37°C) or thermophilic (55°C) temperature, and drying the pressed solid digestate from roughly 28% to 90% dry matter before pyrolysis.
+
+| Heat balance, GWh per year | Favourable | Central | Tough |
+|---|---|---|---|
+| Warming the digesters | 7.8 | 8.1 | 13.6 |
+| Drying the solid digestate | 12.6 | 18.6 | 26.5 |
+| **Heat needed** | **20.4** | **26.7** | **40.1** |
+| Recoverable plasma heat (60% of losses) | 11.8 | 8.2 | 5.8 |
+| Pyrolysis gas surplus | 9.0 | 7.6 | 6.3 |
+| **Heat available** | **20.8** | **15.7** | **12.1** |
+| **Gap** | **none** | **11.0** | **28.0** |
+
+<p class="note">Favourable: 32% dry matter after pressing, 26,000 t wet solids, belt dryer at 0.75 MWh per tonne of water, 15 kWh/kg plasma. Central: 28% dry matter, 30,000 t, 0.90 MWh/t, 12 kWh/kg. Tough: thermophilic digestion, 25% dry matter, 35,000 t, 1.05 MWh/t, 10 kWh/kg. Digestate dry matter assumed at 13 GJ/t. Calculation: analysis/calc.py in the project repository.</p>
+
+In the central case, recovered heat covers about 60% of the demand; the gap of around 11 GWh equals roughly 10% of the energy in the biogas. The earlier claim that waste heat completely eliminates external drying energy is therefore withdrawn. The gap can be narrowed by better mechanical dewatering, solar greenhouse drying in summer, heat pumps on low-grade heat from torch cooling and condensers, and staying mesophilic. As a last resort, burning about a tenth of the biogas closes it, at the cost of a tenth of the hydrogen and carbon output. When a site produces ammonia, the exothermic Haber-Bosch loop adds heat, but a urea section consumes most of that heat again as steam.
 
 ## 4. The Carbon Black Adsorption Engine
 
@@ -120,7 +134,7 @@ This vitrified aggregate complies with the strict heavy metal leaching threshold
 
 Once the waste streams are stripped of toxins, the ERF concentrates the materials into six high-value bio-commodities. These products are rigorously engineered to exceed the strict European RENURE criteria, achieving a mineral-to-total nitrogen ratio of over 90%, legally permitting farmers to substitute synthetic inputs with these biobased options:
 
-- **Green Urea:** The green hydrogen from the plasma torches is combined with atmospheric nitrogen to create ammonia. This is instantly reacted with the biogenic CO₂ from the digesters to synthesize granular green urea, entirely displacing fossil-derived fertilizers.
+- **Green Urea:** The green hydrogen from the plasma torches is combined with atmospheric nitrogen to create ammonia. This is instantly reacted with the biogenic CO₂ from the digesters to synthesize granular green urea, displacing fossil-derived fertilizers. Urea is one of three offtake options for the hydrogen (Section 6) and is best suited to rural sites without a hydrogen pipeline.
 - **Carbon Black:** Solid nanostructured carbon captured from plasma electrolysis, sold at commodity grade with a future upgrade pathway to battery-grade conductive carbon.
 - **Biochar:** Pyrolyzed agricultural solid digestate acting as a permanent carbon sink. Prior to field distribution, it is blended with crushed volcanic basalt rock dust and concentrated liquid fertilizer, 'charging' the biochar with living beneficial bacteria and soluble nutrients. Beyond enabling Enhanced Rock Weathering for permanent carbon drawdown, the basalt acts as a highly effective mineral fertilizer, continuously remineralizing the soil with essential magnesium and calcium while naturally buffering soil acidity.
 - **K-Struvite:** The clean acid solution from the municipal ash wash is treated with magnesium to precipitate both phosphorus and potassium as high-value, slow-release K-Struvite (potassium magnesium phosphate).
@@ -149,6 +163,24 @@ Rather than forcing a rigid deployment model, the facility customizes its carbon
 4. **Permanent Geological Storage:** Facilities zoned within deep water port authorities simply tap into emerging offshore pipelines, permanently burying the carbon to generate carbon removal credits.
 5. **Single-Cell Protein Production:** CO₂ is fed into precision fermentation units to produce protein-rich animal feed, displacing imported soy.
 6. **Azolla Enhancement:** CO₂ is pumped into floating solar-shaded ponds to boost the growth of Azolla, a fast-growing aquatic fern that produces 25 to 30 percent protein per dry mass, fixes its own nitrogen, and can be harvested for animal feed or fed directly into the digesters.
+
+### Hydrogen Offtake Pathways
+
+The ERF does not need to convert its hydrogen into fertilizer. Each facility produces about 2,000 tonnes of hydrogen a year (5.5 tonnes a day), and the hydrogen can leave the plant at three levels of processing. Each additional step adds equipment, capital and value.
+
+| Pathway | Extra equipment | Extra capital | Sales per year | Net per year | Value per kg H₂ |
+|---|---|---|---|---|---|
+| Hydrogen to pipeline | Compressor, connection | €0.5M to €1.5M | €6.0M to €10.0M | €5.3M to €9.3M | €3.00 to €5.00 |
+| Ammonia (11,260 t) | PSA nitrogen unit, Haber-Bosch loop | €8.1M to €12.6M | €6.2M to €8.4M | €4.2M to €6.4M | €3.10 to €4.20 |
+| Urea (19,860 t) | PSA, Haber-Bosch, urea reactor and granulator | €22.1M to €30.4M | €10.9M to €13.9M | €6.6M to €9.6M | €5.50 to €7.00 |
+
+<p class="note">Prices: hydrogen €3–5/kg, ammonia €550–750/t, urea €550–700/t (European urea traded at €605–745/t in early November 2026). Net equals sales minus extra electricity at €100/MWh, capital recovery at 10% a year and 3% maintenance; plasma electricity, shared by all pathways, is excluded. Extra capital uses the Section 7 estimates.</p>
+
+Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving €20–30 million of capital, about a third of the facility budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the facility's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertilizer.
+
+The ERF is therefore designed modularly: every site shares the same core of digesters, gas cleaning and plasma splitting, and the hydrogen pathway is chosen per location. Port sites in Antwerp and Ghent feed the Fluxys hydrogen network and send their CO₂ to permanent storage. Rural sites produce urea for surrounding farms or supply compressed hydrogen to nearby industry. Sites in industrial parks sell hydrogen over the fence to factories replacing natural gas. Belgium's first hydrogen pipeline, 35 km between the ports of Ghent and Antwerp, was planned for 2026 but faces a delay of about a year after its environmental permit was suspended, so early port sites may need an interim pathway.
+
+When urea is not produced, the entire biogenic CO₂ stream is available for the operational pathways listed above, notably permanent geological storage.
 
 ### The Azolla-Solar Synergy
 
@@ -245,6 +277,22 @@ Municipalities and wastewater utilities currently face intense regulatory costs 
 
 This creates a powerful economic incentive for farmers to stop spreading raw manure on their land, directly addressing the regional nitrogen crisis, while binding them to the ERF as a loyal client base for the Green Urea. The secondary revenue stream is the high-value commodity export: selling premium Green Urea, charged Biochar, carbon black, and clean construction aggregates. This structure insulates the facility from global fertilizer price volatility and supports a rapid return on investment.
 
+### Why Split Rather Than Burn: The Value of a Tonne of Methane
+
+Conventional biogas plants burn their gas for heat, generate electricity in a combined heat and power unit, or upgrade it to biomethane for the gas grid. In every case the carbon returns to the atmosphere. Splitting the same methane yields 0.25 tonnes of hydrogen and 0.75 tonnes of solid carbon per tonne, keeping 2.75 tonnes of CO₂ out of the air.
+
+| Value per tonne of methane | Gas €40/MWh | Gas €80/MWh (Dec 2026) | Gas €80, low-grade carbon |
+|---|---|---|---|
+| Burn for heat (replaces natural gas) | €616 | €1,232 | €1,232 |
+| Combined heat and power | €626 | €681 | €681 |
+| Biomethane to the grid, with certificate | €847 | €1,463 | €1,463 |
+| **Split: hydrogen + carbon black, after electricity** | **€1,192** | **€1,662** | **€1,250** |
+| Split, with removal credits at €100/t CO₂ | €1,468 | €1,938 | €1,525 |
+
+<p class="note">Hydrogen valued at €3/kg (gas €40) and €5/kg (gas €80); carbon black at €950/t, or €400/t in the low-grade case; plasma electricity 12 kWh/kg H₂ at €90–100/MWh; biomethane certificate €15/MWh; methane 15.4 MWh/t (HHV) for gas sales and 13.9 MWh/t (LHV) for CHP at 40% electrical and 45% thermal efficiency, heat sold at €20/MWh. Per facility (8,000 t methane), splitting earns €9.5M (gas €40) to €13.3M (gas €80) against €6.8M to €11.7M for biomethane.</p>
+
+Splitting earns the most in both price scenarios, by 40% over biomethane when gas is cheap and by about 14% when gas is expensive, and it roughly doubles the value of burning biogas for heat at normal gas prices. The decisive variable is the price of the carbon: if plasma carbon black sells only as a low-grade filler at about €400 per tonne, splitting merely matches burning for heat and falls behind biomethane. Proving carbon black quality and finding buyers is therefore a first-order commercial priority alongside the adsorption tests of Phase 1. Removal credits for solid carbon placed in durable uses would add a further €275 per tonne of methane at €100 per tonne of CO₂; they are excluded from the revenue projection.
+
 ### Excess Carbon Black Upgrading
 
 While the carbon black is primarily used internally as a filtration engine, the facility generates a substantial surplus. This elemental carbon can be upgraded into conductive additives for electric vehicle batteries. At battery-grade specifications, this material could command roughly €5,000 to €11,000 per tonne depending on purity—a meaningful future upside, though realizing it requires dedicated purification equipment and a supplier qualification process (typically 12 to 24 months) that this blueprint defers to a later operating phase once the base facility is running and commodity-grade sales are established.
@@ -316,5 +364,7 @@ To systematically derisk the capital investment and transition the ERF architect
 5. **Conduct a Techno-Economic Analysis (TEA):** execute a high-resolution TEA at the pilot scale to validate operational expenditures, municipal processing fee structures, and commercial offtake viability to secure Series A infrastructure financing.
 6. **Evaluate regulatory pathways:** streamline the legal classification parameters for the resulting biobased fertilizers against European RENURE criteria and validate the vitrified aggregate against VLAREMA heavy metal leaching thresholds.
 7. **Obtain vendor-specific FEED quotes:** secure preliminary front-end engineering design quotes from ammonia and urea synthesis vendors and from pyrolysis equipment vendors for the upsized units in Section 7, to replace the scaled CAPEX estimates with binding figures.
+
+8. **Qualify the carbon black and choose hydrogen pathways per site:** establish the grade and market price of plasma carbon black from biomethane, which decides whether splitting outperforms biomethane sales, and select the hydrogen offtake pathway (pipeline, ammonia or urea) for each candidate location.
 
 These priorities form the empirical basis for the Phase 1 laboratory validations and the Phase 2 slipstream micro-pilot outlined in Section 12.

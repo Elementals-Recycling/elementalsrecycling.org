@@ -5,7 +5,7 @@ import sys, pathlib, markdown
 from weasyprint import HTML
 
 HERE = pathlib.Path(__file__).resolve().parent
-VERSION = "Version 1.0 text, working copy (December 2026)"
+VERSION = "Version 1.1 draft, December 2026"
 
 md = (HERE / "paper.md").read_text()
 body = markdown.markdown(md, extensions=["tables", "md_in_html", "sane_lists"])
