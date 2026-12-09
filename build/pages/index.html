@@ -116,7 +116,7 @@ const N={
  C:['el','Solid carbon','C','b'],H:['el','Hydrogen','H₂','b'],P:['pipe','Hydrogen pipeline'],A:['el','Ammonia','NH₃','b'],U:['el','Urea','N','g'],
  X:['el','Biogenic CO₂','CO₂','b'],S:['well','CO₂ storage or use'],
  B:['el','Biochar','Bc','g'],W:['el','Clean water','H₂O','b'],K:['el','K-struvite','PK','g']};
-const WIDE={in1:[.065,.08],in2:[.065,.34],in3:[.065,.60],in4:[.065,.90],dig:[.21,.32],tox:[.21,.88],up:[.36,.20],pl:[.52,.20],C:[.68,.06],H:[.68,.34],P:[.88,.20],A:[.88,.46],U:[.88,.72],X:[.52,.58],S:[.68,.86],B:[.36,.50],W:[.36,.70],K:[.52,.90]};
+const WIDE={in1:[.065,.08],in2:[.065,.34],in3:[.065,.60],in4:[.065,.90],dig:[.21,.32],tox:[.21,.88],up:[.36,.26],X:[.52,.07],S:[.70,.20],U:[.88,.24],pl:[.52,.42],H:[.70,.46],A:[.88,.48],P:[.88,.72],C:[.70,.72],B:[.36,.56],W:[.36,.76],K:[.52,.92]};
 const TALL={in1:[.13,.03],in2:[.38,.03],in3:[.63,.03],in4:[.87,.03],dig:[.30,.15],tox:[.85,.15],up:[.30,.29],B:[.62,.34],K:[.87,.29],pl:[.30,.45],W:[.62,.47],C:[.12,.60],H:[.42,.60],X:[.82,.58],P:[.14,.76],A:[.46,.76],S:[.84,.75],U:[.46,.92]};
 const E=[['in1','dig','g'],['in2','dig','g'],['in3','dig','g'],['in4','tox','s'],['dig','up','g'],['tox','up','s'],['up','pl','b'],['up','X','b'],['pl','C','b'],['pl','H','b'],['H','P','o'],['H','A','o'],['A','U','o'],['X','U','o'],['X','S','b'],['dig','B','g'],['dig','W','g'],['tox','K','s']];
 const col={g:'#4cd388',b:'#5fb4ff',s:'#9fb3bf',o:'#5fb4ff'};
@@ -140,6 +140,7 @@ const draw=()=>{
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="glow"><stop offset="0" stop-color="#7cc2ff" stop-opacity=".95"/><stop offset="1" stop-color="#1677e0" stop-opacity="0"/></radialGradient></defs>`;
  for(const [a,b,c] of E){const [x1,y1]=P(a),[x2,y2]=P(b),mx=wide?(x1+x2)/2:x1,my=wide?y1:(y1+y2)/2,opt=c==='o';
   s+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-opacity="${opt?.3:.45}" stroke-width="3" fill="none"${opt?' stroke-dasharray="7 6"':''}/><path class="flow" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="${col[c]}" stroke-width="3" fill="none" stroke-dasharray="4 14" opacity="${opt?.55:1}"/>`}
+ if(wide){const [a1,b1]=P('dig'),[a2,b2]=P('up');s+=`<text x="${(a1+a2)/2+6}" y="${(b1+b2)/2-12}" text-anchor="middle" font-size="13" font-style="italic" fill="#9ed6ff" font-family="Source Sans 3,sans-serif" style="paint-order:stroke;stroke:#04263b;stroke-width:4px">biogas: CH₄ + CO₂</text>`}
  for(const k in N){const [x,y]=P(k),n=N[k];s+=shape(k,x,y,r,n);
   const words=n[1].split(' '),lines=W<480&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[n[1]];
   lines.forEach((ln,i)=>{s+=`<text x="${x}" y="${y+r*.9+fs+4+i*(fs+2)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#e3f2f9" font-family="Source Sans 3,sans-serif" style="paint-order:stroke;stroke:#04263b;stroke-width:4px">${ln}</text>`})}
