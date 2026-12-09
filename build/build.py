@@ -23,7 +23,7 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved"), ("index#support", "Donate")]
+    items = [("index", "Home"), ("index#routes", "Routes"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Carbon ledger"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved")]
     links = []
     for href, label in items:
         on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
@@ -54,7 +54,6 @@ FOOT = '''<footer class="band"><div class="wrap">
 <div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
 <div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.4)</a></div>
-<div><b>Support the work</b><a href="/#support">Donate to Elementals Recycling</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
 </div></footer>'''
 
