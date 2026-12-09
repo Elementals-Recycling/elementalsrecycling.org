@@ -12,6 +12,7 @@
 <li><b>Port sites lose money without credits</b>Shipping CO₂ to North Sea storage costs about €2.2 million a year. EU-certified removal credits are what make it pay.</li>
 <li><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. With low prices every site loses €12–16 million a year; with high prices each earns €7–10 million.</li>
 <li><b>Farmers' gate fees matter</b>Farmers pay around €19–23 per tonne to have slurry processed today. A gate fee of €15 per tonne adds about €2.9 million a year and brings pay-back for rural and park sites to 6–7 years.</li>
+<li><b>Four levers make every site pay</b>A modest gate fee, a hydrogen price that reflects the carbon permits buyers save, a wind or solar contract, and EU credits for stored CO₂ together give €4–5 million a year of profit on top of the 8% return, with pay-back in 5–6.5 years. See <a href="#levers">how to make it pay</a>.</li>
 <li><b>Paying farmers for manure is not realistic yet</b>At central prices the plant can take manure for free but cannot pay for it. Only with high carbon and hydrogen prices could it pay €36–51 per tonne (up to €70 for a port site with credits).</li>
 </ol>
 </div>
@@ -33,6 +34,7 @@
 <div class="panel">
 <h3>Site and prices</h3>
 <div id="ecosite" class="cta" role="group" aria-label="Site type" style="margin-top:12px"></div>
+<div id="ecopre" class="cta" role="group" aria-label="Price sets" style="margin-top:8px"><button type="button" class="btn o" data-p="c" style="min-height:40px;font-size:15px;cursor:pointer">Central case</button><button type="button" class="btn o" data-p="l" style="min-height:40px;font-size:15px;cursor:pointer">All four levers</button></div>
 <div id="ecosl" style="margin-top:6px"></div>
 </div>
 </div></section>
@@ -80,6 +82,36 @@
 <li>A price premium for low-carbon hydrogen. A refinery replacing grey hydrogen avoids about 9 kg of CO₂ per kg under the EU emissions trading system, worth some €0.7 per kg at €80 a tonne, but nobody has to pay it.</li>
 <li>Real vendor quotes. Every capital line is a scaled estimate.</li>
 </ul></div>
+</div>
+</div></section>
+
+<section class="band dark" id="levers"><div class="wrap two">
+<div>
+<h2>How to make it pay</h2>
+<p style="margin-top:14px;color:#c6dde8">"Break-even" above already includes an 8% return for whoever puts in the capital, and it switches every form of support off: free manure, no credits, no subsidies, hydrogen below today's price. Ordinary biogas plants would not survive those conditions either. These are the levers that turn it into a profit, each realistic on its own:</p>
+<ol class="steps b">
+<li><b>A gate fee from farmers: +€2.9M</b>€15 per tonne of clean feed, less than the €19–23 that processing slurry costs farmers today.</li>
+<li><b>A fair hydrogen price: +€1.4M</b>A refinery that buys our hydrogen instead of making grey hydrogen saves about 9 kg of CO₂ permits per kg. Sharing that saving gives about €4.70 per kg. Pipeline sites only.</li>
+<li><b>Cheaper power: +€0.8M</b>A long-term contract with new wind or solar at about €80/MWh instead of €100 all-in.</li>
+<li><b>Removal credits for stored CO₂: +€2.7M</b>At €200 a tonne under the EU certification framework. Port sites only.</li>
+<li><b>Later: credits for carbon in concrete and asphalt: +€1.2M</b>Once a certification method exists, at biochar-like prices of about €135 a tonne.</li>
+</ol>
+<p style="color:#c6dde8">The biggest single lever is the carbon itself: every €100 a tonne more for the carbon black is worth about €0.6M a year. That is why finding buyers comes first.</p>
+</div>
+<div>
+<div class="scroll"><table style="color:#e3f2f9">
+<thead><tr><th>Profit after the 8% return, € million a year</th><th class="n">Port</th><th class="n">Rural</th><th class="n">Park</th></tr></thead>
+<tbody>
+<tr><td>Central case, no support</td><td class="n">−3.3</td><td class="n">+0.2</td><td class="n">−0.1</td></tr>
+<tr><td>+ gate fee €15/t</td><td class="n">+2.9</td><td class="n">+2.9</td><td class="n">+2.9</td></tr>
+<tr><td>+ hydrogen €4.70/kg</td><td class="n">+1.4</td><td class="n">–</td><td class="n">+1.4</td></tr>
+<tr><td>+ power €80/MWh</td><td class="n">+0.8</td><td class="n">+0.8</td><td class="n">+0.8</td></tr>
+<tr><td>+ BioCCS credits €200/t</td><td class="n">+2.7</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><th>All four levers</th><th class="n">+4.5</th><th class="n">+3.9</th><th class="n">+4.9</th></tr>
+<tr><td>Pay-back with all four</td><td class="n">5.4 yr</td><td class="n">6.5 yr</td><td class="n">5.0 yr</td></tr>
+<tr><td>… and solid-carbon credits at €135/t</td><td class="n">+5.8</td><td class="n">+5.1</td><td class="n">+6.1</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px;color:#9fbccb">Central case of analysis/economics.py with the levers switched on. Subsidies (EU Innovation Fund, Flemish support, the Belgian biomethane premium) would come on top and are left out. Try the combinations in the <a href="#calculator">calculator</a> with the "All four levers" button.</p>
 </div>
 </div></section>
 
@@ -265,7 +297,7 @@ const SITE={
  rural:{label:'Rural (urea)',capex:74.0,gwh:41.61,ship:0,store:0,use:0,urea:19966},
  park:{label:'Industrial park',capex:50.25,gwh:38.66,ship:0,store:0,use:16020,urea:0}};
 const S=[
- {id:'h2',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.25,v:4,dec:2},
+ {id:'h2',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.05,v:4,dec:2},
  {id:'cb',label:'Carbon black',unit:'€/t',min:0,max:2000,step:50,v:950},
  {id:'urea',label:'Urea (rural sites)',unit:'€/t',min:300,max:900,step:10,v:620},
  {id:'pw',label:'Electricity, all-in',unit:'€/MWh',min:40,max:200,step:5,v:100},
@@ -300,6 +332,8 @@ function draw(){
 }
 sl.addEventListener('input',draw);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
+const PRE={c:{h2:4,cb:950,urea:620,pw:100,feed:0,ts:125,cr:0,sc:0,cx:100},l:{h2:4.7,cb:950,urea:620,pw:80,feed:-15,ts:125,cr:200,sc:0,cx:100}};
+document.getElementById('ecopre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.p];for(const k in p)document.getElementById('e-'+k).value=p[k];draw()});
 draw();
 }
 </script>

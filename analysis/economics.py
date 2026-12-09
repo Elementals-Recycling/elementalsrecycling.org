@@ -238,3 +238,43 @@ if __name__ == "__main__":
     g = giant_antwerp()
     print(f"\nONE GIANT ANTWERP PLANT: {g['truckloads_per_workday']:,.0f} truckloads per working day, transport EUR {g['transport_meur']:.0f}M/yr, trucks {g['truck_co2_t']:,.0f} t CO2/yr")
 
+
+
+# ---------------------------------------------------------------- levers: what makes a facility pay (central case)
+LEVERS = [
+    ("Gate fee EUR 15/t from farmers", dict(feed=-15)),
+    ("Hydrogen EUR 4.70/kg (buyer saves EU carbon permits)", dict(h2=4.7)),
+    ("Power EUR 80/MWh via a wind/solar contract", dict(power=80)),
+    ("BioCCS removal credits EUR 200/t (port)", dict(credits=dict(bioccs=200, solid_c=0))),
+]
+def with_levers(site, picks, solid_c=0):
+    import copy
+    base = copy.deepcopy(ECON["central"]); feed = 0; cred = None
+    for _, d in picks:
+        for k, v in d.items():
+            if k == "feed": feed = v
+            elif k == "credits": cred = dict(v)
+            else: ECON["central"][k] = v
+    if solid_c:
+        cred = dict(cred or dict(bioccs=0), solid_c=solid_c)
+    try:
+        return economics(site, "central", feed_price=feed, credits=cred)
+    finally:
+        ECON["central"] = base
+
+def per_tonne_removed(site="port"):
+    x = economics(site, "central"); L = x["ledger"]
+    full_cost = x["C"] + x["capital_charge"]
+    return dict(revenue_per_t=x["R"] * 1e6 / L["R"], share_covered=x["R"] / full_cost,
+                gap_per_t=-x["profit"] * 1e6 / L["R"], gap_per_net_t=-x["profit"] * 1e6 / (L["R"] - L["E"]))
+
+if __name__ == "__main__":
+    print("\nLEVERS (central case, profit after the 8% capital charge, EUR M/yr | payback)")
+    for site in SITES:
+        b = economics(site, "central")
+        row = [f"base {b['profit']:5.1f}"]
+        for lab, d in LEVERS:
+            x = with_levers(site, [(lab, d)]); row.append(f"{lab.split(' ')[0]} {x['profit']-b['profit']:+4.1f}")
+        a = with_levers(site, LEVERS); s = with_levers(site, LEVERS, solid_c=135)
+        print(f"  {site:5s} " + " | ".join(row) + f" | all four {a['profit']:4.1f} ({a['payback']:.1f} yr) | + solid-C credit {s['profit']:4.1f} ({s['payback']:.1f} yr)")
+    print("PER TONNE REMOVED (port, central):", {k: round(v, 2) for k, v in per_tonne_removed().items()})

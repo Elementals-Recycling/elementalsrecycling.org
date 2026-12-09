@@ -383,6 +383,24 @@ The first edition gave no operating costs. The model (analysis/economics.py) now
 
 At central prices rural and industrial-park facilities earn back their capital with an 8% return and nothing to spare; port facilities lose money because storing CO₂ costs about €2.2 million a year without earning anything unless removal credits are sold. The range is wide: in the low case every site type loses €12–16 million a year, in the high case each earns €7–10 million. The swing factors are the hydrogen and carbon black prices (each worth about €5 million a year between low and high), then electricity (about €2 million). A gate fee from farmers changes the picture: at €15 per tonne of clean-line feed, below the €19–23 per tonne that separating pig slurry costs today (Wageningen research), profit rises by about €2.9 million a year and pay-back for rural and park sites falls to 6–7 years.
 
+### How to Make It Pay
+
+The central case already includes an 8% return on capital, and it switches every form of support off: free manure, no credits, no subsidies, hydrogen below today's price. Four ordinary levers turn it into a profit (€ million per year on top of the 8% return):
+
+| Lever | Port | Rural | Industrial park |
+|---|---|---|---|
+| Central case, no support | −3.3 | +0.2 | −0.1 |
+| Gate fee €15/t on clean feed | +2.9 | +2.9 | +2.9 |
+| Hydrogen €4.70/kg (buyer shares its saved EU carbon permits, ~9 kg CO₂/kg) | +1.4 | – | +1.4 |
+| Power €80/MWh via a wind or solar contract | +0.8 | +0.8 | +0.8 |
+| BioCCS removal credits €200/t | +2.7 | – | – |
+| **All four levers** | **+4.5 (pay-back 5.4 yr)** | **+3.9 (6.5 yr)** | **+4.9 (5.0 yr)** |
+| … plus solid-carbon credits at €135/t, once a methodology exists | +5.8 | +5.1 | +6.1 |
+
+The single largest sensitivity is the carbon black price: each €100 per tonne is worth about €0.6 million a year. Subsidies (EU Innovation Fund, Flemish support, the Belgian biomethane premium) would come on top.
+
+Seen per tonne of CO₂ removed, a port facility sells about €565 of products for every tonne it removes, and the products cover about 82% of all costs, capital included. The remaining gap before credits and gate fees is about €125 per tonne removed, or about €190 if the plant's own emissions are first subtracted from the removal. Direct air capture suppliers report needing about $670 per tonne just to break even (CDR.fyi and OPIS durable CDR pricing survey, 2025), because they sell nothing else. About 10,400 of the 26,400 tonnes removed is carbon in concrete and asphalt, which cannot yet earn credits.
+
 ### Power Supply
 
 A facility draws about 41 GWh a year, roughly 5 MW continuously: plasma torches 24 GWh, hydrogen compression 6 GWh (pipeline sites), urea synthesis about 9 GWh (urea sites, replacing compression), CO₂ conditioning 2 GWh (port sites), other plant loads about 8 GWh (built up from biogas upgrading about 4.4, membrane filtration about 1.3, and pumps, mixers, separation and buildings; this replaces the earlier 7 GWh placeholder) and a winter heat-pump top-up of about 0.5 GWh. Covering this with on-site solar would need roughly 43 MW of panels, about 40 hectares, so the realistic supply is a high-voltage grid connection (now in the capital list) with a power purchase agreement for new wind or solar capacity, rooftop and floating solar for part of the daytime load, and flexibility: a few hours of gas storage lets the torches follow power prices, which swung by €111/MWh within the average day in Belgium in 2025 (Electricity Maps). Contracted renewable power counts in the carbon ledger only if it is additional.

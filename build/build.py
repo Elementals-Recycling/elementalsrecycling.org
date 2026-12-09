@@ -11,7 +11,7 @@ THEMES = [
     ("hydrogen", "H₂", "Route 2", "Clean hydrogen", "b", "Split biomethane with plasma. Hydrogen out, no CO₂ from the split."),
     ("carbon", "C", "Route 3", "Solid carbon", "b", "Lock biogenic carbon into solid carbon black instead of air."),
     ("digestate", "SD", "Route 4", "Solid digestate", "g", "The pressed solids leave as soil improver; phosphorus recovery and biochar are options."),
-    ("rock", "Ca", "Route 5", "Rock weathering", "g", "Basalt dust that slowly turns CO₂ into dissolved bicarbonate."),
+    ("rock", "Ca", "Route 5", "Rock weathering", "g", "Optional add-on: basalt dust that slowly turns CO₂ into bicarbonate."),
     ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea, K-struvite and liquid fertiliser replace fossil inputs."),
     ("sludge", "F", "Route 7", "Clean sludge", "b", "Keep PFAS and heavy metals off food soils, recover the nutrients."),
     ("water", "H₂O", "Route 8", "Water and Azolla", "g", "Clean water buffers under floating solar, with a protein fern on top."),
