@@ -128,6 +128,7 @@
 <li><b>A fair hydrogen price: {{lev_h2}}M</b>A refinery that buys our hydrogen instead of making grey hydrogen saves about 9 kg of CO₂ permits per kg. Sharing that saving gives about €4.70 per kg. Pipeline sites only.</li>
 <li><b>Cheaper power: {{lev_power}}M</b>A long-term contract with new wind or solar at about €80/MWh instead of €100 all-in.</li>
 <li><b>Removal credits for stored CO₂: {{lev_ccs}}M</b>At €200 a tonne under the EU certification framework. Port sites only.</li>
+<li><b>A green urea premium (rural sites): {{up_100_gain}}M at €100/t</b>Buyers who want fertiliser made without fossil gas may pay more for it. A premium of only {{up_breakeven}} a tonne (about 6% on €620) already brings a rural site to break-even with no other support; €50/t adds {{up_50_gain}}M a year and €100/t {{up_100_gain}}M. With the four levers and a €100 premium a rural site earns {{up_100_lev}}M. A setting in the model, 0 by default.</li>
 <li><b>Later: credits for carbon in concrete and asphalt: +€{{solid_c_credit}}M</b>Once a certification method exists, at biochar-like prices of about €135 a tonne.</li>
 <li><b>Later: battery-grade carbon</b>If the carbon can be purified to battery grade, it sells for roughly €5,000–11,000 a tonne. Every 500 t sold that way instead of as tyre-grade adds about €2–5 million a year, before the cost of purification. Unproven, and the battery market takes far smaller volumes than tyres.</li>
 </ol>
@@ -168,7 +169,7 @@
 <div id="mix" style="margin-top:22px">
 <h3>3. More rural sites, if they earn more?</h3>
 <p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €{{mix_base_profit_abs}} million to €{{mix_rural_profit_abs}} million, and the climate result hardly changes ({{mix_base_net}} → {{mix_rural_net}} Mt net). Permanent removal drops a little ({{mix_base_rem}} → {{mix_rural_rem}} Mt), because only port sites store CO₂.</p>
-<p>The limit is the urea: about {{mix_rural_urea}} t a year instead of {{mix_base_urea}}. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home.</p>
+<p>The limit is the urea: about {{mix_rural_urea}} t a year instead of {{mix_base_urea}}. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home. Every tonne that does replace fossil urea saves the gas behind it, and if buyers pay a green premium, rural sites earn more still (see <a href="#levers">levers</a>).</p>
 </div>
 </div>
 </div>

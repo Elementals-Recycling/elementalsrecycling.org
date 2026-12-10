@@ -61,11 +61,11 @@ def capex(site, k, L=None, feed_t=None):
 # ---------------------------------------------------------------- prices and running costs
 ECON = {
     "low": dict(h2=3.0, cb=400, urea=550, power=130, co2_ts=150, co2_sale=0, sludge_fee=70, sludge_out=0.7,
-                minor=0.2, digestate=-25, fte=45, maint=0.04, consumables=1.2),
+                urea_premium=0, minor=0.2, digestate=-25, fte=45, maint=0.04, consumables=1.2),
     "central": dict(h2=4.0, cb=950, urea=620, power=100, co2_ts=125, co2_sale=20, sludge_fee=100, sludge_out=0.5,
-                    minor=0.5, digestate=-10, fte=35, maint=0.03, consumables=0.8),
+                    urea_premium=0, minor=0.5, digestate=-10, fte=35, maint=0.03, consumables=0.8),
     "high": dict(h2=5.5, cb=1200, urea=700, power=75, co2_ts=100, co2_sale=40, sludge_fee=120, sludge_out=0.3,
-                 minor=0.8, digestate=0, fte=28, maint=0.025, consumables=0.5),
+                 urea_premium=0, minor=0.8, digestate=0, fte=28, maint=0.025, consumables=0.5),
 }
 SOURCES = {
     "h2": "Grey hydrogen costs about EUR 4.5-5/kg with gas near EUR 80/MWh (early Dec 2026) and a little over EUR 2/kg at EUR 30-40 gas (ACER). A 20-year plant should not bank on today's gas spike: central EUR 4/kg. A refinery replacing grey hydrogen also avoids ~9 kg CO2/kg under the EU ETS (~EUR 0.7/kg at EUR 80/t).",
@@ -92,7 +92,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
     co2_used = L["co2_t"] * 0.9 if s["co2"] == "use" else 0
     rev = {
         "Hydrogen": L["h2_t"] * e["h2"] / 1000 if s["h2"] == "pipeline" else 0,
-        "Urea": L["urea_t"] * e["urea"] / 1e6,
+        "Urea": L["urea_t"] * (e["urea"] + e.get("urea_premium", 0)) / 1e6,   # premium: buyers paying extra for green urea (setting, default 0)
         "Carbon black": cb_sold * e["cb"] / 1e6,
         "Sludge gate fees (10,000 t)": 10_000 * e["sludge_fee"] / 1e6,
         "CO2 to greenhouses": co2_used * e["co2_sale"] / 1e6,

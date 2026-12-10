@@ -284,6 +284,14 @@ for name, mix in (("mix_base", {"port": 0.3, "rural": 0.4, "park": 0.3}), ("mix_
     N[name + "_profit_abs"] = f"{abs(sum(EC.economics(s, 'central')['profit'] * w for s, w in mix.items()) * _n):.0f}"
     N[name + "_urea"] = fmt(mix["rural"] * _n * float(N["urea"].replace(",", "")), 10000)
 
+# green urea premium (Dec 10): extra EUR per tonne buyers pay for urea made without fossil gas
+for _p in (50, 100):
+    _x = EC.with_levers("rural", [("premium", dict(urea_premium=_p))])
+    N[f"up_{_p}_gain"] = f"+{_x['profit'] - EC.economics('rural', 'central')['profit']:.1f}"
+    N[f"up_{_p}_profit"] = f"{_x['profit']:+.1f}"
+    N[f"up_{_p}_lev"] = f"{EC.with_levers('rural', EC.LEVERS + [('premium', dict(urea_premium=_p))])['profit']:+.1f}"
+N["up_breakeven"] = f"€{-EC.economics('rural', 'central')['profit'] * 1e6 / float(N['urea'].replace(',', '')):.0f}"
+
 out = pathlib.Path(__file__).resolve().parent / "numbers.json"
 out.write_text(json.dumps(N, indent=1, ensure_ascii=False, sort_keys=True))
 if __name__ == "__main__":
