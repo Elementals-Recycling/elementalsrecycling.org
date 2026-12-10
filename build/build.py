@@ -51,7 +51,6 @@ def table():
 
 FOOT = '''<footer class="band"><div class="wrap">
 <div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
-<div><b>Website</b><a href="https://elementalsrecycling.org">elementalsrecycling.org</a></div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
 <div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.5)</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
@@ -122,6 +121,10 @@ def main():
     (OUT / "biochar.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Solid digestate | Elementals</title>'
                                       '<link rel="canonical" href="https://elementalsrecycling.org/digestate"><meta http-equiv="refresh" content="0; url=/digestate">'
                                       '</head><body><p>This page has moved to <a href="/digestate">Solid digestate</a>.</p></body></html>\n')
+    urls = sorted(p.stem for p in OUT.glob("*.html") if p.stem not in ("biochar", "404"))
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"<url><loc>https://elementalsrecycling.org/{'' if u == 'index' else u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://elementalsrecycling.org/sitemap.xml\n")
     print("built", len(THEMES) + 7, "pages + 1 redirect")
 
 
