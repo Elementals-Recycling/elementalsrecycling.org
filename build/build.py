@@ -23,10 +23,10 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index#routes", "Routes"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Carbon ledger"), ("nitrogen", "Nitrogen"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved")]
+    items = [("index#routes", "How it works"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Climate"), ("nitrogen", "Nitrogen"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved")]
     links = []
     for href, label in items:
-        on = ' aria-current="page"' if (href == cur or (label == "Routes" and cur in [t[0] for t in THEMES])) else ""
+        on = ' aria-current="page"' if (href == cur or (label == "How it works" and cur in [t[0] for t in THEMES])) else ""
         h = "/" + ("" if href.startswith("index") else href) if "#" not in href else "/" + href.split("#",1)[0].replace("index","") + "#" + href.split("#",1)[1]
         cls = ' class="cta"' if label == "Get involved" else ""
         links.append(f'<a href="{h}"{cls}{on}>{label}</a>')
@@ -36,9 +36,9 @@ def nav(cur):
             '''<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),l=b.querySelector('.lbl');const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);l.textContent=o?'Close':'Menu';document.documentElement.classList.toggle('menu-open',o)};b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script>''')
 
 
-def tile(t, link=True, extra=""):
+def tile(t, link=True, extra="", num=True):
     tid, sym, no, name, col, desc = t
-    inner = f'<span class="no">{no}</span><span class="sym">{sym}</span><span class="nm">{name}</span>'
+    inner = (f'<span class="no">{no}</span>' if num else '') + f'<span class="sym">{sym}</span><span class="nm">{name}</span>'
     if link:
         inner += f'<span class="ds">{desc}</span><span class="go">Read the route →</span>'
         return f'<a class="tile {col}" href="/{tid}">{inner}</a>'
@@ -59,7 +59,7 @@ def grouped_table():
     by = {t[0]: t for t in THEMES}
     out = ""
     for title, sub, ids in GROUPS:
-        out += f'<div class="rgroup"><h3>{title}</h3><p>{sub}</p><div class="table">' + "".join(tile(by[i]) for i in ids) + "</div></div>"
+        out += f'<div class="rgroup"><h3>{title}</h3><p>{sub}</p><div class="table">' + "".join(tile(by[i], num=False) for i in ids) + "</div></div>"
     return out
 
 
