@@ -49,6 +49,20 @@ def table():
     return '<div class="table">' + "".join(tile(t) for t in THEMES) + "</div>"
 
 
+GROUPS = [("1. Gas in", "Collect the waste and capture its methane.", ["methane", "sludge"]),
+          ("2. The split", "Split the methane: solid carbon, hydrogen and pure CO₂.", ["hydrogen", "carbon", "co2"]),
+          ("3. What's left", "Return the nutrients and water to the land.", ["digestate", "nutrients", "water"]),
+          ("Option", "Chosen per site, not in the base design.", ["rock"])]
+
+
+def grouped_table():
+    by = {t[0]: t for t in THEMES}
+    out = ""
+    for title, sub, ids in GROUPS:
+        out += f'<div class="rgroup"><h3>{title}</h3><p>{sub}</p><div class="table">' + "".join(tile(by[i]) for i in ids) + "</div></div>"
+    return out
+
+
 FOOT = '''<footer class="band"><div class="wrap">
 <div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
@@ -103,7 +117,7 @@ def main():
     if pdf.exists():
         shutil.copy(pdf, OUT / "Elementals-Recycling-Blueprint.pdf")
     (OUT / ".nojekyll").write_text("")
-    idx = (FRAG / "index.html").read_text().replace("{{TABLE}}", table())
+    idx = (FRAG / "index.html").read_text().replace("{{TABLE}}", grouped_table())
     (OUT / "index.html").write_text(page("index", "Elementals Recycling", idx, "Elementals Recycling turns Flanders' organic waste into solid carbon, clean hydrogen and fossil-free fertiliser."))
     value = (FRAG / "value.html").read_text()
     (OUT / "value.html").write_text(page("value", "Why split? | Elementals", value, "Why splitting biogas into hydrogen and solid carbon earns more than burning it, with a calculator at current prices."))
