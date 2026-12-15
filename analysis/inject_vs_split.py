@@ -21,16 +21,23 @@ Still to source: leak rates of the marginal gas (IEA Global Methane Tracker; Oek
 fill ratio f, and whether "durable" uses meet the EU CRCF permanence rules.
 Run: python3 analysis/inject_vs_split.py
 """
-from ledger import CASES, CO2_PER_C, PLASMA_KWH_PER_KG, H2_COMPRESS_KWH_PER_KG
+from ledger import CASES, CO2_PER_C, PLASMA_KWH_PER_KG, H2_COMPRESS_KWH_PER_KG, UREA_MWH_PER_T
 
 CO2_PER_CH4 = 44.01 / 16.043
 H2_PER_CH4 = 4.032 / 16.043
 C_PER_CH4 = 12.011 / 16.043
 EOL_BURN = dict(low=0.33, central=0.44, high=0.55)   # share of end-of-life tyres burned (ETRMA)
+CB_CARBON = 0.97        # t C per t carbon black (IPCC 2006 default; to verify). cb_fossil_t is per t carbon black.
+FC_KWH_PER_KG = 16.7    # fuel cell, ~50% of hydrogen LHV (33.3 kWh/kg)
+GAS_CO2_PER_GJ = 0.0561 # t CO2 per GJ natural gas burned (IPCC default 56.1 kg/GJ)
+H2_GJ_PER_T = 120.0     # hydrogen LHV
+UREA_PER_H2 = 60.06 / 6.048   # t urea per t H2 (3 H2 per 2 NH3, 1 urea per 2 NH3)
 
 
 def split_minus_inject(case="central", f=1.0, leak=0.01, gwp=28, grid_g=None,
-                       h2_additional=True, durable_counts=True, eol_burn=None):
+                       h2_additional=True, durable_counts=True, eol_burn=None, h2_use="sold"):
+    """h2_use: 'sold' (pipeline, replaces grey H2), 'urea' (replaces fossil urea), 'heat' (replaces gas
+    heat on site), 'self' (fuel cell powers the torches; the rest is sold)."""
     c = CASES[case]
     g = c["grid_g"] if grid_g is None else grid_g
     eol = EOL_BURN[case] if eol_burn is None else eol_burn
@@ -39,11 +46,24 @@ def split_minus_inject(case="central", f=1.0, leak=0.01, gwp=28, grid_g=None,
     cb_rep = cb_sold - cb_dur
     removed = {"carbon in durable uses": cb_dur * CO2_PER_C if durable_counts else 0}
     avoided = {
-        "grey hydrogen replaced": H2_PER_CH4 * c["h2_grey_kg"] if h2_additional else 0,
-        "furnace black: production": cb_rep * c["cb_fossil_t"],
+        "furnace black: production": cb_rep / CB_CARBON * c["cb_fossil_t"],
         "furnace black: end-of-life CO2": cb_rep * CO2_PER_C * eol,
     }
-    mwh = H2_PER_CH4 * (PLASMA_KWH_PER_KG + H2_COMPRESS_KWH_PER_KG)   # MWh per t CH4
+    h2 = H2_PER_CH4
+    mwh = h2 * PLASMA_KWH_PER_KG                                   # MWh per t CH4 for the torches
+    if h2_use == "self":
+        burned = min(1.0, PLASMA_KWH_PER_KG / FC_KWH_PER_KG)       # share of H2 that runs the torches
+        mwh, h2 = 0.0, h2 * (1 - burned)
+    if h2_use in ("sold", "self"):
+        avoided["grey hydrogen replaced"] = h2 * c["h2_grey_kg"] if h2_additional else 0
+        mwh += h2 * H2_COMPRESS_KWH_PER_KG
+    elif h2_use == "urea":
+        urea = h2 * UREA_PER_H2
+        avoided["fossil urea replaced"] = urea * c["urea_fossil_t"]
+        mwh += urea * UREA_MWH_PER_T
+    elif h2_use == "heat":
+        gj = h2 * H2_GJ_PER_T
+        avoided["gas heat replaced (incl. its leak)"] = gj * GAS_CO2_PER_GJ + gj / 50.0 * leak * gwp
     emitted = {
         "fossil gas filling the gap": f * CO2_PER_CH4,
         "its upstream methane leak": f * leak * gwp,
@@ -62,7 +82,7 @@ def show(title, d):
 
 
 if __name__ == "__main__":
-    show("Central case, fossil gas fills the whole gap (f=1), 1% leak, GWP100:", split_minus_inject())
+    show("Central case (Belgian grid 150 g/kWh), fossil gas fills the whole gap (f=1), 1% leak, GWP100:", split_minus_inject())
     print("\nSensitivity (t CO2e per t CH4; positive = splitting is better):")
     rows = [
         ("central", {}),
@@ -79,6 +99,11 @@ if __name__ == "__main__":
         ("low case, all factors bad", dict(case="low")),
         ("low case, hydrogen not additional", dict(case="low", h2_additional=False)),
         ("high case", dict(case="high")),
+        ("hydrogen made into green urea", dict(h2_use="urea")),
+        ("hydrogen burned for heat on site", dict(h2_use="heat")),
+        ("self-powered: fuel cell runs the torches, rest sold", dict(h2_use="self")),
+        ("self-powered, no fossil gas left (f=0)", dict(h2_use="self", f=0)),
+        ("cheap clean hydrogen arrives: no grey credit, f=0", dict(h2_additional=False, f=0)),
     ]
     for label, kw in rows:
         print(f"  {split_minus_inject(**kw)['diff']:+6.2f}  {label}")
