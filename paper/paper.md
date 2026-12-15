@@ -299,6 +299,20 @@ The hydrogen and CO₂ pathways chosen per site (Section 6) change the ledger. U
 
 A conventional biogas plant that burns {{ch4}} tonnes of methane for heat replaces natural gas and avoids about {{burn}} tonnes of CO₂ a year. Splitting the same methane removes or avoids about {{split_grid}} tonnes after plasma and compression electricity on the Belgian grid, and about {{split_ren}} tonnes on renewable power: roughly {{split_pct}} more climate benefit from the same gas.
 
+### Inject or Split? The Fossil Gas That Fills the Gap
+
+The hardest objection to splitting is that biomethane could instead be injected into the gas grid, where it replaces fossil gas. If it is split, the grid burns fossil gas in its place, with the methane that leaks on the way from the well. Comparing the two worlds directly, per tonne of methane, the fossil gas is counted once: as an emission of the split case. In the central case (fossil gas fills the whole gap, 1% upstream leak, GWP100, Belgian grid), splitting does better than injecting by about 2.3 tonnes of CO₂e per tonne of methane. The result holds for leaks up to 2.2% (also on GWP20), for grid power up to 300 g/kWh, and in the low case (+0.5). It grows to about 5.3 tonnes once no fossil gas is left in the grid, as in Denmark, where biomethane already supplies around two fifths of grid gas.
+
+One assumption flips it: whether the hydrogen replaces fossil hydrogen. If the same hydrogen would otherwise come from clean electrolysis or cheap natural hydrogen, injecting does about 0.5 tonnes better while fossil gas remains in the grid; once fossil gas has gone, splitting still wins by about 2.5 tonnes on the carbon alone. Digesters, nutrient recovery, clean water and CO₂ capture from the biogas are the same in both cases and cancel out: they are the no-regret part of the plant. Calculation, sources and sensitivities: analysis/inject_vs_split.py.
+
+### What to Do After the Split
+
+Because the climate case rests on the hydrogen replacing fossil hydrogen, what happens to the hydrogen matters as much as the split itself. In order of preference:
+
+1. **Green urea (rural sites, and anywhere without hydrogen infrastructure).** Fossil urea is made from grey hydrogen, so green urea replaces fossil hydrogen by definition. It binds most of the biogas CO₂ for the weeks until field use, and it is a dry solid that can be stored and trucked. Per tonne of methane it gives the largest climate gain of any use tested, about 3.2 tonnes of CO₂e better than injecting. Fertiliser sits near the top of the Hydrogen Ladder, and in fertiliser-importing regions local urea from local waste adds supply security. The weak point is cost: small ammonia and urea units have no public price yet and are the second most uncertain capital line (Section 7).
+2. **Hydrogen by pipeline to industry (port and industrial clusters).** About 2.3 tonnes better than injecting, where the buyer would otherwise use grey hydrogen (refining, ammonia, and in future steel).
+3. **On-site use, as a fallback.** Where nobody buys the hydrogen: burn the hydrogen and keep the carbon. Hydrogen can dry digestate for an optional biochar unit, heat the digesters (about 1.5 tonnes better than injecting), or run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kilogram of hydrogen and the torches need about 12, so roughly 70% of the hydrogen can power the plant itself. This is not perpetual motion: the energy comes from the methane, and the plant gives up the energy of the carbon, which is kept solid. A self-powered plant is about 0.8 tonnes better than injecting while fossil gas remains, and about 3.8 tonnes once it has gone.
+
 ### The Regional Blueprint: Flanders Integration
 
 | Metric | Value |
