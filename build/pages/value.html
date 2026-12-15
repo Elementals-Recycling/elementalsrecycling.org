@@ -46,9 +46,40 @@
 </ul></div>
 </div></section>
 
+<section class="band" id="inject"><div class="wrap two">
+<div>
+<h2>Inject or split?</h2>
+<p style="margin-top:14px">The hardest question: biomethane can also go into the gas grid, where it replaces fossil gas. If it is split instead, the grid burns fossil gas in its place, plus the methane that leaks on the way from the well. Counting that fossil gas once, per tonne of methane, splitting still comes out ahead in almost every case we tested.</p>
+<p>One thing flips it: whether the hydrogen replaces hydrogen made from fossil gas. If clean hydrogen would be made anyway (by electrolysis, or from natural hydrogen underground), injecting is slightly better while fossil gas is still in the grid. Once fossil gas has left the grid, splitting wins on the carbon alone.</p>
+<p>The digesters, the nutrient recovery, the clean water and the capture of the biogas CO₂ are the same either way. That part of the plant is never a wrong bet.</p>
+</div>
+<div>
+<div class="scroll"><table style="margin-top:16px" class="stack">
+<thead><tr><th>Per tonne of methane, t CO₂e better than injecting</th><th>Fossil gas still in the grid</th><th>No fossil gas left</th></tr></thead>
+<tbody>
+<tr><td>Hydrogen made into green urea</td><td class="n">+3.2</td><td class="n"></td></tr>
+<tr><td>Hydrogen by pipeline to industry</td><td class="n">+2.3</td><td class="n">+5.3</td></tr>
+<tr><td>Hydrogen burned for heat on site</td><td class="n">+1.5</td><td class="n"></td></tr>
+<tr><td>Hydrogen powers the plasma torches through a fuel cell, rest sold</td><td class="n">+0.8</td><td class="n">+3.8</td></tr>
+<tr><td>Hydrogen not replacing fossil hydrogen</td><td class="n">−0.5</td><td class="n">+2.5</td></tr>
+</tbody></table></div>
+<p style="font-size:15px;margin-top:10px">Central case: fossil gas fills the whole gap, 1% upstream leak, Belgian grid power. Leaks up to 2.2% and grid power up to 300 g/kWh do not change the sign. Calculation and all sensitivities: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/inject_vs_split.py" rel="noopener">analysis/inject_vs_split.py</a>.</p>
+</div>
+</div></section>
+
+<section class="band tint" id="after"><div class="wrap">
+<h2>What to do after the split</h2>
+<ol style="margin-top:14px">
+<li><b>Green urea, wherever there is no hydrogen pipeline.</b> Fossil urea is made from fossil hydrogen, so green urea always replaces it. It is a dry solid that can be stored and trucked, and it binds most of the biogas CO₂ until it is spread. This is the default for rural sites, and the strongest case in fertiliser-importing regions.</li>
+<li><b>Hydrogen by pipeline to industry</b> at port and industrial sites, where refineries, ammonia plants and, in future, steelworks now use hydrogen made from fossil gas.</li>
+<li><b>Burn the hydrogen, keep the carbon,</b> where nobody buys it: to dry digestate for biochar, to heat the digesters, or to run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kg of hydrogen and the torches need about 12, so about 70% of the hydrogen can power the plant. That is not perpetual motion: the energy comes from the methane, and the plant gives up the energy of the carbon, which it keeps solid.</li>
+</ol>
+</div></section>
+
 <section class="band tint"><div class="wrap src">
 <b>Sources and assumptions</b>
 <ol>
+<li>Inject or split: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/inject_vs_split.py" rel="noopener">analysis/inject_vs_split.py</a> (December 2026); end-of-life tyres burned: ETRMA, via the <a href="/ledger">carbon ledger</a>.</li>
 <li>Methane energy: 15.4 MWh per tonne (higher heating value, as gas is traded) and 13.9 MWh (lower heating value, for combined heat and power at 40% electricity and 45% heat, the heat sold at €20/MWh).</li>
 <li>Gas price: TTF front month around €79/MWh in early December 2026, after topping €100/MWh in October. <a href="https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Falls-Below-80-for-First-Time-Since-October.html" rel="noopener">OilPrice.com</a>; <a href="https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/102826-european-gas-price-tops-100mwh-intraday-ice" rel="noopener">S&amp;P Global</a>.</li>
 <li>Biomethane guarantees of origin: €14–16/MWh for French certificates (Argus, Nov 2025). Default €15/MWh. Manure-derived biomethane in Danish, Dutch and German markets: TTF plus certificate averaged €103/MWh in 2025, with TTF at €37.7 <a href="https://aegis.acer.europa.eu/chest/dataitems/1226/view" rel="noopener">(ACER)</a>.</li>
