@@ -174,8 +174,8 @@
 </div>
 <div id="mix" style="margin-top:22px">
 <h3>3. More rural sites, if they earn more?</h3>
-<p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €64 million to €50 million, and the climate result hardly changes (1.52 → 1.52 Mt net). Permanent removal drops a little (0.46 → 0.41 Mt), because only port sites store CO₂.</p>
-<p>The limit is the urea: about 360,000 t a year instead of 240,000. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home. Every tonne that does replace fossil urea saves the gas behind it, and if buyers pay a green premium, rural sites earn more still (see <a href="#levers">levers</a>).</p>
+<p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €25 million to €20 million, and the climate result hardly changes (0.61 → 0.61 Mt net). Permanent removal drops a little (0.18 → 0.16 Mt), because only port sites store CO₂.</p>
+<p>The limit is the urea: about 140,000 t a year instead of 100,000. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home. Every tonne that does replace fossil urea saves the gas behind it, and if buyers pay a green premium, rural sites earn more still (see <a href="#levers">levers</a>).</p>
 </div>
 </div>
 </div>
@@ -252,7 +252,7 @@
 <section class="band" id="size"><div class="wrap two">
 <div>
 <h2>The most economical size</h2>
-<p style="margin-top:14px">The machines have to be paid for, so size matters. Bigger plants are cheaper per tonne: digesters, gas cleaning, plasma and grid connection all cost less per unit as they grow. But manure is mostly water, so every extra tonne has to be trucked from further away. We modelled plants from 50,000 to 1,000,000 tonnes, with each piece of equipment scaling in its own way.</p>
+<p style="margin-top:14px">The machines have to be paid for, so size matters. Bigger plants are cheaper per tonne: digesters, gas cleaning, plasma and grid connection all cost less per unit as they grow. But manure is mostly water, so every extra tonne has to be trucked from further away. We modelled plants from 50,000 to 1,000,000 tonnes, with each piece of equipment scaling in its own way. You can try it yourself with the "Facility size" slider in the <a href="#calculator">calculator</a>.</p>
 <p>Two things came out. First, small plants do not pay: below about 200,000 tonnes the fixed costs eat the margin. Second, in Flanders feedstock is dense enough that trucking stays cheap as plants grow, so the profit per tonne keeps rising with size, but more slowly after about 400,000 tonnes, while truck traffic and the area a plant must collect from keep growing.</p>
 <p><b>So the standard facility is now 400,000 tonnes a year.</b> It is the point where most of the economies of scale are captured with about 59 truckloads a working day and an average haul of 20 km. Europe's largest manure biogas plant, Korskro in Denmark, already handles about 700,000 tonnes a year from some 100 farmers within 25 km, so this size is proven for digestion. Larger plants make sense where feedstock is very dense; smaller ones where it is not, or as spokes of a <a href="#hub">hub</a>. The size is a setting per region in the model.</p>
 </div>
@@ -363,7 +363,9 @@ const SITE={
  port:{label:'Port',capex:82.84,gwh:64.08,ship:25711,store:23140,use:0,urea:0,cxg:[60.94,4.53,10.31,0.00,7.06]},
  rural:{label:'Rural (urea)',capex:109.43,gwh:65.20,ship:0,store:0,use:0,urea:28436,cxg:[60.96,4.53,10.31,33.62,0.00]},
  park:{label:'Industrial park',capex:78.83,gwh:61.00,ship:0,store:0,use:23140,urea:0,cxg:[60.88,4.53,10.31,0.00,3.11]}};
+const SZ=[{"T":100000,"port":{"capex":29.33,"gwh":16.02,"ship":6428,"store":5785,"use":0,"urea":0,"cxg":[21.91,1.72,2.96,0.0,2.74]},"H2":715.9,"CB":2026,"DUR":3712,"STAFF":1.98,"CONS":0.492,"DIG":0.15,"MINOR":0.25,"CLEAN":90000,"km":10,"rural":{"capex":39.34,"gwh":16.3,"ship":0,"store":0,"use":0,"urea":7109,"cxg":[21.92,1.72,2.96,12.74,0.0]},"park":{"capex":27.91,"gwh":15.25,"ship":0,"store":0,"use":5785,"urea":0,"cxg":[21.88,1.72,2.96,0.0,1.35]}},{"T":150000,"port":{"capex":39.7,"gwh":24.03,"ship":9642,"store":8677,"use":0,"urea":0,"cxg":[29.54,2.28,4.26,0.0,3.62]},"H2":1073.8,"CB":3039,"DUR":5567,"STAFF":2.425,"CONS":0.654,"DIG":0.225,"MINOR":0.375,"CLEAN":140000,"km":12,"rural":{"capex":53.02,"gwh":24.45,"ship":0,"store":0,"use":0,"urea":10663,"cxg":[29.55,2.28,4.26,16.92,0.0]},"park":{"capex":37.77,"gwh":22.87,"ship":0,"store":0,"use":8677,"urea":0,"cxg":[29.5,2.28,4.26,0.0,1.72]}},{"T":200000,"port":{"capex":49.23,"gwh":32.04,"ship":12855,"store":11570,"use":0,"urea":0,"cxg":[36.52,2.79,5.53,0.0,4.4]},"H2":1431.7,"CB":4052,"DUR":7423,"STAFF":2.8,"CONS":0.8,"DIG":0.3,"MINOR":0.5,"CLEAN":190000,"km":14,"rural":{"capex":65.54,"gwh":32.6,"ship":0,"store":0,"use":0,"urea":14218,"cxg":[36.53,2.79,5.53,20.7,0.0]},"park":{"capex":46.84,"gwh":30.5,"ship":0,"store":0,"use":11570,"urea":0,"cxg":[36.47,2.79,5.53,0.0,2.05]}},{"T":250000,"port":{"capex":58.19,"gwh":40.05,"ship":16069,"store":14462,"use":0,"urea":0,"cxg":[43.06,3.26,6.75,0.0,5.12]},"H2":1789.7,"CB":5065,"DUR":9279,"STAFF":3.13,"CONS":0.935,"DIG":0.375,"MINOR":0.625,"CLEAN":240000,"km":15,"rural":{"capex":77.28,"gwh":40.75,"ship":0,"store":0,"use":0,"urea":17772,"cxg":[43.07,3.26,6.75,24.2,-0.0]},"park":{"capex":55.37,"gwh":38.12,"ship":0,"store":0,"use":14462,"urea":0,"cxg":[43.01,3.26,6.75,0.0,2.34]}},{"T":300000,"port":{"capex":66.73,"gwh":48.06,"ship":19283,"store":17355,"use":0,"urea":0,"cxg":[49.27,3.7,7.96,0.0,5.8]},"H2":2147.6,"CB":6078,"DUR":11135,"STAFF":3.429,"CONS":1.063,"DIG":0.45,"MINOR":0.75,"CLEAN":290000,"km":17,"rural":{"capex":88.44,"gwh":48.9,"ship":0,"store":0,"use":0,"urea":21327,"cxg":[49.28,3.7,7.96,27.49,0.0]},"park":{"capex":63.49,"gwh":45.75,"ship":0,"store":0,"use":17355,"urea":0,"cxg":[49.21,3.7,7.96,0.0,2.61]}},{"T":400000,"port":{"capex":82.84,"gwh":64.08,"ship":25711,"store":23140,"use":0,"urea":0,"cxg":[60.94,4.53,10.31,0.0,7.06]},"H2":2863.5,"CB":8104,"DUR":14846,"STAFF":3.96,"CONS":1.3,"DIG":0.6,"MINOR":1.0,"CLEAN":390000,"km":20,"rural":{"capex":109.43,"gwh":65.2,"ship":0,"store":0,"use":0,"urea":28436,"cxg":[60.96,4.53,10.31,33.62,0.0]},"park":{"capex":78.83,"gwh":61.0,"ship":0,"store":0,"use":23140,"urea":0,"cxg":[60.88,4.53,10.31,0.0,3.11]}},{"T":500000,"port":{"capex":98.0,"gwh":80.1,"ship":32139,"store":28925,"use":0,"urea":0,"cxg":[71.88,5.29,12.6,0.0,8.22]},"H2":3579.3,"CB":10129,"DUR":18558,"STAFF":4.427,"CONS":1.519,"DIG":0.75,"MINOR":1.25,"CLEAN":490000,"km":22,"rural":{"capex":129.11,"gwh":81.5,"ship":0,"store":0,"use":0,"urea":35545,"cxg":[71.91,5.29,12.6,39.31,0.0]},"park":{"capex":93.27,"gwh":76.25,"ship":0,"store":0,"use":28925,"urea":0,"cxg":[71.82,5.29,12.6,0.0,3.55]}},{"T":600000,"port":{"capex":112.45,"gwh":96.12,"ship":38566,"store":34710,"use":0,"urea":0,"cxg":[82.28,6.02,14.85,0.0,9.31]},"H2":4295.2,"CB":12155,"DUR":22269,"STAFF":4.85,"CONS":1.726,"DIG":0.9,"MINOR":1.5,"CLEAN":590000,"km":24,"rural":{"capex":147.83,"gwh":97.81,"ship":0,"store":0,"use":0,"urea":42654,"cxg":[82.3,6.02,14.85,44.66,0.0]},"park":{"capex":107.03,"gwh":91.5,"ship":0,"store":0,"use":34710,"urea":0,"cxg":[82.2,6.02,14.85,0.0,3.96]}},{"T":800000,"port":{"capex":139.75,"gwh":128.17,"ship":51422,"store":46280,"use":0,"urea":0,"cxg":[101.82,7.36,19.24,0.0,11.33]},"H2":5727.0,"CB":16207,"DUR":29693,"STAFF":5.6,"CONS":2.111,"DIG":1.2,"MINOR":2.0,"CLEAN":790000,"km":28,"rural":{"capex":183.07,"gwh":130.41,"ship":0,"store":0,"use":0,"urea":56872,"cxg":[101.85,7.36,19.24,54.62,0.0]},"park":{"capex":133.04,"gwh":122.0,"ship":0,"store":0,"use":46280,"urea":0,"cxg":[101.74,7.36,19.24,0.0,4.71]}},{"T":1000000,"port":{"capex":165.46,"gwh":160.21,"ship":64277,"store":57849,"use":0,"urea":0,"cxg":[120.15,8.6,23.52,0.0,13.2]},"H2":7158.7,"CB":20259,"DUR":37116,"STAFF":6.261,"CONS":2.468,"DIG":1.5,"MINOR":2.5,"CLEAN":990000,"km":31,"rural":{"capex":216.15,"gwh":163.01,"ship":0,"store":0,"use":0,"urea":71090,"cxg":[120.18,8.6,23.52,63.85,0.0]},"park":{"capex":157.55,"gwh":152.49,"ship":0,"store":0,"use":57849,"urea":0,"cxg":[120.05,8.6,23.52,0.0,5.38]}}],SZSTD=5;
 const S=[
+ {id:'sz',label:'Facility size',unit:'t',min:0,max:SZ.length-1,step:1,v:SZSTD},
  {id:'h2',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.05,v:4,dec:2},
  {id:'cb',label:'Carbon black',unit:'€/t',min:0,max:2000,step:50,v:950},
  {id:'urea',label:'Urea (rural sites)',unit:'€/t',min:300,max:900,step:10,v:620},
@@ -379,7 +381,7 @@ const SD=[
  {id:'m1',label:'Biogas cleaning and upgrading',unit:'% of central',min:50,max:200,step:5,v:100},
  {id:'m2',label:'Plasma torches',unit:'% of central',min:50,max:300,step:5,v:100},
  {id:'m3',label:'Ammonia and urea plant (rural)',unit:'% of central',min:50,max:200,step:5,v:100}];
-const CRF=0.08/(1-Math.pow(1.08,-20)),H2=2863.5,CB=8104,DUR=14846,STAFF=3.960,CONS=1.300,DIG=0.600,MINOR=1.000,CLEAN=390000;
+const CRF=0.08/(1-Math.pow(1.08,-20)),H2=2863.5,CB=8104,DUR=14846,STAFF=3.960,CONS=1.300,DIG=0.600,MINOR=1.000,CLEAN=990000;
 let site='port';
 const sl=document.getElementById('ecosl'),out=document.getElementById('ecoout'),note=document.getElementById('econote'),st=document.getElementById('ecosite');
 const SLROW=s=>`<label for="e-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}</span><span id="eo-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="e-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1677e0">`;
@@ -388,26 +390,26 @@ st.innerHTML=Object.entries(SITE).map(([k,v])=>`<button type="button" class="btn
 const v=id=>+document.getElementById('e-'+id).value;
 const m=x=>(x<0?'−':'')+'€'+Math.abs(x).toFixed(1)+'M';
 function calc(){
- const s=SITE[site],g=s.cxg,cx=(g[0]*v('m0')+g[1]*v('m1')+g[2]*v('m2')+g[3]*v('m3'))/100+g[4];
+ const Z=SZ[v('sz')],s=Z[site],g=s.cxg,cx=(g[0]*v('m0')+g[1]*v('m1')+g[2]*v('m2')+g[3]*v('m3'))/100+g[4];
  const cxa=cx*v('cx')/100;
- const rev=(s.urea?0:H2*v('h2')/1000)+s.urea*(v('urea')+v('up'))/1e6+CB*v('cb')/1e6+1.0+s.use*20/1e6+MINOR+Math.max(0,-v('feed'))*CLEAN/1e6;
- const cost=s.gwh*v('pw')/1000+STAFF+cxa*0.04+CONS+s.ship*v('ts')/1e6+DIG+0.5+Math.max(0,v('feed'))*CLEAN/1e6;
- let cred=Math.max(0,s.store-s.ship*0.12/1000*150)*v('cr')/1e6+DUR*v('sc')/1e6;
+ const rev=(s.urea?0:Z.H2*v('h2')/1000)+s.urea*(v('urea')+v('up'))/1e6+Z.CB*v('cb')/1e6+1.0+s.use*20/1e6+Z.MINOR+Math.max(0,-v('feed'))*Z.CLEAN/1e6;
+ const cost=s.gwh*v('pw')/1000+Z.STAFF+cxa*0.04+Z.CONS+s.ship*v('ts')/1e6+Z.DIG+0.5+Math.max(0,v('feed'))*Z.CLEAN/1e6;
+ let cred=Math.max(0,s.store-s.ship*0.12/1000*150)*v('cr')/1e6+Z.DUR*v('sc')/1e6;
  if(cred>0)cred-=0.1+0.1*cred;
- const ebitda=rev+cred-cost,cap=cxa*CRF,profit=ebitda-cap,pb=ebitda>0?cxa/ebitda:Infinity,maxf=v('feed')+profit*1e6/CLEAN;
- return {cx:cxa,rev,cost,cred,ebitda,cap,profit,pb,maxf};
+ const ebitda=rev+cred-cost,cap=cxa*CRF,profit=ebitda-cap,pb=ebitda>0?cxa/ebitda:Infinity,maxf=v('feed')+profit*1e6/Z.CLEAN;
+ return {km:Z.km,cx:cxa,rev,cost,cred,ebitda,cap,profit,pb,maxf};
 }
 function draw(){
- for(const s of S.concat(SD)){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.unit==='% of central'?x+'%':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
+ for(const s of S.concat(SD)){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.unit==='% of central'?x+'%':s.unit==='t'?SZ[x].T.toLocaleString('en')+' t':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
  st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===site));
  const r=calc();
- const rows=[['Capital',m(r.cx)],['Revenue',m(r.rev)],['Running costs',m(r.cost)],['Carbon credits (net)',m(r.cred)],['Cash margin (EBITDA)',m(r.ebitda)],['Capital charge (8%, 20 yr)',m(r.cap)],['Profit after capital charge',m(r.profit)],['Simple pay-back',isFinite(r.pb)?r.pb.toFixed(1)+' years':'never'],['Most it could pay per tonne of feedstock',(r.maxf<0?'−':'')+'€'+Math.abs(r.maxf).toFixed(0)+'/t']];
+ const rows=[['Capital',m(r.cx)],['Revenue',m(r.rev)],['Running costs',m(r.cost)],['Carbon credits (net)',m(r.cred)],['Cash margin (EBITDA)',m(r.ebitda)],['Capital charge (8%, 20 yr)',m(r.cap)],['Profit after capital charge',m(r.profit)],['Simple pay-back',isFinite(r.pb)?r.pb.toFixed(1)+' years':'never'],['Most it could pay per tonne of feedstock',(r.maxf<0?'−':'')+'€'+Math.abs(r.maxf).toFixed(0)+'/t'],['Average trucking distance (one way)',r.km+' km']];
  out.innerHTML='<div class="scroll"><table><tbody>'+rows.map((x,i)=>`<tr${i===6||i===8?' style="font-weight:700"':''}><td>${x[0]}</td><td class="n" style="font-variant-numeric:tabular-nums">${x[1]}</td></tr>`).join('')+'</tbody></table></div>';
  note.textContent=(r.maxf<0?`At these prices the plant needs a gate fee of about €${Math.abs(r.maxf).toFixed(0)} per tonne to earn an 8% return.`:`At these prices the plant could pay up to about €${r.maxf.toFixed(0)} per tonne for its feedstock and still earn an 8% return.`)+' Credits are only earned by port sites (stored CO₂) or by solid carbon once a methodology exists.';
 }
 sl.addEventListener('input',draw);sl2.addEventListener('input',draw);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
-const PRE={c:{h2:4,cb:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,cx:100,m0:100,m1:100,m2:100,m3:100},l:{h2:4.7,cb:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,cx:100,m0:100,m1:100,m2:100,m3:100}};
+const PRE={c:{h2:4,cb:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,sz:SZSTD,cx:100,m0:100,m1:100,m2:100,m3:100},l:{h2:4.7,cb:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,sz:SZSTD,cx:100,m0:100,m1:100,m2:100,m3:100}};
 document.getElementById('ecopre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.p];for(const k in p)document.getElementById('e-'+k).value=p[k];draw()});
 draw();
 }

@@ -266,6 +266,28 @@ for s_ in LG.SITES:
     g["oth"] = sum(mods.values()) - sum(g.values())
     f_ = c["capex"] / sum(mods.values())
     N[f"js_{s_}"] += ",cxg:[" + ",".join(f"{g[k]*f_:.2f}" for k in ("dig", "upg", "pl", "ur", "oth")) + "]"
+# per-size data for the calculator's facility-size slider (central case, same code as economics.economics)
+SIZES = [100_000, 150_000, 200_000, 250_000, 300_000, 400_000, 500_000, 600_000, 800_000, 1_000_000]
+SZ = []
+for T in SIZES:
+    z = {"T": T}
+    for s_ in LG.SITES:
+        x = EC.economics(s_, "central", feed_t=T); Lx = x["ledger"]
+        mods = {k: (lo + hi) / 2 for k, (lo, hi) in EC.capex_modules(s_, Lx, T).items()}
+        g = {k: sum(mods.get(n, 0) for n in names) for k, names in GROUPS.items()}
+        g["oth"] = sum(mods.values()) - sum(g.values()); f_ = x["capex"] / sum(mods.values())
+        st = Lx["removal"]["Biogenic CO2 to geological storage"]
+        z[s_] = dict(capex=round(x["capex"], 2), gwh=round(Lx["gwh"], 2), ship=round(st / 0.9), store=round(st),
+                     use=round(Lx["co2_t"] * 0.9 if LG.SITES[s_]["co2"] == "use" else 0), urea=round(Lx["urea_t"]),
+                     cxg=[round(g[k] * f_, 2) for k in ("dig", "upg", "pl", "ur", "oth")])
+        if s_ == "port":
+            z.update(H2=round(Lx["h2_t"], 1), CB=round(Lx["c_t"] * 0.95), DUR=round(Lx["removal"]["Carbon black in durable uses"]),
+                     STAFF=round(x["cost"]["Staff"], 3), CONS=round(x["cost"]["Membranes, chemicals, plasma consumables, lab"], 3),
+                     DIG=round(x["cost"]["Solid digestate out as soil improver"], 3),
+                     MINOR=round(x["revenue"]["K-struvite, liquid fertiliser, aggregate"], 3), CLEAN=T - 10_000, km=round(x["haul_km"]))
+    SZ.append(z)
+N["js_sizes"] = json.dumps(SZ, separators=(",", ":"))
+N["js_size_std"] = str(SIZES.index(LG.FLANDERS["facility_t"]))
 N["js_h2"] = f"{p['h2_t']:.1f}"; N["js_cb"] = f"{p['c_t']*0.95:.0f}"; N["js_dur"] = f"{p['removal']['Carbon black in durable uses']:.0f}"
 N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab']:.3f}"
 N["js_dig"] = f"{cp['cost']['Solid digestate out as soil improver']:.3f}"; N["js_minor"] = f"{cp['revenue']['K-struvite, liquid fertiliser, aggregate']:.3f}"
