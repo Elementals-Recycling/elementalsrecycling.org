@@ -11,6 +11,7 @@ subprocess.run([sys.executable, str(HERE.parent / "analysis" / "numbers.py")], c
 NUM = json.loads((HERE.parent / "analysis" / "numbers.json").read_text())
 md = re.sub(r"\{\{([A-Za-z0-9_]+)\}\}", lambda m: str(NUM[m.group(1)]), (HERE / "paper.md").read_text())
 body = markdown.markdown(md, extensions=["tables", "md_in_html", "sane_lists"])
+body = re.sub(r"(\d)–(\d)", "\\1\u2060–\u2060\\2", body)   # no line break inside number ranges
 # version string goes right after the cover so the cover stays on page 1
 body = body.replace('<div class="abstract">', f'<p class="version">{VERSION}</p><div class="abstract">', 1)
 doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
