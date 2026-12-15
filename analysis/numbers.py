@@ -255,6 +255,17 @@ for s_ in LG.SITES:
     c = base[s_]["central"]; Lc = c["ledger"]
     N[f"js_{s_}"] = (f"capex:{c['capex']:.2f},gwh:{c['gwh']:.2f},ship:{(Lc['removal']['Biogenic CO2 to geological storage']/0.9):.0f},"
                      f"store:{Lc['removal']['Biogenic CO2 to geological storage']:.0f},use:{(Lc['co2_t']*0.9 if LG.SITES[s_]['co2']=='use' else 0):.0f},urea:{Lc['urea_t']:.0f}")
+# capital per machine group for the "machine prices" sliders (central, scaled; sums to capex)
+GROUPS = {"dig": ("Anaerobic digesters (x4)", "Civil works, buffer ponds, battery", "Mechanical separation and membranes (UF/RO)", "Grid connection and substation"),
+          "upg": ("Biogas cleaning and upgrading",), "pl": ("Plasma torch array",),
+          "ur": ("Nitrogen unit (PSA)", "Haber-Bosch loop", "Urea reactor and granulator")}
+for s_ in LG.SITES:
+    c = base[s_]["central"]
+    mods = {k: (lo + hi) / 2 for k, (lo, hi) in EC.capex_modules(s_, c["ledger"], LG.FLANDERS["facility_t"]).items()}
+    g = {k: sum(mods.get(n, 0) for n in names) for k, names in GROUPS.items()}
+    g["oth"] = sum(mods.values()) - sum(g.values())
+    f_ = c["capex"] / sum(mods.values())
+    N[f"js_{s_}"] += ",cxg:[" + ",".join(f"{g[k]*f_:.2f}" for k in ("dig", "upg", "pl", "ur", "oth")) + "]"
 N["js_h2"] = f"{p['h2_t']:.1f}"; N["js_cb"] = f"{p['c_t']*0.95:.0f}"; N["js_dur"] = f"{p['removal']['Carbon black in durable uses']:.0f}"
 N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab']:.3f}"
 N["js_dig"] = f"{cp['cost']['Solid digestate out as soil improver']:.3f}"; N["js_minor"] = f"{cp['revenue']['K-struvite, liquid fertiliser, aggregate']:.3f}"

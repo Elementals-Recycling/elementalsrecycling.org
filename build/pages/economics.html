@@ -32,6 +32,7 @@
 <div id="ecosite" class="cta" role="group" aria-label="Site type" style="margin-top:12px"></div>
 <div id="ecopre" class="cta" role="group" aria-label="Price sets" style="margin-top:8px"><button type="button" class="btn o" data-p="c" style="min-height:40px;font-size:15px;cursor:pointer">Central case</button><button type="button" class="btn o" data-p="l" style="min-height:40px;font-size:15px;cursor:pointer">All four levers</button></div>
 <div id="ecosl" style="margin-top:6px"></div>
+<details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">More detail: machine prices</summary><p style="font-size:15px;margin-top:8px">Each machine group as a share of our central estimate. If you know a real price, set it here. The overall "Capital cost" slider multiplies them all.</p><div id="ecosl2"></div></details>
 </div>
 </div></section>
 
@@ -117,7 +118,7 @@
 <li>A site, so that civil works, the grid connection and permits can be priced.</li>
 <li>Results from the pilot, which set the size of the gas cleaning and the carbon handling.</li>
 </ul>
-<p style="margin-top:10px;font-size:15px">Until then, the calculator above has a "Capital cost" slider from 70% to 150%, so you can see what a dearer plant does to the result.</p></div>
+<p style="margin-top:10px;font-size:15px">Until then, the calculator above has a "Capital cost" slider from 70% to 150%, so you can see what a dearer plant does to the result. Under "More detail: machine prices" you can also change the digesters, the gas upgrading, the plasma torches and the urea plant one by one.</p></div>
 </div></section>
 
 <section class="band dark" id="levers"><div class="wrap two">
@@ -369,33 +370,40 @@ const S=[
  {id:'cr',label:'BioCCS removal credit (port)',unit:'€/t',min:0,max:400,step:10,v:0},
  {id:'sc',label:'Solid-carbon removal credit',unit:'€/t',min:0,max:300,step:5,v:0},
  {id:'cx',label:'Capital cost',unit:'% of central',min:70,max:150,step:5,v:100}];
+const SD=[
+ {id:'m0',label:'Digesters, civil works, water treatment, grid',unit:'% of central',min:50,max:200,step:5,v:100},
+ {id:'m1',label:'Biogas cleaning and upgrading',unit:'% of central',min:50,max:200,step:5,v:100},
+ {id:'m2',label:'Plasma torches',unit:'% of central',min:50,max:300,step:5,v:100},
+ {id:'m3',label:'Ammonia and urea plant (rural)',unit:'% of central',min:50,max:200,step:5,v:100}];
 const CRF=0.08/(1-Math.pow(1.08,-20)),H2={{js_h2}},CB={{js_cb}},DUR={{js_dur}},STAFF={{js_staff}},CONS={{js_cons}},DIG={{js_dig}},MINOR={{js_minor}},CLEAN={{js_clean}};
 let site='port';
 const sl=document.getElementById('ecosl'),out=document.getElementById('ecoout'),note=document.getElementById('econote'),st=document.getElementById('ecosite');
-sl.innerHTML=S.map(s=>`<label for="e-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}</span><span id="eo-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="e-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1677e0">`).join('');
+const SLROW=s=>`<label for="e-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}</span><span id="eo-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="e-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1677e0">`;
+sl.innerHTML=S.map(SLROW).join('');const sl2=document.getElementById('ecosl2');sl2.innerHTML=SD.map(SLROW).join('');
 st.innerHTML=Object.entries(SITE).map(([k,v])=>`<button type="button" class="btn o" data-s="${k}" aria-pressed="${k===site}" style="min-height:40px;font-size:15px;cursor:pointer">${v.label}</button>`).join('');
 const v=id=>+document.getElementById('e-'+id).value;
 const m=x=>(x<0?'−':'')+'€'+Math.abs(x).toFixed(1)+'M';
 function calc(){
- const s=SITE[site],cx=s.capex*v('cx')/100;
+ const s=SITE[site],g=s.cxg,cx=(g[0]*v('m0')+g[1]*v('m1')+g[2]*v('m2')+g[3]*v('m3'))/100+g[4];
+ const cxa=cx*v('cx')/100;
  const rev=(s.urea?0:H2*v('h2')/1000)+s.urea*(v('urea')+v('up'))/1e6+CB*v('cb')/1e6+1.0+s.use*20/1e6+MINOR+Math.max(0,-v('feed'))*CLEAN/1e6;
- const cost=s.gwh*v('pw')/1000+STAFF+cx*0.04+CONS+s.ship*v('ts')/1e6+DIG+0.5+Math.max(0,v('feed'))*CLEAN/1e6;
+ const cost=s.gwh*v('pw')/1000+STAFF+cxa*0.04+CONS+s.ship*v('ts')/1e6+DIG+0.5+Math.max(0,v('feed'))*CLEAN/1e6;
  let cred=Math.max(0,s.store-s.ship*0.12/1000*150)*v('cr')/1e6+DUR*v('sc')/1e6;
  if(cred>0)cred-=0.1+0.1*cred;
- const ebitda=rev+cred-cost,cap=cx*CRF,profit=ebitda-cap,pb=ebitda>0?cx/ebitda:Infinity,maxf=v('feed')+profit*1e6/CLEAN;
- return {cx,rev,cost,cred,ebitda,cap,profit,pb,maxf};
+ const ebitda=rev+cred-cost,cap=cxa*CRF,profit=ebitda-cap,pb=ebitda>0?cxa/ebitda:Infinity,maxf=v('feed')+profit*1e6/CLEAN;
+ return {cx:cxa,rev,cost,cred,ebitda,cap,profit,pb,maxf};
 }
 function draw(){
- for(const s of S){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.unit==='% of central'?x+'%':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
+ for(const s of S.concat(SD)){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.unit==='% of central'?x+'%':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
  st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===site));
  const r=calc();
  const rows=[['Capital',m(r.cx)],['Revenue',m(r.rev)],['Running costs',m(r.cost)],['Carbon credits (net)',m(r.cred)],['Cash margin (EBITDA)',m(r.ebitda)],['Capital charge (8%, 20 yr)',m(r.cap)],['Profit after capital charge',m(r.profit)],['Simple pay-back',isFinite(r.pb)?r.pb.toFixed(1)+' years':'never'],['Most it could pay per tonne of feedstock',(r.maxf<0?'−':'')+'€'+Math.abs(r.maxf).toFixed(0)+'/t']];
  out.innerHTML='<div class="scroll"><table><tbody>'+rows.map((x,i)=>`<tr${i===6||i===8?' style="font-weight:700"':''}><td>${x[0]}</td><td class="n" style="font-variant-numeric:tabular-nums">${x[1]}</td></tr>`).join('')+'</tbody></table></div>';
  note.textContent=(r.maxf<0?`At these prices the plant needs a gate fee of about €${Math.abs(r.maxf).toFixed(0)} per tonne to earn an 8% return.`:`At these prices the plant could pay up to about €${r.maxf.toFixed(0)} per tonne for its feedstock and still earn an 8% return.`)+' Credits are only earned by port sites (stored CO₂) or by solid carbon once a methodology exists.';
 }
-sl.addEventListener('input',draw);
+sl.addEventListener('input',draw);sl2.addEventListener('input',draw);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
-const PRE={c:{h2:4,cb:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,cx:100},l:{h2:4.7,cb:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,cx:100}};
+const PRE={c:{h2:4,cb:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,cx:100,m0:100,m1:100,m2:100,m3:100},l:{h2:4.7,cb:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,cx:100,m0:100,m1:100,m2:100,m3:100}};
 document.getElementById('ecopre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.p];for(const k in p)document.getElementById('e-'+k).value=p[k];draw()});
 draw();
 }
