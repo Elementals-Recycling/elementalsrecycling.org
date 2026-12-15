@@ -273,7 +273,7 @@ A port facility sends its hydrogen into a pipeline and its biogenic CO₂ to geo
 | **Total removal** | | **{{port_rem}}** | **{{port_rem_rng}}** |
 | *Avoided* | | | |
 | Hydrogen replacing grey hydrogen | {{h2}} t at 11 kg CO₂e per kg (IEA: 10 to 12) | {{av_h2}} | {{av_h2_rng}} |
-| Carbon black replacing furnace black | Other half of sold carbon at 3.3 t CO₂ per t | {{av_cb}} | {{av_cb_rng}} |
+| Carbon black replacing furnace black | Other half of sold carbon: making furnace black (3.3 t CO₂ per t) plus the fossil CO₂ it releases when 44% of end-of-life tyres are burned (ETRMA) | {{av_cb}} | {{av_cb_rng}} |
 | Manure methane | {{manure_t}} t manure, 1.4 kg CH₄ per t no longer emitted in storage | {{av_ch4}} | {{av_ch4_rng}} |
 | **Total avoided** | | **{{port_avo}}** | **{{port_avo_rng}}** |
 | *Emitted* | | | |

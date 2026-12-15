@@ -15,6 +15,7 @@ Units: tonnes CO2-equivalent per year, GWP100 from IPCC AR5 (CH4 = 28), as used 
 inventory reporting. Run: python3 analysis/ledger.py
 """
 CO2_PER_C = 44.01 / 12.011
+CB_CARBON = 0.97   # t C per t carbon black (IPCC 2006 default; to verify)
 GWP_CH4 = 28
 
 # ---------------------------------------------------------------- regional settings: Flanders
@@ -54,6 +55,7 @@ CASES = {
         cb_internal_loss=0.15,                                  # carbon black burned in filter regeneration / vitrification
         cb_durable=0.5,                                         # share of sold carbon black in durable, non-burned uses
         cb_fossil_t=1.9,                                        # t CO2 per t furnace carbon black avoided (LBNL low end)
+        cb_eol_burn=0.33,                                       # share of replaced fossil black burned at end of life (ETRMA: tyres to energy recovery, 2018)
         h2_grey_kg=10.0,                                        # kg CO2e per kg grey hydrogen (IEA: 10-12)
         urea_fossil_t=1.2,                                      # t CO2e per t fossil urea, incl. CO2 bound in it
         manure_ch4_kg=0.4,                                      # kg CH4 per t manure no longer emitted in storage
@@ -65,6 +67,7 @@ CASES = {
         other_gwh=11, haul_km=40),
     "central": dict(
         cb_internal_loss=0.05, cb_durable=0.5, cb_fossil_t=3.3,  # TNO: Cabot Rotterdam ~3.3 t CO2/t
+        cb_eol_burn=0.44,                                        # ETRMA 2017: 1.18 Mt energy recovery + 0.33 Mt cement kilns of 3.4 Mt
         h2_grey_kg=11.0, urea_fossil_t=1.5,                      # CBAM default values for urea ~1.5-1.6
         manure_ch4_kg=1.4,                                       # ~50 kg VS/t x 0.032 kg CH4/kg VS, minus residual
         plant_ch4_loss=0.01, ccs_net=0.90,
@@ -73,7 +76,8 @@ CASES = {
         heat_factor=1.0,
         other_gwh=8, haul_km=25),                                # per 200,000 t; upgrading ~4.4, UF/RO 1.3, rest 2.3
     "high": dict(
-        cb_internal_loss=0.0, cb_durable=0.5, cb_fossil_t=4.0,
+        cb_internal_loss=0.0, cb_durable=0.5, cb_fossil_t=4.0,   # TO CHECK: if 4.0 includes end-of-life CO2, set cb_eol_burn=0 here
+        cb_eol_burn=0.55,
         h2_grey_kg=12.0, urea_fossil_t=2.0,
         manure_ch4_kg=2.7, plant_ch4_loss=0.005, ccs_net=0.95,
         grid_g=0,                                                # own or contracted renewable power
@@ -122,7 +126,8 @@ def ledger(reg, f, site):
     avoided = {
         "Hydrogen replacing grey hydrogen": h2_t * f["h2_grey_kg"] if s["h2"] == "pipeline" else 0,
         "Urea replacing fossil urea": urea_t * f["urea_fossil_t"],
-        "Carbon black replacing furnace black": cb_replacing * f["cb_fossil_t"],
+        # making the fossil black, plus the fossil CO2 it would release when burned at end of life
+        "Carbon black replacing furnace black": cb_replacing / CB_CARBON * f["cb_fossil_t"] + cb_replacing * CO2_PER_C * f["cb_eol_burn"],
         "Manure methane no longer escaping": reg["facility_t"] * reg["feed"]["manure"] * f["manure_ch4_kg"] / 1000 * GWP_CH4,
     }
     gwh = (h2_t * PLASMA_KWH_PER_KG / 1000 + heat_pump_gwh + f["other_gwh"] * x
@@ -177,7 +182,7 @@ if __name__ == "__main__":
     burn = ch4 * 44.01 / 16.043 * 1.1   # natural gas combustion avoided, +10% upstream
     h2_t = ch4 * 4.032 / 16.043; c_t = ch4 * 12.011 / 16.043
     cb = c_t * (1 - c["cb_internal_loss"])
-    split = (cb * c["cb_durable"] * CO2_PER_C + cb * (1 - c["cb_durable"]) * c["cb_fossil_t"]
+    split = (cb * c["cb_durable"] * CO2_PER_C + cb * (1 - c["cb_durable"]) * (c["cb_fossil_t"] / CB_CARBON + CO2_PER_C * c["cb_eol_burn"])
              + h2_t * c["h2_grey_kg"])
     for g in (0, 150):
         el = (h2_t * (PLASMA_KWH_PER_KG + H2_COMPRESS_KWH_PER_KG) / 1000) * g

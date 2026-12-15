@@ -102,7 +102,7 @@ N["fl_share_round"] = f"~{round(share['central'])}%"
 ch4 = p["ch4_t"]; h2 = p["h2_t"]; ct = p["c_t"]
 burn = ch4 * 44.01 / 16.043 * 1.1
 cb = ct * 0.95
-split = cb * 0.5 * LG.CO2_PER_C + cb * 0.5 * C["cb_fossil_t"] + h2 * C["h2_grey_kg"]
+split = cb * 0.5 * LG.CO2_PER_C + cb * 0.5 * (C["cb_fossil_t"] / LG.CB_CARBON + LG.CO2_PER_C * C["cb_eol_burn"]) + h2 * C["h2_grey_kg"]
 for g, key in ((150, "split_grid"), (0, "split_ren")):
     N[key] = fmt(split - h2 * (LG.PLASMA_KWH_PER_KG + LG.H2_COMPRESS_KWH_PER_KG) / 1000 * g)
 N["burn"] = fmt(burn)
