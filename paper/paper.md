@@ -549,7 +549,7 @@ The component technologies exist. The integration is ready to be tested.
 27. Zhou et al. (2024), CO₂ activation of carbon black, *RSC Advances* 14, 15656. https://doi.org/10.1039/D4RA01486C
 28. ICIS (2022), Monolith's Olive Creek methane pyrolysis plant. https://icis.com/explore/resources/news/2022/01/05/10722011/insight-us-monolith-to-expand-world-s-largest-methane-pyrolysis-plant
 29. *The Chemical Engineer*, "Can HiiROC's zero-emission hydrogen pass the tyre test?". https://www.thechemicalengineer.com/features/can-hiiroc-s-zero-emission-hydrogen-pass-the-tyre-test/
-30. Liebreich Associates, *Clean Hydrogen Ladder*. https://www.liebreich.com/
+30. Liebreich Associates (2023), *Clean Hydrogen Ladder, Version 5.0* (CC BY 4.0). https://mliebreich.substack.com/p/hydrogen-ladder-version-50
 31. Energinet figures via Biogas Danmark (2026): biogas over 40% of Danish gas use in 2025. https://www.doi.dk/en/havenergi/artikel/biogas-stod-for-over-40-pct-af-danmarks-gasforbrug-i-2025-men-potentialet-er-stoerre
 32. Saunois et al. (2025), *Global Methane Budget 2000–2020*, *Earth System Science Data* 17. https://doi.org/10.5194/essd-17-1873-2025
 33. McBride et al. (2025), enhanced weathering field trial in Scotland, *Frontiers in Climate*. https://doi.org/10.3389/fclim.2025.1606574
