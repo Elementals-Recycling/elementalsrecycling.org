@@ -60,11 +60,11 @@ def capex(site, k, L=None, feed_t=None):
 
 # ---------------------------------------------------------------- prices and running costs
 ECON = {
-    "low": dict(h2=3.0, cb=400, urea=550, power=130, co2_ts=150, co2_sale=0, sludge_fee=70, sludge_out=0.7,
+    "low": dict(h2=3.0, cb=400, cb_dur=400, urea=550, power=130, co2_ts=150, co2_sale=0, sludge_fee=70, sludge_out=0.7,
                 urea_premium=0, minor=0.2, digestate=-25, fte=45, maint=0.04, consumables=1.2),
-    "central": dict(h2=4.0, cb=950, urea=620, power=100, co2_ts=125, co2_sale=20, sludge_fee=100, sludge_out=0.5,
+    "central": dict(h2=4.0, cb=950, cb_dur=950, urea=620, power=100, co2_ts=125, co2_sale=20, sludge_fee=100, sludge_out=0.5,
                     urea_premium=0, minor=0.5, digestate=-10, fte=35, maint=0.03, consumables=0.8),
-    "high": dict(h2=5.5, cb=1200, urea=700, power=75, co2_ts=100, co2_sale=40, sludge_fee=120, sludge_out=0.3,
+    "high": dict(h2=5.5, cb=1200, cb_dur=1200, urea=700, power=75, co2_ts=100, co2_sale=40, sludge_fee=120, sludge_out=0.3,
                  urea_premium=0, minor=0.8, digestate=0, fte=28, maint=0.025, consumables=0.5),
 }
 SOURCES = {
@@ -76,6 +76,18 @@ SOURCES = {
     "fte": "24/7 operation in shifts: 28-45 people at EUR 80,000 all-in.",
 }
 STAFF_COST = 0.08    # EUR M per FTE
+
+FILLER = dict(low=150, central=400, high=600)   # EUR/t: low-grade filler price for carbon in concrete/asphalt/soil (paper: ~EUR 400)
+
+
+class filler_prices:
+    """Context manager: price the durable half of the carbon at FILLER instead of the carbon black price."""
+    def __enter__(self):
+        self.old = {k: ECON[k]["cb_dur"] for k in ECON}
+        for k in ECON: ECON[k]["cb_dur"] = FILLER[k]
+    def __exit__(self, *a):
+        for k, v in self.old.items(): ECON[k]["cb_dur"] = v
+
 
 def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t=None):
     """One facility, one year, EUR million. credits: dict of EUR/t per credit type, or None for the base case.
@@ -93,7 +105,9 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
     rev = {
         "Hydrogen": L["h2_t"] * e["h2"] / 1000 if s["h2"] == "pipeline" else 0,
         "Urea": L["urea_t"] * (e["urea"] + e.get("urea_premium", 0)) / 1e6,   # premium: buyers paying extra for green urea (setting, default 0)
-        "Carbon black": cb_sold * e["cb"] / 1e6,
+        # cb_dur: price for the carbon sold into durable uses (concrete, asphalt, soil). Main case = carbon black price;
+        # FILLER below is the cautious case where that half only fetches filler prices.
+        "Carbon black": cb_sold * ((1 - f["cb_durable"]) * e["cb"] + f["cb_durable"] * e["cb_dur"]) / 1e6,
         "Sludge gate fees (10,000 t)": 10_000 * e["sludge_fee"] / 1e6,
         "CO2 to greenhouses": co2_used * e["co2_sale"] / 1e6,
         "K-struvite, liquid fertiliser, aggregate": e["minor"] * x,
@@ -185,7 +199,7 @@ HUB = dict(spoke_t=60_000,             # typical large Flemish farm digester sca
 HHV = 15.4   # MWh per t CH4
 def split_value_per_mwh(k):
     e = ECON[k]
-    v = 250 * e["h2"] + 0.75 * 0.95 * e["cb"] - 250 * (12 + 3) / 1000 * e["power"]   # per t CH4; plasma + compression
+    v = 250 * e["h2"] + 0.75 * 0.95 * (e["cb"] + e["cb_dur"]) / 2 - 250 * (12 + 3) / 1000 * e["power"]   # per t CH4; plasma + compression
     return v / HHV
 
 def hub_and_spoke(k="central"):

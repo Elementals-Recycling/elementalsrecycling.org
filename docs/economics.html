@@ -10,7 +10,7 @@
 <ol class="steps b" style="margin-top:16px">
 <li><b>Without any support it does not quite pay</b>With free manure, no credits, no subsidies and hydrogen below today's price, a rural (urea) site comes close to break-even (−1.1 million a year after an 8% return); industrial-park (−2.0) and port sites (−6.6) lose money.</li>
 <li><b>Port sites need credits</b>Shipping CO₂ to North Sea storage costs about €3.2 million a year. EU-certified removal credits are what make it pay.</li>
-<li><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses €20–25 million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns €13–19 million.</li>
+<li><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses €20–25 million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns €13–19 million. The model sells all carbon at the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about €400 a tonne), a port site loses −8.8 million euros a year instead of −6.6 million; the calculator has a separate slider for it.</li>
 <li><b>Farmers' gate fees matter</b>Farmers pay around €19–23 per tonne to have slurry processed today. A gate fee of €15 per tonne adds about €5.8 million a year.</li>
 <li><b>Four levers make every site pay</b>A modest gate fee, a hydrogen price that reflects the carbon permits buyers save, a wind or solar contract, and EU credits for stored CO₂ together give €6–7 million a year of profit on top of the 8% return, with pay-back in 5–6.4 years. See <a href="#levers">how to make it pay</a>.</li>
 <li><b>Paying farmers for manure is not realistic yet</b>At central prices the plant needs a small gate fee. Only with high carbon and hydrogen prices could it pay farmers €34–48 per tonne (up to €+65 for a port site with credits).</li>
@@ -367,7 +367,8 @@ const SZ=[{"T":100000,"port":{"capex":29.33,"gwh":16.02,"ship":6428,"store":5785
 const S=[
  {id:'sz',label:'Facility size',unit:'t',min:0,max:SZ.length-1,step:1,v:SZSTD},
  {id:'h2',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.05,v:4,dec:2},
- {id:'cb',label:'Carbon black',unit:'€/t',min:0,max:2000,step:50,v:950},
+ {id:'cb',label:'Carbon black (tyres, rubber, plastics, inks)',unit:'€/t',min:0,max:2000,step:50,v:950},
+ {id:'cbd',label:'Carbon for concrete, asphalt and soil',unit:'€/t',min:0,max:2000,step:50,v:950},
  {id:'urea',label:'Urea (rural sites)',unit:'€/t',min:300,max:900,step:10,v:620},
  {id:'up',label:'Green urea premium (rural sites)',unit:'€/t',min:0,max:200,step:5,v:0},
  {id:'pw',label:'Electricity, all-in',unit:'€/MWh',min:40,max:200,step:5,v:100},
@@ -392,7 +393,7 @@ const m=x=>(x<0?'−':'')+'€'+Math.abs(x).toFixed(1)+'M';
 function calc(){
  const Z=SZ[v('sz')],s=Z[site],g=s.cxg,cx=(g[0]*v('m0')+g[1]*v('m1')+g[2]*v('m2')+g[3]*v('m3'))/100+g[4];
  const cxa=cx*v('cx')/100;
- const rev=(s.urea?0:Z.H2*v('h2')/1000)+s.urea*(v('urea')+v('up'))/1e6+Z.CB*v('cb')/1e6+1.0+s.use*20/1e6+Z.MINOR+Math.max(0,-v('feed'))*Z.CLEAN/1e6;
+ const rev=(s.urea?0:Z.H2*v('h2')/1000)+s.urea*(v('urea')+v('up'))/1e6+Z.CB*(v('cb')+v('cbd'))/2/1e6+1.0+s.use*20/1e6+Z.MINOR+Math.max(0,-v('feed'))*Z.CLEAN/1e6;
  const cost=s.gwh*v('pw')/1000+Z.STAFF+cxa*0.04+Z.CONS+s.ship*v('ts')/1e6+Z.DIG+0.5+Math.max(0,v('feed'))*Z.CLEAN/1e6;
  let cred=Math.max(0,s.store-s.ship*0.12/1000*150)*v('cr')/1e6+Z.DUR*v('sc')/1e6;
  if(cred>0)cred-=0.1+0.1*cred;
@@ -409,7 +410,7 @@ function draw(){
 }
 sl.addEventListener('input',draw);sl2.addEventListener('input',draw);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
-const PRE={c:{h2:4,cb:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,sz:SZSTD,cx:100,m0:100,m1:100,m2:100,m3:100},l:{h2:4.7,cb:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,sz:SZSTD,cx:100,m0:100,m1:100,m2:100,m3:100}};
+const PRE={c:{h2:4,cb:950,cbd:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,sz:SZSTD,cx:100,m0:100,m1:100,m2:100,m3:100},l:{h2:4.7,cb:950,cbd:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,sz:SZSTD,cx:100,m0:100,m1:100,m2:100,m3:100}};
 document.getElementById('ecopre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.p];for(const k in p)document.getElementById('e-'+k).value=p[k];draw()});
 draw();
 }

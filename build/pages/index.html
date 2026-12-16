@@ -13,7 +13,7 @@
 <div class="b"><strong>{{fl_share_round}}</strong><span>of Flanders' 2024 emissions, net, with a network of {{facilities}} facilities</span></div>
 <div class="b"><strong>{{h2}} t</strong><span>clean hydrogen per year for industry, no CO₂ from the split</span></div>
 </div>
-<p style="margin-top:14px;font-size:17px;color:#e3f2f9"><b>Cost:</b> about {{per_t_gap}} per tonne of CO₂ removed after product sales, against ~$670 for direct air capture. <a href="#cost" style="color:#9ed6ff">What it costs and what has to change</a></p>
+<p style="margin-top:14px;font-size:17px;color:#e3f2f9"><b>Cost:</b> about {{per_t_gap}} per tonne of CO₂ removed after product sales ({{fill_per_t_gap}} if the carbon for concrete and asphalt only fetches filler prices), against ~$670 for direct air capture. <a href="#cost" style="color:#9ed6ff">What it costs and what has to change</a></p>
 <p style="font-size:14px;color:#9fbccb;margin-top:12px">Figures are for one standard facility treating {{feed}} tonnes of wet organic waste a year, so Flanders' estimated 8.44 million tonnes would fill about {{facilities}} of them. That size came out of the <a href="/economics#size" style="color:#cfeaff">size analysis</a> as the most economical practical size. Carbon figures are central estimates for a port site that sends its hydrogen into a pipeline and its CO₂ to storage; every line, with its range, is in the <a href="/ledger" style="color:#cfeaff">carbon ledger</a>. All are Class 5 engineering projections from the Elementals Recycling Blueprint, pending pilot validation and a full life-cycle assessment.</p>
 </div></section>
 
@@ -53,7 +53,7 @@
 <div class="facts" style="margin-top:0">
 <div class="fact b"><strong>{{per_t_rev}}</strong><p>of product sales for every tonne of CO₂ removed.</p><small>Port site, central case</small></div>
 <div class="fact g"><strong>{{per_t_share}}</strong><p>of all costs, capital included, paid by the products alone.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
-<div class="fact"><strong>{{per_t_gap_net}}</strong><p>per <i>net</i> tonne, if the plant's own emissions are subtracted from the removal first. The headline {{per_t_gap}} is per tonne removed, before any credits or gate fees.</p><small>Port site, central case</small></div>
+<div class="fact"><strong>{{per_t_gap_net}}</strong><p>per <i>net</i> tonne, if the plant's own emissions are subtracted from the removal first. The headline {{per_t_gap}} is per tonne removed, before any credits or gate fees. It assumes all carbon sells at carbon black prices; if the half that goes into concrete, asphalt and soil only fetches filler prices (~{{fill_price}} a tonne), it is {{fill_per_t_gap}}.</p><small>Port site, central case</small></div>
 <div class="fact b"><strong>~$670</strong><p>per tonne: what direct air capture suppliers say they need just to break even.</p><small>CDR.fyi and OPIS survey, 2025</small></div>
 </div>
 <p class="src" style="margin-top:14px">About {{cb_dur}} of the {{port_rem}} t removed per year is carbon locked in concrete and asphalt, which cannot yet earn removal credits. All figures are Class 5 estimates.</p>

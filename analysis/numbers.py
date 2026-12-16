@@ -211,6 +211,13 @@ pt = EC.per_tonne_removed()
 N["per_t_rev"] = f"€{pt['revenue_per_t']:.0f}"; N["per_t_share"] = f"{pt['share_covered']*100:.0f}%"
 N["per_t_gap"] = f"€{pt['gap_per_t']:.0f}"; N["per_t_gap_net"] = f"€{round(pt['gap_per_net_t'], -1):.0f}"
 N["port_loss"] = m(-cp["profit"])
+# cautious case: carbon for concrete, asphalt and soil sold at filler prices (EC.FILLER)
+with EC.filler_prices():
+    ptf = EC.per_tonne_removed(); cf = {s_: EC.economics(s_, "central") for s_ in LG.SITES}
+    N["fill_lev_port"] = f"{EC.with_levers('port', EC.LEVERS)['profit']:+.1f}"
+N["fill_price"] = f"€{EC.FILLER['central']}"
+N["fill_per_t_gap"] = f"€{ptf['gap_per_t']:.0f}"; N["fill_per_t_gap_net"] = f"€{round(ptf['gap_per_net_t'], -1):.0f}"
+for s_ in LG.SITES: N[f"fill_{s_}_profit"] = f"{cf[s_]['profit']:+.1f}".replace("-", "−")
 
 # size curve
 sizes = [100_000, 200_000, 400_000, 600_000, 800_000]
