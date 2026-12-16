@@ -409,7 +409,7 @@ function calc(){
 }
 function draw(){
  setMach();const r0=calc();
- for(const s of S.concat(SD)){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.id==='cx'?m(r0.cx)+' ('+x+'%)':s.unit==='€M'?(document.getElementById('e-'+s.id).disabled?'not at this site type':'€'+x.toFixed(1)+'M'):s.unit==='t'?SZ[x].T.toLocaleString('en')+' t':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
+ for(const s of S.concat(SD)){const x=v(s.id);document.getElementById('eo-'+s.id).textContent=(s.id==='cx'?m(r0.cx)+' ('+x+'%)':s.unit==='€M'?(document.getElementById('e-'+s.id).disabled?'only at rural sites: choose Rural above':'€'+x.toFixed(1)+'M'):s.unit==='t'?SZ[x].T.toLocaleString('en')+' t':(x<0?'−':'')+'€'+Math.abs(x).toLocaleString('en',{minimumFractionDigits:s.dec||0,maximumFractionDigits:s.dec||0})+' '+s.unit.replace('€',''))}
  st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===site));
  const r=calc();
  const rows=[['Capital',m(r.cx)],['Revenue',m(r.rev)],['Running costs',m(r.cost)],['Carbon credits (net)',m(r.cred)],['Cash margin (EBITDA)',m(r.ebitda)],['Capital charge (8%, 20 yr)',m(r.cap)],['Profit after capital charge',m(r.profit)],['Simple pay-back',isFinite(r.pb)?r.pb.toFixed(1)+' years':'never'],['Most it could pay per tonne of feedstock',(r.maxf<0?'−':'')+'€'+Math.abs(r.maxf).toFixed(0)+'/t'],['Average trucking distance (one way)',r.km+' km']];
