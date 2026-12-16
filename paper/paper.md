@@ -30,7 +30,7 @@ The decisive unknown is the carbon: its grade, buyers and price. Phase 1 therefo
 
 Plants take CO₂ from the air. When the plants, or the manure and food waste made from them, rot or are burned, that carbon goes back. Biogas plants capture part of it as methane, but in nearly every case the methane is then burned, for heat, power or as biomethane in the gas grid, and its carbon returns to the air within days. This blueprint starts from a different idea: biogenic methane is too valuable to burn. Split it, keep the carbon solid, use the hydrogen where fossil hydrogen is used today, and return the nutrients to the land.
 
-The nutrient side builds on years of work by Ghent University and the Biorefine Cluster Europe, who showed that digestate is a source of bio-based fertiliser, recovered nitrogen and clean water. The carbon side builds on methane pyrolysis, a reaction known for a century that several companies now run with electricity: thermal plasma (HiiROC in the UK, Monolith in the United States), microwave plasma (Levidian), catalysts (Hazer) and electrically heated reactors (BASF). This blueprint uses thermal plasma as its reference because carbon black has the largest existing market, but it does not depend on one supplier.
+The nutrient side builds on years of work by Ghent University and the Biorefine Cluster Europe, who showed that digestate is a source of bio-based fertiliser, recovered nitrogen and clean water. The carbon side builds on methane pyrolysis, a reaction known for a century that several companies now run with electricity: thermal plasma (HiiROC in the UK, Monolith in the United States, Graforce in Germany), microwave plasma (Levidian in the UK, Aurora Hydrogen in Canada), an iron-ore catalyst (Hazer in Australia), electrically heated reactors (BASF with ExxonMobil) and molten metal or salt (Molten Industries, Graphitic Energy). None of them works with us. This blueprint uses thermal plasma as its reference because carbon black has the largest existing market, but it does not depend on one supplier.
 
 Nothing here is a new invention. What the blueprint adds is the combination, digestion, gas cleaning, methane splitting, nutrient recovery and CO₂ handling in one ERF, and an honest account of what it does for the climate and what it costs. That account keeps three boxes apart: carbon removed from the air for a century or more, fossil emissions avoided, and the ERF's own emissions. Only the first can ever earn a removal credit.
 
@@ -83,6 +83,8 @@ To bridge the gap between biological digestion and thermochemical upgrading, the
 Finally, the clean gas passes through a membrane separation unit, stripping out the CO₂ (which is diverted to the urea synthesis loop) and yielding 98-99% pure biomethane—perfectly primed for the plasma torches.
 
 The step that turns a biogas plant into a carbon sink is methane pyrolysis. The reference design uses modular plasma torches; HiiROC calls its version Thermal Plasma Electrolysis, and other suppliers use microwave plasma, catalysts or electrically heated reactors (Section 1). The ERF needs a splitting unit, not a particular brand.
+
+Two facts from the developers matter most for the ERF. First, biogas from sewage sludge has already been split: Hazer's demonstration plant near Perth runs on it, sized for 100 tonnes of hydrogen a year [35], and Levidian tested its microwave unit on United Utilities' sludge biogas in 2022 [36]. Both are at demonstration scale. Second, Monolith, the only plant making carbon black from methane at commercial scale, switched its feed from natural gas to carbon black oil in 2025 and dropped its planned ammonia plant [37]. Making carbon black of the grade buyers want from methane alone is the hard part, which is why Phase 1 tests the carbon's grade before anything is built. The website keeps a dated table of all developers and where they stand.
 
 Running on electricity, the torches split the methane into hydrogen gas and solid carbon black:
 
@@ -554,6 +556,9 @@ The component technologies exist. The integration is ready to be tested.
 32. Saunois et al. (2025), *Global Methane Budget 2000–2020*, *Earth System Science Data* 17. https://doi.org/10.5194/essd-17-1873-2025
 33. McBride et al. (2025), enhanced weathering field trial in Scotland, *Frontiers in Climate*. https://doi.org/10.3389/fclim.2025.1606574
 34. Regulation (EU) 2017/1938 on security of gas supply. https://eur-lex.europa.eu/eli/reg/2017/1938/oj
+35. ARENA, *The Hazer Process Commercial Demonstration Plant*. https://arena.gov.au/projects/the-hazer-process-commercial-demonstration-plant
+36. United Utilities and Levidian (2022), *The sustainable biogas, graphene and hydrogen LOOP, Phase 1*, BEIS Hydrogen BECCS Innovation Programme. https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1165518/uu-ph1-redacted-report.pdf
+37. Monolith (2026), *Olive Creek Expansion*, town hall handout, 25 February 2026. https://monolith-corp.com/storage/images/photos/town-hall-handouts---overview-2.25.2026.pdf
 
 All calculations: https://github.com/Elementals-Recycling/elementalsrecycling.org (analysis/ledger.py, economics.py, inject_vs_split.py, numbers.py). Further sources for individual figures are listed on the pages of elementalsrecycling.org.
 

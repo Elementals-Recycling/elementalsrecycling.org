@@ -13,6 +13,8 @@ md = re.sub(r"\{\{([A-Za-z0-9_]+)\}\}", lambda m: str(NUM[m.group(1)]), (HERE / 
 body = markdown.markdown(md, extensions=["tables", "md_in_html", "sane_lists"])
 body = re.sub(r"(\d)–(\d)", "\\1\u2060–\u2060\\2", body)   # no line break inside number ranges
 # version string goes right after the cover so the cover stays on page 1
+body = body.replace('<h2>1. Introduction', '<h2 class="newpage">1. Introduction', 1)
+body = body.replace('<h2>References', '<h2 class="newpage">References', 1)
 body = body.replace('<div class="abstract">', f'<p class="version">{VERSION}</p><div class="abstract">', 1)
 doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>Elementals Recycling Blueprint</title>

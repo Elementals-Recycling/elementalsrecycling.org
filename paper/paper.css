@@ -31,3 +31,5 @@ tr:nth-child(even) td{background:#f4f8fa}
 table.flowtab td{text-align:center;border:0;background:none!important;padding:2pt}
 table.flowtab tr td:first-child{color:#0f62c0}table.flowtab tr td:last-child{color:#137a42}
 .closing{text-align:center;font:700 14pt Archivo,sans-serif;color:#1f9d57;margin-top:14pt}
+
+h2.newpage{break-before:page;margin-top:0}
