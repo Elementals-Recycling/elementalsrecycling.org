@@ -15,7 +15,7 @@ Units: tonnes CO2-equivalent per year, GWP100 from IPCC AR5 (CH4 = 28), as used 
 inventory reporting. Run: python3 analysis/ledger.py
 """
 CO2_PER_C = 44.01 / 12.011
-CB_CARBON = 0.97   # t C per t carbon black (IPCC 2006 default; to verify)
+CB_CARBON = 0.97   # t C per t carbon black: cautious end ("97% or higher", US 12,528,698; 99.4% measured for microwave-plasma methane carbon); Phase 1 measures it
 GWP_CH4 = 28
 
 # ---------------------------------------------------------------- regional settings: Flanders
