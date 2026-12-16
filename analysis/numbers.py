@@ -322,10 +322,11 @@ for T in SIZES:
                      use=round(Lx["co2_t"] * 0.9 if LG.SITES[s_]["co2"] == "use" else 0), urea=round(Lx["urea_t"]),
                      cxg=[round(g[k] * f_, 2) for k in ("dig", "upg", "pl", "ur", "oth")])
         if s_ == "port":
-            z.update(H2=round(Lx["h2_t"], 1), CB=round(Lx["c_t"] * 0.95), DUR=round(Lx["removal"]["Carbon black in durable uses"]),
+            z.update(H2=round(Lx["h2_t"], 1), CB=round(Lx["c_t"] * (1 - LG.CASES["central"]["cb_internal_loss"]) / LG.CB_CARBON), DUR=round(Lx["removal"]["Carbon black in durable uses"]),
                      STAFF=round(x["cost"]["Staff"], 3), CONS=round(x["cost"]["Membranes, chemicals, plasma consumables, lab"], 3),
                      DIG=round(x["cost"]["Solid digestate out as soil improver"], 3),
-                     MINOR=round(x["revenue"]["Liquid fertiliser and other minor sales"], 3), CLEAN=T - EC.SLUDGE_T, km=round(x["haul_km"]))
+                     MINOR=round(x["revenue"]["Liquid fertiliser and other minor sales"], 3), CLEAN=T - EC.SLUDGE_T, km=round(x["haul_km"]),
+                     SLF=round(x["revenue"]["Sludge gate fees"], 3), SLO=round(x["cost"]["Off-site incineration of sludge solids"], 3))
     SZ.append(z)
 N["js_sizes"] = json.dumps(SZ, separators=(",", ":"))
 N["js_size_std"] = str(SIZES.index(LG.FLANDERS["facility_t"]))

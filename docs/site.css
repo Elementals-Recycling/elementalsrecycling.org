@@ -203,3 +203,5 @@ html.menu-open .nav{z-index:40}
 
 .devtbl td.m{font-weight:600}
 @media(max-width:600px){.devtbl tr:first-child{display:none}.devtbl tr,.devtbl td{display:block;border:0}.devtbl tr{border-top:1px solid var(--line,#ddd);padding:8px 0}.devtbl td{padding:2px 0}.devtbl td.m{text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--soft);padding-top:10px}}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:11px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.fab:hover,.fab:focus-visible{background:#178a4b}.fab[hidden]{display:none}@media print{.fab{display:none}}
