@@ -38,6 +38,25 @@ N["nh4_n"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"], 100)
 N["strip_n"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"], 10)
 N["strip_as"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"] / 0.212, 100)   # ammonium sulphate is 21.2% N
 N["strip_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"] / 0.466, 100)   # urea is 46.6% N
+# option: ammonia stripping -> N2O no longer released from that nitrogen on fields (IPCC 2019 EF1 = 1%; 0 if farmers make it up)
+_strip_n_t = _mt * _nc / 1000 * REG["ammonium_share"] * REG["strip_recovery"]
+N["strip_n2o"] = fmt(_strip_n_t * 0.01 * 44.013 / 28.013 * 265, 100)
+N["strip_cost"] = f"{T * 0.85 * 5.8 / 1e6:.1f}"   # EUR M/yr at EUR 5.8 per t digestate (Brienza et al. 2021); digestate ~85% of feed mass
+N["strip_eur_t"] = f"€{round(T * 0.85 * 5.8 / (_strip_n_t * 0.01 * 44.013 / 28.013 * 265), -1):,.0f}"
+# paper Sec. 10 table: value per tonne of methane (same assumptions as the table note)
+def _val(gas, h2, pw, cb):
+    heat = 15.4 * gas; chp = 13.9 * (0.40 * pw + 0.45 * 20); bm = 15.4 * (gas + 15)
+    split = 250 * h2 + 0.75 * cb - 250 * 12 / 1000 * pw; cred = split + 0.75 * 0.95 * 0.5 * 44.01 / 12.011 * 100
+    return dict(heat=heat, chp=chp, bm=bm, split=split, cred=cred)
+_V = {"a": _val(40, 3, 90, 950), "b": _val(80, 5, 100, 950), "c": _val(80, 5, 100, 400)}
+for col, d in _V.items():
+    for k, v in d.items(): N[f"val_{k}_{col}"] = f"€{round(v):,}"
+N["val_vs_bm_a"] = f"{(_V['a']['split'] / _V['a']['bm'] - 1) * 100:.0f}%"; N["val_vs_bm_b"] = f"{(_V['b']['split'] / _V['b']['bm'] - 1) * 100:.0f}%"
+# what-if 4: top up the torches with cheap fossil gas (turquoise hydrogen): cost per kg H2 before capital, central prices
+_fg = {"gas": 30, "power": 100, "cb": 950}
+_fg_cost = 15.4 * _fg["gas"] + 250 * (12 + 3) / 1000 * _fg["power"] - 0.75 * 0.95 * _fg["cb"]
+N["fg_gas"] = f"€{_fg['gas']}"; N["fg_h2_kg"] = f"€{_fg_cost / 250:.2f}"; N["fg_gas_cost"] = f"€{15.4*_fg['gas']:.0f}"
+N["fg_power_cost"] = f"€{250*(12+3)/1000*_fg['power']:.0f}"; N["fg_cb_rev"] = f"€{0.75*0.95*_fg['cb']:.0f}"
 N["nh4_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] / 0.466, 100)
 N["fl_manure_wet"] = f"{122.5e6 / REG['manure_n_kg_t'][2] / 1e6:.0f}–{122.5e6 / REG['manure_n_kg_t'][0] / 1e6:.0f}"   # Mt wet manure implied by 122.5 million kg N (VLM 2023)
 N["fl_manure_n"] = f"{REG['total_t'] * REG['feed']['manure'] * _nc / 1e6:.0f}"   # million kg N in the network
@@ -83,6 +102,9 @@ N["em_el"] = fmt(ek(p["emitted"], "Electricity")); N["em_el_rng"] = rng(ek(L["po
 N["em_ch4"] = fmt(p["emitted"]["Methane lost from the plant"]); N["em_ch4_rng"] = rng(L["port"]["low"]["emitted"]["Methane lost from the plant"], L["port"]["high"]["emitted"]["Methane lost from the plant"])
 N["em_truck"] = fmt(p["emitted"]["Trucking feedstock"]); N["em_truck_rng"] = rng(L["port"]["low"]["emitted"]["Trucking feedstock"], L["port"]["high"]["emitted"]["Trucking feedstock"])
 N["cb_total"] = fmt(p["removal"]["Carbon black in durable uses"] + p["avoided"]["Carbon black replacing furnace black"], 1000)
+# share of all carbon in the biogas (methane + CO2) that a port site keeps out of the air for good
+_gas_c = p["ch4_t"] * 12.011 / 16.043 + p["co2_t"] * 12.011 / 44.01
+N["gas_c_kept"] = f"{p['R'] / LG.CO2_PER_C / _gas_c * 100:.0f}%"
 N["port_rem_k"] = tilde(p["R"]); N["port_avo_k"] = tilde(p["A"]); N["port_net_k"] = tilde(p["net"]); N["port_emi_k"] = tilde(p["E"])
 N["ren_emi"] = fmt(L["port"]["high"]["E"], 100)
 

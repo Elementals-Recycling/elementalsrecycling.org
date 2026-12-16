@@ -352,15 +352,15 @@ Conventional biogas plants burn their gas for heat, generate electricity in a co
 
 | Value per tonne of methane | Gas €40/MWh | Gas €80/MWh (Dec 2026) | Gas €80, low-grade carbon |
 |---|---|---|---|
-| Burn for heat (replaces natural gas) | €616 | €1,232 | €1,232 |
-| Combined heat and power | €626 | €681 | €681 |
-| Biomethane to the grid, with certificate | €847 | €1,463 | €1,463 |
-| **Split: hydrogen + carbon black, after electricity** | **€1,192** | **€1,662** | **€1,250** |
-| Split, with removal credits at €100/t CO₂ on durable carbon | €1,323 | €1,793 | €1,381 |
+| Burn for heat (replaces natural gas) | {{val_heat_a}} | {{val_heat_b}} | {{val_heat_c}} |
+| Combined heat and power | {{val_chp_a}} | {{val_chp_b}} | {{val_chp_c}} |
+| Biomethane to the grid, with certificate | {{val_bm_a}} | {{val_bm_b}} | {{val_bm_c}} |
+| **Split: hydrogen + carbon black, after electricity** | **{{val_split_a}}** | **{{val_split_b}}** | **{{val_split_c}}** |
+| Split, with removal credits at €100/t CO₂ on durable carbon | {{val_cred_a}} | {{val_cred_b}} | {{val_cred_c}} |
 
 <p class="note">Hydrogen valued at €3/kg (gas €40) and €5/kg (gas €80); carbon black at €950/t, or €400/t in the low-grade case; plasma electricity 12 kWh/kg H₂ at €90–100/MWh; biomethane certificate €15/MWh; methane 15.4 MWh/t (HHV) for gas sales and 13.9 MWh/t (LHV) for CHP at 40% electrical and 45% thermal efficiency, heat sold at €20/MWh. Per standard facility ({{ch4}} t methane) at gas €80, splitting earns about {{fac_split}} against {{fac_biomethane}} for biomethane and {{fac_heat}} for heat.</p>
 
-Splitting earns the most in both price scenarios, by 40% over biomethane when gas is cheap and by about 14% when gas is expensive, and it roughly doubles the value of burning biogas for heat at normal gas prices. The decisive variable is the price of the carbon: if plasma carbon black sells only as a low-grade filler at about €400 per tonne, splitting merely matches burning for heat and falls behind biomethane. Proving carbon black quality and finding buyers is therefore a first-order commercial priority alongside the adsorption tests of Phase 1. Removal credits for solid carbon placed in durable uses (about half of sales, net of the 5% used in the plant's own filters) would add about €131 per tonne of methane at €100 per tonne of CO₂; no methodology exists for them yet, and they are excluded from the revenue projection. A further caution: manure-derived biomethane sold with its certificates into transport-fuel markets averaged about €103/MWh in 2025 against a TTF gas price of €37.7/MWh (ACER, Danish, Dutch and German markets), equal to about €1,590 per tonne of methane. Where biomethane can reach those markets, selling it earns more than splitting it at central prices; splitting is then justified by keeping the carbon solid, not by revenue alone.
+Splitting earns the most in both price scenarios, by {{val_vs_bm_a}} over biomethane when gas is cheap and by about {{val_vs_bm_b}} when gas is expensive, and it roughly doubles the value of burning biogas for heat at normal gas prices. The decisive variable is the price of the carbon: if plasma carbon black sells only as a low-grade filler at about €400 per tonne, splitting merely matches burning for heat and falls behind biomethane. Proving carbon black quality and finding buyers is therefore a first-order commercial priority alongside the adsorption tests of Phase 1. Removal credits for solid carbon placed in durable uses (about half of sales, net of the 5% used in the plant's own filters) would add about €131 per tonne of methane at €100 per tonne of CO₂; no methodology exists for them yet, and they are excluded from the revenue projection. A further caution: manure-derived biomethane sold with its certificates into transport-fuel markets averaged about €103/MWh in 2025 against a TTF gas price of €37.7/MWh (ACER, Danish, Dutch and German markets), equal to about €1,590 per tonne of methane. Where biomethane can reach those markets, selling it earns more than splitting it at central prices; splitting is then justified by keeping the carbon solid, not by revenue alone.
 
 ### Carbon Black: Uses and Upgrading
 
@@ -425,11 +425,12 @@ Seen per tonne of CO₂ removed, a port facility sells about {{per_t_rev}} of pr
 
 A port site sells almost exactly what an industrial-park site sells: hydrogen into a pipeline (€{{port_rev_h2}}M a year) and carbon black (€{{port_rev_cb}}M). The difference is the CO₂: the park site sells it to greenhouses, while the port site pays about €{{port_ccs_cost}} million a year to condition it and ship it to North Sea storage, with no income until removal credits are sold. The port site is thus the best for the climate (its stored CO₂ is permanent removal) and, without credits, the weakest commercially. Removal credits at €200 a tonne bring about €{{port_cred}} million a year, more than the storage bill.
 
-### Three What-Ifs
+### Four What-Ifs
 
 - **Injecting gas when it is dear.** One tonne of methane sold as biomethane with an ordinary guarantee of origin (about €15/MWh) earns 15.4 MWh times the gas price plus that premium; split, it earns about {{flex_split_4}} with hydrogen at €4/kg and {{flex_split_5}} at €5/kg (central carbon black and power prices). Injection therefore pays more above about {{flex_ttf_4}}/MWh (hydrogen €4) or {{flex_ttf_5}}/MWh (hydrogen €5); in early December 2026 gas was near €79. Since grey hydrogen follows the gas price, the two move together; a gas-grid connection gives each site the option to switch. If government asks a site to stop urea production and deliver gas in a crisis, that service should be contracted and paid in advance; EU gas-security rules (Regulation (EU) 2017/1938) already foresee compensation when gas is redirected.
 - **Crops with the manure.** Replacing one tenth of the feed by grass or catch crops raises methane by about {{cc_gas_pct}} and removal to about {{cc_rem}} t a year. Dedicated energy crops on farmland are not proposed (land, food competition, fertiliser); catch crops, grass from nature management and roadsides, and crop residues are.
 - **More rural sites.** Moving the network mix from 30/40/30 to 20/60/20 (port/rural/park) narrows the network's yearly shortfall before levers from about €{{mix_base_profit_abs}} million to €{{mix_rural_profit_abs}} million with almost the same net climate result ({{mix_base_net}} → {{mix_rural_net}} Mt), but less permanent removal ({{mix_base_rem}} → {{mix_rural_rem}} Mt) and more urea (about {{mix_rural_urea}} t a year), which only helps if it replaces imported fertiliser.
+- **Fossil gas in the torches when it is cheap.** At {{fg_gas}}/MWh gas the torches could make hydrogen from natural gas at about {{fg_h2_kg}} a kilo before capital (gas {{fg_gas_cost}}, electricity {{fg_power_cost}}, minus carbon black {{fg_cb_rev}} per tonne of methane), with no CO₂ from the split. It is not removal: the carbon is fossil and is booked separately from the biogenic ledger, and upstream methane leaks and gas lock-in count against it. At most a top-up when gas is cheap and the torches would otherwise idle.
 
 ### Power Supply
 
