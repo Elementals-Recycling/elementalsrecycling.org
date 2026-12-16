@@ -2,7 +2,7 @@
 <h1>Organic waste: from carbon source to carbon sink.</h1>
 <p class="thesis">Biogenic methane is too valuable to burn. Split it: keep the carbon solid, turn the hydrogen into fertiliser or sell it to industry, and return the nutrients to the land.</p>
 <p class="lead" style="margin-top:14px">An Elementals Recycling Facility (<button type="button" class="term" aria-expanded="false" aria-controls="erf-tip">ERF</button>)<span class="tipbox" id="erf-tip" role="note" hidden>In Flemish, an <i>erf</i> is the yard around a farmhouse: where the manure, the harvest and the machines come together. An ERF is that yard for a whole region. <a href="/about">More about the name</a></span> digests manure, crop residues, household organics and sewage sludge, and splits the methane they make (CH₄ → C + 2 H₂) instead of burning it. One standard ERF takes in {{feed}} t of waste a year, keeps {{port_rem_k}} t of CO₂ out of the air for good, and avoids another {{port_avo_k}} t. Along the way it makes {{h2}} t of hydrogen for industry, {{carbon_sold}} t of solid carbon, fertiliser and clean water.</p>
-<figure style="margin:0"><div id="machine" class="machine" role="group" aria-label="Interactive diagram: manure, crop residues and household organics feed three clean digesters; sewage sludge feeds one isolated digester. The digesters make biogas; the cleaning unit separates it into biogenic CO₂ and methane. Plasma torches split the methane into solid carbon and hydrogen. Each site chooses where the hydrogen goes: a pipeline, or on to ammonia and urea. Urea also takes the CO₂; otherwise the CO₂ goes to storage or other uses. Digestate becomes clean water and a solid fraction used as soil improver; the sludge line yields K-struvite. Each part of the diagram is a button that opens a short explanation below it."></div>
+<figure style="margin:0"><div id="machine" class="machine" role="group" aria-label="Interactive diagram: manure, crop residues and household organics feed three clean digesters; sewage sludge feeds one isolated digester. The digesters make biogas; the cleaning unit separates it into biogenic CO₂ and methane. Plasma torches split the methane into solid carbon and hydrogen. Each site chooses where the hydrogen goes: a pipeline, or on to ammonia and urea. Urea also takes the CO₂; otherwise the CO₂ goes to storage or other uses. Digestate becomes clean water and a solid fraction used as soil improver; the sludge line yields struvite. Each part of the diagram is a button that opens a short explanation below it."></div>
 <div id="nodeinfo" class="nodeinfo" aria-live="polite" hidden></div>
 <figcaption style="font-size:15px;color:#b4cfdc;margin-top:6px">The digesters make biogas, about 55% methane and 45% CO₂, and the cleaning unit separates the two. Dashed lines are choices made per site: hydrogen goes into a pipeline, or on to ammonia and urea. Only urea needs the CO₂; otherwise it is stored or sold. <b style="color:#e3f2f9">Tap or click any part of the diagram</b> for a short explanation and its key numbers.</figcaption></figure>
 <div class="figs">
@@ -97,7 +97,7 @@ addEventListener('scroll',()=>{if(!t.hidden)set(false)},{passive:true});addEvent
 <tr><td>Green urea</td><td>Fossil urea made from natural gas</td></tr>
 <tr><td>Carbon black</td><td>Oil-based carbon black</td></tr>
 <tr><td>Soil improver</td><td>Raw digestate spread on saturated fields</td></tr>
-<tr><td>K-struvite</td><td>Mined phosphate and potash</td></tr>
+<tr><td>Struvite</td><td>Mined phosphate</td></tr>
 <tr><td>Liquid fertiliser</td><td>Synthetic ammonium and potassium</td></tr>
 <tr><td>Vitrified aggregate</td><td>Quarried construction aggregate</td></tr>
 </tbody></table></div>
@@ -155,7 +155,7 @@ const N={
  up:['col','Biogas cleaning'],pl:['torch','Plasma torches'],
  C:['el','Solid carbon','C','b'],H:['el','Hydrogen','H₂','b'],P:['pipe','Hydrogen pipeline'],A:['el','Ammonia','NH₃','b'],U:['el','Urea','N','g'],
  X:['el','Biogenic CO₂','CO₂','b'],S:['well','CO₂ storage or use'],
- B:['el','Solid digestate','SD','g'],W:['el','Clean water','H₂O','b'],K:['el','K-struvite (option)','PK','g']};
+ B:['el','Solid digestate','SD','g'],W:['el','Clean water','H₂O','b'],K:['el','Struvite','P','g']};
 const WIDE={in1:[.08,.08],in2:[.08,.34],in3:[.08,.60],in4:[.08,.90],dig:[.21,.32],tox:[.235,.88],up:[.36,.26],X:[.52,.07],S:[.70,.20],U:[.88,.24],pl:[.52,.42],H:[.70,.46],A:[.88,.48],P:[.88,.72],C:[.70,.72],B:[.36,.56],W:[.36,.07],K:[.52,.92]};
 const TALL={in1:[.13,.03],in2:[.38,.03],in3:[.63,.03],in4:[.87,.03],dig:[.30,.15],tox:[.85,.15],up:[.30,.29],B:[.62,.34],K:[.87,.29],pl:[.30,.45],W:[.62,.47],C:[.12,.60],H:[.42,.60],X:[.82,.58],P:[.14,.76],A:[.46,.76],S:[.84,.75],U:[.46,.92]};
 const E=[['in1','dig','g'],['in2','dig','g'],['in3','dig','g'],['in4','tox','s'],['dig','up','g'],['tox','up','s'],['up','pl','b'],['up','X','b'],['pl','C','b'],['pl','H','b'],['H','P','o'],['H','A','o'],['A','U','o'],['X','U','o'],['X','S','b'],['dig','B','g'],['dig','W','g'],['tox','K','s']];
@@ -191,7 +191,7 @@ const INFO={
  S:['CO₂ storage or use','Only geological storage is permanent removal. CO₂ in greenhouses or drinks returns to the air and counts as zero.',['Port sites: ~{{ccs}} t stored a year','Transport and storage may cost €100–150 a tonne; EU-certified removal credits can pay for it'],'/economics#credits','Economics: credits'],
  B:['Solid digestate','The pressed solids of the digestate. Since December 2026 they leave as soil improver; biochar is an optional add-on.',['~{{solids_t}} t a year, about 28% dry matter','Not counted as removal'],'/digestate','Solid digestate'],
  W:['Clean water','Membranes turn the liquid digestate into concentrated fertiliser and clean water for the digesters and buffer ponds.',['~{{water_m3}} m³ of clean water a year per ERF','A regional drought buffer of ~{{fl_water}} million m³ across the network'],'/water','Water and Azolla'],
- K:['K-struvite','Phosphorus and potassium recovered from sewage-sludge ash. In Flanders most sludge ash will sit at the Ghent mono-incinerator, so this is an option for a site with its own ash.',['~250 t a year if the site has its own ash','Harder chemistry than ordinary struvite: needs lab work'],'/sludge','Clean sludge']};
+ K:['Struvite','Phosphate recovered as struvite from the digested sewage sludge, as Aquafin already does at Leuven. Most of the phosphorus still goes to Ghent with the sludge solids and is recovered there from the ash.',['Roughly 30–130 t a year','Works best with sludge from biological phosphorus removal'],'/sludge','Clean sludge']};
 const inf=document.getElementById('nodeinfo');let cur=null;
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function openNode(k){const d=INFO[k];if(!d)return;cur=k;
