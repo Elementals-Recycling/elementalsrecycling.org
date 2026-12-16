@@ -63,6 +63,10 @@ N["ivs_central"] = f"{IVS.split_minus_inject()['diff']:+.1f}"
 N["ivs_urea"] = f"{IVS.split_minus_inject(h2_use='urea')['diff']:+.1f}"
 N["ivs_noadd"] = f"{IVS.split_minus_inject(h2_additional=False)['diff']:+.1f}".replace("-", "−")
 N["ivs_nofossil"] = f"{IVS.split_minus_inject(f=0)['diff']:+.1f}"
+N["ivs_heat"] = f"{IVS.split_minus_inject(h2_use='heat')['diff']:+.1f}"
+N["ivs_self"] = f"{IVS.split_minus_inject(h2_use='self')['diff']:+.1f}"
+N["ivs_self_nofossil"] = f"{IVS.split_minus_inject(h2_use='self', f=0)['diff']:+.1f}"
+N["ivs_low"] = f"{IVS.split_minus_inject(case='low')['diff']:+.1f}"
 N["ivs_nofossil_noadd"] = f"{IVS.split_minus_inject(f=0, h2_additional=False)['diff']:+.1f}"
 N["nh4_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] / 0.466, 100)
 N["fl_manure_wet"] = f"{122.5e6 / REG['manure_n_kg_t'][2] / 1e6:.0f}–{122.5e6 / REG['manure_n_kg_t'][0] / 1e6:.0f}"   # Mt wet manure implied by 122.5 million kg N (VLM 2023)

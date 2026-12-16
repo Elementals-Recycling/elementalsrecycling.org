@@ -82,9 +82,9 @@ To bridge the gap between biological digestion and thermochemical upgrading, the
 
 Finally, the clean gas passes through a membrane separation unit, stripping out the CO₂ (which is diverted to the urea synthesis loop) and yielding 98-99% pure biomethane—perfectly primed for the plasma torches.
 
-The technological cornerstone that elevates this system from a standard biogas plant to a carbon-negative refinery is Thermal Plasma Electrolysis, developed and patented by the company HiiROC. Upgraded biomethane is routed into modular plasma torches, utilizing patented plasma technologies.
+The step that turns a biogas plant into a carbon sink is methane pyrolysis. The reference design uses modular plasma torches; HiiROC calls its version Thermal Plasma Electrolysis, and other suppliers use microwave plasma, catalysts or electrically heated reactors (Section 1). The plant needs a splitting unit, not a particular brand.
 
-Operating at a continuous steady-state powered by the facility's renewable microgrid, these torches tear the methane apart at the molecular level into pure green hydrogen gas and solid, nanostructured carbon black:
+Running on electricity, the torches split the methane into hydrogen gas and solid carbon black:
 
 <p class="equation">CH₄ → C(s) + 2H₂</p>
 
@@ -140,9 +140,9 @@ Once the waste streams are stripped of toxins, the ERF concentrates the material
 - **Green Urea:** The green hydrogen from the plasma torches is combined with atmospheric nitrogen to create ammonia. This is instantly reacted with the biogenic CO₂ from the digesters to synthesize granular green urea, displacing fossil-derived fertilizers. Urea is one of three offtake options for the hydrogen (Section 6) and is best suited to rural sites without a hydrogen pipeline.
 - **Carbon Black:** Solid nanostructured carbon captured from plasma electrolysis, sold at commodity grade with a future upgrade pathway to battery-grade conductive carbon.
 - **Soil Improver:** The hygienised, composted solid fraction of the clean-line digestate, exported to regions short of organic matter. Its carbon is not counted as removal, because most of it returns to the air within years. Optionally, crushed basalt rock dust can be supplied with it, or spread separately, for Enhanced Rock Weathering; the basalt also supplies magnesium and calcium and buffers soil acidity. Rock weathering is not part of the base design or the carbon ledger until field measurements show how much CO₂ is actually removed. (The first edition proposed charged biochar here; biochar is now an optional add-on, see Section 10.)
-- **K-Struvite:** The clean acid solution from the municipal ash wash is treated with magnesium to precipitate both phosphorus and potassium as high-value, slow-release K-Struvite (potassium magnesium phosphate).
+- **K-Struvite (option):** Only where the plant treats sludge ash itself (Section 4): the clean acid solution is treated with magnesium to precipitate phosphorus and potassium as slow-release K-Struvite.
 - **Concentrated Liquid Fertilizer:** Soluble ammonium nitrogen and potassium are recovered from the liquid digestate fractions via Ultrafiltration (UF) and Reverse Osmosis (RO).
-- **Vitrified Aggregate:** The inert, non-leachable crystalline matrix generated from exhausted carbon black in the slagging unit, legally classified and sold as a secondary green aggregate for the construction sector.
+- **Vitrified Aggregate (option):** Exhausted filter carbon treated above 1,200 °C; sold as construction aggregate only if independent leaching tests meet the VLAREMA limits (Section 4). The economics do not count on it.
 
 ### Manure Nitrogen: Out of the Surplus
 
@@ -214,7 +214,7 @@ Unlike legacy petrochemical mega-plants, the chemical upgrading loops are decent
 | Civil Works, Buffer Ponds & BESS | Site prep, ATEX piping, battery | {{cx_civil}} |
 | Mechanical Separation & Membrane Array | Decanters, UF, and RO water purification | {{cx_sep}} |
 | Biogas Conditioning & Upgrading Array | {{upgrading_nm3h}} Nm³/h purification & membrane upgrading | {{cx_upg}} |
-| HiiROC Thermal Plasma Electrolysis Array | {{ch4}} tonnes per year of methane | {{cx_plasma}} |
+| Plasma Methane Splitting Array (reference: HiiROC) | {{ch4}} tonnes per year of methane | {{cx_plasma}} |
 | Grid Connection and Substation | ~{{mw}} MW high-voltage connection | {{cx_grid}} |
 | **Core subtotal** | | **{{cx_core}}** |
 | *Hydrogen pathway, chosen per site* | | |
@@ -296,7 +296,7 @@ A conventional biogas plant that burns {{ch4}} tonnes of methane for heat replac
 
 ### Inject or Split? The Fossil Gas That Fills the Gap
 
-The hardest objection to splitting is that biomethane could instead be injected into the gas grid, where it replaces fossil gas. If it is split, the grid burns fossil gas in its place, with the methane that leaks on the way from the well. Comparing the two worlds directly, per tonne of methane, the fossil gas is counted once: as an emission of the split case. In the central case (fossil gas fills the whole gap, 1% upstream leak, GWP100, Belgian grid), splitting does better than injecting by about {{ivs_central}} tonnes of CO₂e per tonne of methane. The result holds for leaks up to 2.2% (also on GWP20), for grid power up to 300 g/kWh, and in the low case (+0.5). It grows to about {{ivs_nofossil}} tonnes once no fossil gas is left in the grid, as in Denmark, where biomethane already supplies around two fifths of grid gas.
+The hardest objection to splitting is that biomethane could instead be injected into the gas grid, where it replaces fossil gas. If it is split, the grid burns fossil gas in its place, with the methane that leaks on the way from the well. Comparing the two worlds directly, per tonne of methane, the fossil gas is counted once: as an emission of the split case. In the central case (fossil gas fills the whole gap, 1% upstream leak, GWP100, Belgian grid), splitting does better than injecting by about {{ivs_central}} tonnes of CO₂e per tonne of methane. The result holds for leaks up to 2.2% (also on GWP20), for grid power up to 300 g/kWh, and in the low case ({{ivs_low}}). It grows to about {{ivs_nofossil}} tonnes once no fossil gas is left in the grid, as in Denmark, where biomethane already supplies around two fifths of grid gas.
 
 One assumption flips it: whether the hydrogen replaces fossil hydrogen. If the same hydrogen would otherwise come from clean electrolysis or cheap natural hydrogen, injecting does better ({{ivs_noadd}} tonnes) while fossil gas remains in the grid; once fossil gas has gone, splitting still wins by about {{ivs_nofossil_noadd}} tonnes on the carbon alone. Digesters, nutrient recovery, clean water and CO₂ capture from the biogas are the same in both cases and cancel out: they are the no-regret part of the plant. Calculation, sources and sensitivities: analysis/inject_vs_split.py.
 
@@ -306,7 +306,7 @@ Because the climate case rests on the hydrogen replacing fossil hydrogen, what h
 
 1. **Green urea (rural sites, and anywhere without hydrogen infrastructure).** Fossil urea is made from grey hydrogen, so green urea replaces fossil hydrogen by definition. It binds most of the biogas CO₂ for the weeks until field use, and it is a dry solid that can be stored and trucked. Per tonne of methane it gives the largest climate gain of any use tested, about {{ivs_urea}} tonnes of CO₂e better than injecting. Fertiliser sits near the top of the Hydrogen Ladder, and in fertiliser-importing regions local urea from local waste adds supply security. The weak point is cost: small ammonia and urea units have no public price yet and are the second most uncertain capital line (Section 7).
 2. **Hydrogen by pipeline to industry (port and industrial clusters).** About {{ivs_central}} tonnes better than injecting, where the buyer would otherwise use grey hydrogen (refining, ammonia, and in future steel).
-3. **On-site use, as a fallback.** Where nobody buys the hydrogen: burn the hydrogen and keep the carbon. Hydrogen can dry digestate for an optional biochar unit, heat the digesters (about 1.5 tonnes better than injecting), or run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kilogram of hydrogen and the torches need about 12, so roughly 70% of the hydrogen can power the plant itself. This is not perpetual motion: the energy comes from the methane, and the plant gives up the energy of the carbon, which is kept solid. A self-powered plant is about 0.8 tonnes better than injecting while fossil gas remains, and about 3.8 tonnes once it has gone.
+3. **On-site use, as a fallback.** Where nobody buys the hydrogen: burn the hydrogen and keep the carbon. Hydrogen can dry digestate for an optional biochar unit, heat the digesters (about {{ivs_heat}} tonnes better than injecting), or run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kilogram of hydrogen and the torches need about 12, so roughly 70% of the hydrogen can power the plant itself. This is not perpetual motion: the energy comes from the methane, and the plant gives up the energy of the carbon, which is kept solid. A self-powered plant is about {{ivs_self}} tonnes better than injecting while fossil gas remains, and about {{ivs_self_nofossil}} tonnes once it has gone.
 
 ### The Regional Blueprint: Flanders Integration
 
