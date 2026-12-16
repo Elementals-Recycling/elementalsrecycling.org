@@ -116,8 +116,8 @@ def ledger(reg, f, site):
 
     # carbon black: some is burned in the plant's own filters; the rest is sold
     cb_sold = c_t * (1 - f["cb_internal_loss"])
-    cb_durable = cb_sold * f["cb_durable"]            # concrete, asphalt, soil, durable plastics
-    cb_replacing = cb_sold - cb_durable               # tyres, rubber, inks: replaces furnace black
+    cb_durable = cb_sold * f["cb_durable"]            # concrete, asphalt, soil (plastics moved to "replacing": usually incinerated)
+    cb_replacing = cb_sold - cb_durable               # tyres, rubber, plastics, inks: replaces furnace black
 
     removal = {
         "Carbon black in durable uses": cb_durable * CO2_PER_C,
