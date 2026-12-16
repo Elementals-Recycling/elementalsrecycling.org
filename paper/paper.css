@@ -33,3 +33,5 @@ table.flowtab tr td:first-child{color:#0f62c0}table.flowtab tr td:last-child{col
 .closing{text-align:center;font:700 14pt Archivo,sans-serif;color:#1f9d57;margin-top:14pt}
 
 h2.newpage{break-before:page;margin-top:0}
+
+.fig{margin:14pt 0;break-inside:avoid}.fig img{width:100%;border-radius:6pt;display:block}.fig figcaption{font-size:9pt;color:#4a5a66;margin-top:5pt;line-height:1.35}

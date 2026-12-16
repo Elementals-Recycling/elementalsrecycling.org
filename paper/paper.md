@@ -45,21 +45,7 @@ Sewage sludge must not mix with farm feedstock: under VLAREMA, mixing would turn
 - **The clean line ({{clean_feed}} tonnes a year):** several modular digesters take manure, crop residues, source-separated household organics and clean food-industry residues (for example rejected harvest batches and vegetable-processing waste). With several digesters, one can be taken offline for maintenance while the others keep the gas flowing.
 - **The sludge line (10,000 tonnes a year):** one smaller, physically separate digester takes municipal sewage sludge, co-fed with roadside grass to balance its carbon-to-nitrogen ratio and avoid ammonia inhibition; the 10,000 tonnes include the grass. While this digester is down for maintenance, the sludge goes to another treatment plant. Section 4 describes this line.
 
-<div class="flow">
-<p class="flow-title">ERF Process &amp; Mass Flow Diagram</p>
-<p class="flow-top">Raw Organic Waste → Anaerobic Digestion</p>
-<table class="flowtab">
-<tr><td>Biogas (CH₄ &amp; CO₂)</td><td>Wet Digestate</td></tr>
-<tr><td>↓</td><td>↓</td></tr>
-<tr><td>Biogas Upgrading Train</td><td>Mechanical Separation</td></tr>
-<tr><td>↓</td><td>↓</td></tr>
-<tr><td>Plasma Splitting</td><td>Solid &amp; Liquid Fractions</td></tr>
-<tr><td>↓</td><td>↓</td></tr>
-<tr><td>Hydrogen Offtake: Pipeline, Ammonia or Urea (with biogenic CO₂)</td><td>Composting &amp; Filtration</td></tr>
-<tr><td>↓</td><td>↓</td></tr>
-<tr><td><b>Hydrogen or Green Urea, Carbon Black &amp; Biogenic CO₂</b></td><td><b>Soil Improver, Liquid Fertiliser &amp; Clean Water</b></td></tr>
-</table>
-</div>
+<figure class="fig"><img src="img/erf-flow.jpg" alt="Flow diagram of an ERF: manure, crop residues and household organics feed the clean-line digesters; sewage sludge feeds an isolated digester. Biogas is cleaned into biogenic CO₂ and methane; plasma splits the methane into hydrogen and solid carbon. Hydrogen goes to a pipeline or, with nitrogen from the air, to ammonia and urea; CO₂ goes to urea, storage or other uses. Digestate gives clean water and solid digestate; the sludge line can give K-struvite."><figcaption>Figure 1. How an ERF works. Green: clean line and its products. Grey: the separate sludge line. Blue: gas and the plasma split. Dashed lines are choices made per site: hydrogen to a pipeline or to ammonia and urea, CO₂ to urea, storage or other uses. K-struvite is an option. An interactive version is on the home page of elementalsrecycling.org.</figcaption></figure>
 
 Organic waste goes into the digesters, which give two streams. The biogas is cleaned and upgraded, which separates nearly pure biogenic CO₂ from the biomethane. The biomethane is split by plasma into carbon black and hydrogen. The hydrogen is sold into a pipeline or made into urea, depending on the site (Section 6); the CO₂ goes into urea, to permanent storage or to other uses. The wet digestate is separated mechanically: the solids are composted into a soil improver, and the liquid is filtered into liquid fertiliser and clean water.
 
@@ -171,7 +157,7 @@ Besides urea and storage, the CO₂ can go several ways, depending on the site:
 3. **Greenhouses:** at rural sites, CO₂ and low-temperature heat can be piped to greenhouses, which now often burn natural gas for both. Also counted as zero.
 4. **Geological storage:** port sites can send CO₂ to North Sea storage once the planned CO₂ networks are in place. Only this route is permanent removal and can earn removal credits.
 5. **Single-cell protein:** CO₂ can feed microbes that make protein for animal feed, which could replace imported soy (Section 9). Not yet proven at this scale.
-6. **Azolla:** the buffer ponds can grow Azolla, a fast-growing aquatic fern that produces 25 to 30 percent protein per dry mass, fixes its own nitrogen, and can be harvested for animal feed or fed into the digesters. Azolla floats and takes its CO₂ from the air, so pumping CO₂ into the ponds does little; this is a protein and feedstock option, not a CO₂ outlet.
+6. **Azolla:** the buffer ponds can grow Azolla, a fast-growing aquatic fern that contains about 21% protein in its dry matter on average (11–32% across samples) [40], fixes its own nitrogen, and can be harvested for animal feed or fed into the digesters. Azolla floats and takes its CO₂ from the air, so pumping CO₂ into the ponds does little; this is a protein and feedstock option, not a CO₂ outlet.
 
 ### Hydrogen Offtake Pathways
 
@@ -193,7 +179,7 @@ When urea is not produced, the entire biogenic CO₂ stream is available for the
 
 ### The Azolla-Solar Synergy
 
-Where the buffer ponds carry floating solar panels, the partial shade under them may suit Azolla, which grows fast on warm, still water. Harvested Azolla can go into the digesters; its carbon then follows the same paths as all other feedstock carbon (part into carbon black, part into CO₂ that is stored, used or vented) and is booked in the same ledger, without any separate storage claim. How well Azolla grows under panels in Flanders has not been measured; it is an option, not part of the base design.
+Where the buffer ponds carry floating solar panels, the partial shade under them may suit Azolla, which grows fast on warm, still water and generally needs only 25–50% of full sunlight [41]. Harvested Azolla can go into the digesters; its carbon then follows the same paths as all other feedstock carbon (part into carbon black, part into CO₂ that is stored, used or vented) and is booked in the same ledger, without any separate storage claim. How well Azolla grows under panels in Flanders has not been measured; it is an option, not part of the base design.
 
 ### Compared with Direct Air Capture
 
@@ -329,11 +315,11 @@ Because the climate case rests on the hydrogen replacing fossil hydrogen, what h
 
 ## 9. Industrial Waste and the Feed Trade-Off
 
-Industrial organic waste streams currently used as animal feed present a complex trade-off. Diverting these streams to the ERF would require replacement feed production. The net climate benefit depends entirely on what replaces them. If replaced with imported soy—specifically from regions like Brazil, which supplies roughly half of EU soybean meal imports and is linked to Amazon deforestation—emissions would likely increase. Soy production has a significant carbon footprint, primarily from land-use change, transport, and the associated deforestation in South America.
+Industrial organic waste streams currently used as animal feed present a complex trade-off. Diverting these streams to the ERF would require replacement feed production. The net climate benefit depends entirely on what replaces them. If replaced with imported soy—specifically from regions like Brazil, which supplied 52% of EU soybean meal imports in 2025–26 [38] and is linked to Amazon deforestation—emissions would likely increase. Soy production has a significant carbon footprint, primarily from land-use change, transport, and the associated deforestation in South America.
 
-However, emerging technologies offer alternatives. Precision fermentation and single-cell proteins provide the potential to produce locally grown, low-impact animal feed with dramatically lower land-use and carbon footprints. Precision fermentation can produce protein with up to 1,700 times less land than US-grown soy and over 50% lower emissions than Brazilian soybean meal. Single-cell protein technologies convert CO₂ directly into feed-grade protein powder, offering a route to turn the ERF's biogenic CO₂ into a valuable agricultural input without requiring hydrogen transport.
+Newer technologies may offer alternatives. Microbial protein needs far less land than crops: researchers at the Swedish University of Agricultural Sciences estimated that protein from microbes grown on methanol uses about 1,700 times less land than US soy, the most land-efficient protein crop [39]. Single-cell protein can also be grown on CO₂ and hydrogen, a possible future use for the ERF's biogenic CO₂. Neither is yet a proven, low-cost feed at scale.
 
-Azolla, a fast-growing aquatic fern, fixes its own nitrogen, produces 25 to 30 percent protein per dry mass, and grows on water surfaces, requiring no arable land and minimal water consumption. For this reason, the ERF model prioritises waste streams that are not currently valorised as feed: agricultural manure, sewage sludge, source-separated organics, green waste, and crop residues. Future iterations may incorporate industrial streams as replacement feed technologies mature and scale. The ideal scenario is not a choice between feed and carbon removal; it is a system where both happen in parallel, reinforcing each other.
+Azolla, a fast-growing aquatic fern, fixes its own nitrogen, contains about 21% protein in its dry matter on average [40], and grows on water surfaces, requiring no arable land and minimal water consumption. For this reason, the ERF model prioritises waste streams that are not currently valorised as feed: agricultural manure, sewage sludge, source-separated organics, green waste, and crop residues. Future iterations may incorporate industrial streams as replacement feed technologies mature and scale. The ideal scenario is not a choice between feed and carbon removal; it is a system where both happen in parallel, reinforcing each other.
 
 ## 10. Commercial Viability and the Nutrient Exchange Model
 
@@ -559,6 +545,10 @@ The component technologies exist. The integration is ready to be tested.
 35. ARENA, *The Hazer Process Commercial Demonstration Plant*. https://arena.gov.au/projects/the-hazer-process-commercial-demonstration-plant
 36. United Utilities and Levidian (2022), *The sustainable biogas, graphene and hydrogen LOOP, Phase 1*, BEIS Hydrogen BECCS Innovation Programme. https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1165518/uu-ph1-redacted-report.pdf
 37. Monolith (2026), *Olive Creek Expansion*, town hall handout, 25 February 2026. https://monolith-corp.com/storage/images/photos/town-hall-handouts---overview-2.25.2026.pdf
+38. S&P Global Commodity Insights (29 July 2026), *Europe weighs firmer soybean meal prices amid Brazil's weakening processing margins* (European Commission data: Brazil 52% of EU soybean meal imports). https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/072926-europe-weighs-firmer-soybean-meal-prices-amid-brazils-weakening-processing-margins
+39. Protein Production Technology, *Manufacturing new frontiers*, citing researchers at the Swedish University of Agricultural Sciences. https://proteinproductiontechnology.com/features-posts/manufacturing-new-frontiers
+40. Feedipedia (INRAE, CIRAD, AFZ, FAO), *Azolla (Azolla spp.), dried*: crude protein 21.5% of dry matter on average (10.7–31.8%). https://feedipedia.review.fao.org/node/12803
+41. FAO (2009), *Use of algae and aquatic macrophytes as feed in small-scale aquaculture: a review*. https://fao.org/4/i1141e/i1141e02.pdf
 
 All calculations: https://github.com/Elementals-Recycling/elementalsrecycling.org (analysis/ledger.py, economics.py, inject_vs_split.py, numbers.py). Further sources for individual figures are listed on the pages of elementalsrecycling.org.
 
