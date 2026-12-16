@@ -57,6 +57,13 @@ _fg = {"gas": 30, "power": 100, "cb": 950}
 _fg_cost = 15.4 * _fg["gas"] + 250 * (12 + 3) / 1000 * _fg["power"] - 0.75 * 0.95 * _fg["cb"]
 N["fg_gas"] = f"€{_fg['gas']}"; N["fg_h2_kg"] = f"€{_fg_cost / 250:.2f}"; N["fg_gas_cost"] = f"€{15.4*_fg['gas']:.0f}"
 N["fg_power_cost"] = f"€{250*(12+3)/1000*_fg['power']:.0f}"; N["fg_cb_rev"] = f"€{0.75*0.95*_fg['cb']:.0f}"
+# inject vs split (analysis/inject_vs_split.py), t CO2e per t CH4, positive = splitting better
+import inject_vs_split as IVS
+N["ivs_central"] = f"{IVS.split_minus_inject()['diff']:+.1f}"
+N["ivs_urea"] = f"{IVS.split_minus_inject(h2_use='urea')['diff']:+.1f}"
+N["ivs_noadd"] = f"{IVS.split_minus_inject(h2_additional=False)['diff']:+.1f}".replace("-", "−")
+N["ivs_nofossil"] = f"{IVS.split_minus_inject(f=0)['diff']:+.1f}"
+N["ivs_nofossil_noadd"] = f"{IVS.split_minus_inject(f=0, h2_additional=False)['diff']:+.1f}"
 N["nh4_urea"] = fmt(_mt * _nc / 1000 * REG["ammonium_share"] / 0.466, 100)
 N["fl_manure_wet"] = f"{122.5e6 / REG['manure_n_kg_t'][2] / 1e6:.0f}–{122.5e6 / REG['manure_n_kg_t'][0] / 1e6:.0f}"   # Mt wet manure implied by 122.5 million kg N (VLM 2023)
 N["fl_manure_n"] = f"{REG['total_t'] * REG['feed']['manure'] * _nc / 1e6:.0f}"   # million kg N in the network

@@ -6,7 +6,7 @@
 
 <p class="subsub">A Blueprint for Permanent Carbon Storage and Nutrient Recovery from Municipal, Industrial, and Agricultural Waste</p>
 
-<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft v1.5: December 2026</p>
+<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft v1.6: December 2026</p>
 
 <p class="notice">Prepared for review. All mass-balance, equipment-sizing, and economic figures in this document are engineering projections (Class 5) pending pilot-scale validation as described in Section 12.</p>
 
@@ -16,27 +16,25 @@
 
 ## Abstract
 
-Municipal, agricultural, and industrial organic waste streams represent a significant, underutilized source of carbon and essential macronutrients—nitrogen, phosphorus, and potassium—that are currently lost to disposal, incineration, or unregulated land application. This paper presents the Elementals Recycling Facility (ERF), a closed-loop industrial architecture that processes the most difficult waste streams—sewage sludge, source-separated household organics, agro-industrial residues, and agricultural manure and crop residues—into marketable products: hydrogen or green urea, carbon black, a soil improver from the solid digestate, K-Struvite, concentrated liquid fertilizer, and vitrified aggregate.
+Organic waste is usually a carbon source: when manure, crop residues and food waste rot, or when their biogas is burned, their carbon returns to the air. This paper describes how the same waste can become a carbon sink. Biogenic methane is too valuable to burn. The Elementals Recycling Facility (ERF) digests manure, crop residues, household organics and food-industry residues and, instead of burning the biogas, splits its methane into solid carbon and hydrogen by methane pyrolysis (CH₄ → C + 2H₂), here with plasma torches. The carbon is sold as carbon black or kept in concrete, asphalt and soil; the hydrogen becomes green urea at rural sites or goes by pipeline to industry; the biogas CO₂ is stored underground or bound in urea; and the nutrients in the digestate return to the land. A separate line digests sewage sludge and fits around Flanders' new sludge mono-incinerator.
 
-The ERF's novelty lies not in inventing new unit processes, but in integrating mature and emerging technologies—anaerobic digestion, thermal plasma electrolysis, carbon black adsorption filtration, and membrane-based nutrient recovery—into a single facility capable of processing municipal sewage sludge alongside clean agricultural feedstocks without cross-contamination.
+A carbon ledger that keeps permanent removal, avoided emissions and the facility's own emissions strictly apart gives, for a port facility of {{feed}} tonnes of wet waste a year, about {{port_rem}} tonnes of CO₂ permanently removed and {{port_avo}} tonnes avoided, against {{port_emi}} tonnes emitted: a net benefit of about {{port_net}} tonnes CO₂e a year (range {{port_net_rng}}). About {{gas_c_kept}} of all the carbon in the biogas stays out of the air for good. Compared with injecting the same biomethane into the gas grid, splitting does better by about {{ivs_central}} tonnes CO₂e per tonne of methane when the hydrogen replaces fossil hydrogen ({{ivs_urea}} as green urea); it does worse ({{ivs_noadd}}) only if clean hydrogen would be made anyway while fossil gas remains in the grid.
 
-Modelled at a standard scale of {{feed}} tonnes of wet waste per year, chosen as the most economical size for Flanders (Section 10), the facility requires an estimated {{capex_all_rng}} of capital depending on the site (Class 5 engineering projection) and earns about €{{port_R}}–{{rural_R}} million a year from its products at central prices. After operating costs and an 8% return on capital over 20 years it falls short by about €1–7 million a year at central prices when every form of support is switched off. Four ordinary levers (a modest gate fee for manure, a hydrogen price that shares the buyer's saved carbon permits, a renewable power contract and, at port sites, removal credits for stored CO₂) turn it into a profit of about {{lev_all_rng}} million a year with a pay-back of {{lev_pb_rng}} years (Section 10). Size is a regional setting; the modular architecture can be scaled up or down to match local feedstock.
+The facility needs an estimated {{capex_all_rng}} of capital (Class 5) and earns €{{port_R}}–{{rural_R}} million a year from its products at central prices. With every form of support switched off, no site type covers an 8% return on capital (port {{port_profit}}, rural {{rural_profit}}, industrial park {{park_profit}} million euros a year). Four ordinary levers (a modest gate fee, a hydrogen price that shares the buyer's saved carbon permits, a renewable power contract and, at port sites, removal credits) turn this into a profit of {{lev_all_rng}} million a year. Per tonne of CO₂ removed, a port facility still needs about {{per_t_gap}} after product sales ({{fill_per_t_gap}} if the carbon for concrete, asphalt and soil only fetches filler prices), against about $670 for direct air capture.
 
-A carbon ledger that keeps permanent removal, avoided emissions and the facility's own emissions apart gives, for a port facility, about {{port_rem}} tonnes of CO₂ permanently removed and {{port_avo}} tonnes of CO₂e avoided per year, against about {{port_emi}} tonnes emitted: a net benefit of about {{port_net}} tonnes CO₂e (range {{port_net_rng}}). These figures require validation through a full life-cycle assessment, planned as part of the phased pilot program described in Section 12.
-
-Scaled across Flanders' estimated 8.44 million tonnes of annual organic waste, a network of strategically scaled facilities could address a meaningful share of the region's organic waste management and fertilizer import dependence. This paper presents the facility's process architecture, mass and carbon balances, capital, operating cost and revenue projections, a hub-and-spoke alternative, and a phased experimental rollout strategy to validate the core chemistry at pilot scale ahead of commercial deployment.
+The decisive unknown is the carbon: its grade, buyers and price. Phase 1 therefore proves the carbon black before any plant is built; Phase 2 is a one-tonne-a-day pilot at an existing biogas plant. All figures are early engineering projections, computed in open code, and require pilot data and a full life-cycle assessment.
 
 </div>
 
-## 1. Introduction: Evolving Beyond Waste
+## 1. Introduction: From Carbon Source to Carbon Sink
 
-Human civilization is built upon a profound metabolic rift: we extract vast quantities of essential nutrients from rural soils, ship them to urban centers as food, and concentrate them as toxic liabilities in municipal sewage systems, while burning fossil fuels to synthesize replacement fertilizers. This linear, degenerative architecture is not an immutable physical law of food production; it is a fundamental system design flaw.
+Plants take CO₂ from the air. When the plants, or the manure and food waste made from them, rot or are burned, that carbon goes back. Biogas plants capture part of it as methane, but in nearly every case the methane is then burned, for heat, power or as biomethane in the gas grid, and its carbon returns to the air within days. This blueprint starts from a different idea: biogenic methane is too valuable to burn. Split it, keep the carbon solid, use the hydrogen where fossil hydrogen is used today, and return the nutrients to the land.
 
-For years, pioneering research from institutions like Ghent University, and specifically the Biorefine Cluster Europe, has laid the groundwork for correcting this flaw. They have proven that digestate is not a waste end product, but a profound reservoir of biobased fertilizers, recovered nitrogen, and clean water. The Elementals Recycling blueprint builds directly upon this scientific paradigm. It takes the foundational concepts of nutrient recovery championed by regional bioeconomy leaders and scales them through a Public-Private Partnership model of facilities of about {{feed}} tonnes a year.
+The nutrient side builds on years of work by Ghent University and the Biorefine Cluster Europe, who showed that digestate is a source of bio-based fertiliser, recovered nitrogen and clean water. The carbon side builds on methane pyrolysis, a reaction known for a century that several companies now run with electricity: thermal plasma (HiiROC in the UK, Monolith in the United States), microwave plasma (Levidian), catalysts (Hazer) and electrically heated reactors (BASF). This blueprint uses thermal plasma as its reference because carbon black has the largest existing market, but it does not depend on one supplier.
 
-This blueprint does not claim to invent plasma electrolysis, anaerobic digestion, or membrane nutrient recovery. Its novelty lies in the integration of these mature and emerging technologies into a single, unified, closed-loop regional architecture. Crucially, this blueprint introduces a novel thermochemical mechanism—continuous plasma electrolysis combined with carbon black adsorption—to overcome the final, most stubborn barrier to total circularity: the PFAS, microplastic, and heavy metal toxicity of municipal sludge.
+Nothing here is a new invention. What the blueprint adds is the combination, digestion, gas cleaning, methane splitting, nutrient recovery and CO₂ handling in one facility, and an honest account of what it does for the climate and what it costs. That account keeps three boxes apart: carbon removed from the air for a century or more, fossil emissions avoided, and the plant's own emissions. Only the first can ever earn a removal credit.
 
-Flanders alone generates over 8.44 million tonnes of organic waste every year. That is not a waste problem; it is an economic and elemental feedstock. This paper presents a centralized Elementals Recycling Facility (ERF) that transforms this waste into commercial and elemental assets.
+Flanders is the first region worked out. It has a large manure nitrogen surplus, a dense gas and hydrogen network, a port with CO₂ storage plans and industrial hydrogen users, and an estimated 8.44 million tonnes of organic waste a year, a figure checked from below in Section 8. Section 2 describes the facility, Sections 3–6 the processes, Section 7 the capital costs, Section 8 the carbon ledger and the comparison with injecting biomethane, Section 10 the economics, and Section 12 the phased rollout. Every number in this paper is produced by code that anyone can read and run.
 
 ## 2. The Elementals Recycling Facility (ERF) Architecture
 
@@ -74,7 +72,7 @@ Following a 30 to 40 day retention time, the digestate from The Clean Line under
 
 Both The Clean Line and The Toxic Line capture and pool their biomethane into a centralized chemical upgrading process, but their solid and liquid digestates remain permanently separated.
 
-## 3. Thermal Plasma Electrolysis and Thermal Symbiosis
+## 3. Plasma Methane Splitting and the Heat Balance
 
 ### Pre-Conditioning: The Biogas Upgrading Train
 
@@ -116,27 +114,24 @@ The part of that electricity that is not stored in the products leaves the torch
 
 In the central case recovered plasma heat covers about {{heat_cover}} of the digesters' heat demand over the year. A heat pump on the torch cooling water closes the gap with about {{heatpump_gwh}} GWh of electricity, which is included in the power demand and the carbon ledger. The tough case shows that the digesters should stay mesophilic. If the optional pyrolysis add-on is installed, drying the solid digestate needs about {{bc_drying}} GWh of heat, leaving a gap of about {{bc_gap}} GWh after burning the pyrolysis gas: the earlier claim that waste heat completely eliminates external drying energy remains withdrawn. When a site produces ammonia, the exothermic Haber-Bosch loop adds heat, but a urea section consumes most of that heat again as steam.
 
-## 4. The Carbon Black Adsorption Engine
+## 4. The Sludge Line: Fitting Around Ghent
 
-<p class="note">December 2026 update: Flanders' sludge mono-incinerator in Ghent (Aquafin with BESIX and Indaver) will take about two thirds of Flemish sewage sludge from 2027 and plans phosphorus recovery from its ash. The base design therefore no longer builds its own sludge incinerator: the sludge line digests sludge separately, filters its liquid, and sends the dewatered solids to mono-incineration. Own ash treatment and K-struvite remain an option for sites without such an outlet. For PFAS, the UK Environment Agency's 2025 review found above 99.99% destruction of PFAS foams at about 1,100 °C with 2–3 seconds' residence time; the stages below are kept as the first-edition description.</p>
+Municipal sewage sludge holds phosphorus and potassium, but also heavy metals, PFAS, pharmaceuticals and microplastics. Flanders' answer to the sludge problem is being built now: from 2027 a mono-incinerator in the port of Ghent (Aquafin with BESIX and Indaver) will take about two thirds of Flemish sewage sludge and plans to recover phosphorus from its ash. The ERF therefore does not build its own incinerator. Its sludge line works around Ghent:
 
-Municipal sewage sludge contains the exact phosphorus and potassium that resource recovery initiatives seek to valorize, but they are locked behind a barrier of toxicity. The ERF uses the carbon black generated by its own plasma torches to create a closed-loop Adsorption Engine, safely unlocking these municipal nutrients. Carbon black is deployed in three distinct, critical stages within The Toxic Line:
+1. **Separate digestion.** Sludge is digested in its own, physically isolated digester, co-fed with roadside grass to balance its carbon-to-nitrogen ratio. Its biogas joins the clean line's gas for upgrading and splitting; its digestate never mixes with the clean line's.
+2. **Liquid filtration.** The liquid fraction of the sludge digestate is filtered before membrane concentration. Whether plasma carbon black, as made or after CO₂ activation, can do this job, or whether commercial activated carbon is needed, is a Phase 1 test (below).
+3. **Solids to mono-incineration.** The dewatered solids go to the Ghent mono-incinerator or a similar plant. EU rules require at least 850 °C for two seconds; the UK Environment Agency's 2025 review found more than 99.99% destruction of PFAS foams at about 1,100 °C with two to three seconds' residence time. Flue-gas cleaning is the incinerator's task; carbon black cannot be a hot filter, because it would burn.
+4. **Option: own ash treatment.** Only where no mono-incinerator with phosphorus recovery is within reach, the plant could treat ash itself: a mild acid dissolves phosphorus, potassium and metals, a filter removes the metals, and magnesium precipitates K-struvite.
 
-1. **Liquid Digestate Filtration:** The liquid fraction of the toxic digestate passes through an internal carbon black filter bed, which binds heavy metals, PFAS, microplastics, and pharmaceutical complexes. This yields a pristine liquid stream safe for multi-stage membrane concentration.
-2. **Flue Gas Capture:** Building upon the high-temperature heavy metal volatilization principles demonstrated by the European DreiSATS project, heavily contaminated toxic solids are dried and incinerated off-site at a minimum of 1,000°C with a residence time exceeding 2 seconds to ensure complete PFAS mineralization. The flue gas must be cleaned of volatilized heavy metal vapors, furans and gaseous PFAS by conventional means. Carbon black cannot serve as a hot filter, because it would burn in hot, oxygen-containing exhaust; at most it could be used as an injected or fixed-bed adsorbent after the gas has been cooled, as with activated carbon today, and its lower surface area must be tested against activated carbon. (To be revised in the sludge analysis.)
-3. **Acid Wash Filtration:** The resulting incinerator ash is treated with a mild acid to dissolve the phosphorus, potassium, and heavy metals. This solution passes through a final carbon black filter that selectively binds the heavy metals, leaving a clean, nutrient-rich liquid solution ready for K-Struvite precipitation.
+Which sludge is left for an ERF once Ghent runs (the remaining third, or industrial sludges) and at what processing fee is still open.
 
 ### Can Plasma Carbon Black Be a Filter?
 
 Activated carbon works because it is full of micropores; carbon black as it leaves the torches consists of small solid spheres with far less internal surface. It can adsorb some pollutants from liquids at ambient temperature, but less per kilogram, and it cannot serve as a filter in hot, oxygen-containing gas, where it burns. It can be activated on site: heating it to about 850–900 °C in CO₂ or steam gasifies part of the carbon (C + CO₂ → 2 CO), opening pores and raising the surface area; studies of carbon black treated in CO₂ at 850 °C report such an increase. The plant has both ingredients, pure biogenic CO₂ and high-temperature heat, and the carbon monoxide can be burned for heat. The price is carbon: activation typically burns off a fifth to a half of the material, so it pays only where it replaces purchased activated carbon. Chemical activation with potassium hydroxide gives higher surface areas but needs chemicals and washing water. The ledger assumes 5% of all carbon is consumed inside the plant (range 0–15%). Phase 1 must compare plasma carbon black, as made and after CO₂ activation, with commercial activated carbon on real Flemish sludge liquids. If it falls short, the plant buys activated carbon and sells all of its carbon black; the business case does not depend on the internal filter.
 
-### Regeneration and Vitrification
+### Spent Filter Carbon
 
-The spent, toxic carbon black from these filtration steps is regenerated through a dual-stage industrial reactivation process. First, a concentrated acid wash dissolves and strips the inorganic heavy metal cations (zinc, copper, lead, trace gold) into a concentrated solution for industrial recycling. Second, a thermal reactivation stage decomposes any trapped organic pollutants. Because the nanostructured carbon is chemically resilient, it can withstand approximately 6 to 8 regeneration cycles before its micropores become irreversibly occluded or structurally degraded.
-
-Once exhausted, this final solid residue is transported to an off-site slagging unit operating above 1,200°C, vitrifying the toxins into a completely inert, non-leachable crystalline matrix.
-
-This vitrified aggregate complies with the strict heavy metal leaching thresholds of VLAREMA, allowing its legal classification and sale as a secondary green aggregate for the Flemish construction sector. However, public and regulatory perception of utilizing formerly contaminated municipal sludge for building materials demands a proactive communications strategy. The ERF will implement an open-book policy, publishing continuous independent third-party leach testing data and engaging local community boards to ensure complete transparency regarding the total inertness and safety of the vitrified aggregate.
+Filter carbon loaded with metals and organic pollutants can be regenerated a limited number of times: an acid wash strips the metals for recycling, and thermal reactivation destroys trapped organics. How many cycles plasma carbon survives must be measured in Phase 1. Exhausted filter carbon goes to licensed high-temperature treatment, for example vitrification above 1,200 °C. A vitrified residue can only be sold as construction aggregate if independent leaching tests show that it meets the VLAREMA limits; until then it is treated as waste, and the economics do not count on its sale.
 
 ## 5. Closing the Loops: Strict Regulatory Alignment
 
@@ -198,9 +193,9 @@ When urea is not produced, the entire biogenic CO₂ stream is available for the
 
 The buffer ponds already serve as water storage and are covered with floating solar panels. These panels provide the ideal 30 to 50 percent shade that Azolla needs for optimal growth. The water beneath the panels keeps them cool, increasing their electrical efficiency by up to 10 percent. The Azolla thrives in this shaded environment, doubling its biomass every 2 to 5 days. Harvested Azolla is fed directly into the anaerobic digesters, where its carbon is converted into biogas and ultimately into solid carbon black. Azolla is thus extra feedstock grown on the site: its carbon follows the same paths as all other feedstock carbon (part of it into carbon black, part into CO₂ that is stored, used or vented) and is booked in the same ledger, without any separate storage claim.
 
-### The DAC Critique
+### Compared with Direct Air Capture
 
-This localized carbon capture bypasses the economic inefficiencies of Direct Air Capture technologies. DAC relies on constructing billion-euro industrial installations to mechanically force vast volumes of ambient air through chemical filters just to extract trace parts per million of CO₂. By intercepting the organic waste from agricultural crops—which naturally pull millions of tonnes of CO₂ from the atmosphere via photosynthesis—the ERF achieves atmospheric carbon removal comparable to a DAC facility at a fraction of the capital cost.
+Direct air capture (DAC) filters CO₂ from ambient air, where it is about 0.04% of the gas, and needs a lot of energy to do so; suppliers report needing about $670 per tonne to break even [18]. An ERF starts from carbon that plants have already concentrated. Per tonne of CO₂ removed, a port facility still needs about {{per_t_gap}} after selling its products. The comparison is not like for like: DAC is limited by energy and money, an ERF by the amount of waste, and only the carbon that is stored for a century or more counts as removal in either case.
 
 Not all carbon is stored. Biogenic carbon leaves the facility as vitrification exhaust, as the slowly decomposing soil improver, as CO₂ that is vented or used in greenhouses, as urea applied to fields, and as carbon black that is eventually burned in tyres. This carbon is short-cycle and adds no fossil CO₂, but it is not removal. In addition the facility causes real emissions from electricity, methane losses and transport. Section 8 books each of these flows.
 
@@ -301,16 +296,16 @@ A conventional biogas plant that burns {{ch4}} tonnes of methane for heat replac
 
 ### Inject or Split? The Fossil Gas That Fills the Gap
 
-The hardest objection to splitting is that biomethane could instead be injected into the gas grid, where it replaces fossil gas. If it is split, the grid burns fossil gas in its place, with the methane that leaks on the way from the well. Comparing the two worlds directly, per tonne of methane, the fossil gas is counted once: as an emission of the split case. In the central case (fossil gas fills the whole gap, 1% upstream leak, GWP100, Belgian grid), splitting does better than injecting by about 2.3 tonnes of CO₂e per tonne of methane. The result holds for leaks up to 2.2% (also on GWP20), for grid power up to 300 g/kWh, and in the low case (+0.5). It grows to about 5.3 tonnes once no fossil gas is left in the grid, as in Denmark, where biomethane already supplies around two fifths of grid gas.
+The hardest objection to splitting is that biomethane could instead be injected into the gas grid, where it replaces fossil gas. If it is split, the grid burns fossil gas in its place, with the methane that leaks on the way from the well. Comparing the two worlds directly, per tonne of methane, the fossil gas is counted once: as an emission of the split case. In the central case (fossil gas fills the whole gap, 1% upstream leak, GWP100, Belgian grid), splitting does better than injecting by about {{ivs_central}} tonnes of CO₂e per tonne of methane. The result holds for leaks up to 2.2% (also on GWP20), for grid power up to 300 g/kWh, and in the low case (+0.5). It grows to about {{ivs_nofossil}} tonnes once no fossil gas is left in the grid, as in Denmark, where biomethane already supplies around two fifths of grid gas.
 
-One assumption flips it: whether the hydrogen replaces fossil hydrogen. If the same hydrogen would otherwise come from clean electrolysis or cheap natural hydrogen, injecting does about 0.5 tonnes better while fossil gas remains in the grid; once fossil gas has gone, splitting still wins by about 2.5 tonnes on the carbon alone. Digesters, nutrient recovery, clean water and CO₂ capture from the biogas are the same in both cases and cancel out: they are the no-regret part of the plant. Calculation, sources and sensitivities: analysis/inject_vs_split.py.
+One assumption flips it: whether the hydrogen replaces fossil hydrogen. If the same hydrogen would otherwise come from clean electrolysis or cheap natural hydrogen, injecting does better ({{ivs_noadd}} tonnes) while fossil gas remains in the grid; once fossil gas has gone, splitting still wins by about {{ivs_nofossil_noadd}} tonnes on the carbon alone. Digesters, nutrient recovery, clean water and CO₂ capture from the biogas are the same in both cases and cancel out: they are the no-regret part of the plant. Calculation, sources and sensitivities: analysis/inject_vs_split.py.
 
 ### What to Do After the Split
 
 Because the climate case rests on the hydrogen replacing fossil hydrogen, what happens to the hydrogen matters as much as the split itself. In order of preference:
 
-1. **Green urea (rural sites, and anywhere without hydrogen infrastructure).** Fossil urea is made from grey hydrogen, so green urea replaces fossil hydrogen by definition. It binds most of the biogas CO₂ for the weeks until field use, and it is a dry solid that can be stored and trucked. Per tonne of methane it gives the largest climate gain of any use tested, about 3.2 tonnes of CO₂e better than injecting. Fertiliser sits near the top of the Hydrogen Ladder, and in fertiliser-importing regions local urea from local waste adds supply security. The weak point is cost: small ammonia and urea units have no public price yet and are the second most uncertain capital line (Section 7).
-2. **Hydrogen by pipeline to industry (port and industrial clusters).** About 2.3 tonnes better than injecting, where the buyer would otherwise use grey hydrogen (refining, ammonia, and in future steel).
+1. **Green urea (rural sites, and anywhere without hydrogen infrastructure).** Fossil urea is made from grey hydrogen, so green urea replaces fossil hydrogen by definition. It binds most of the biogas CO₂ for the weeks until field use, and it is a dry solid that can be stored and trucked. Per tonne of methane it gives the largest climate gain of any use tested, about {{ivs_urea}} tonnes of CO₂e better than injecting. Fertiliser sits near the top of the Hydrogen Ladder, and in fertiliser-importing regions local urea from local waste adds supply security. The weak point is cost: small ammonia and urea units have no public price yet and are the second most uncertain capital line (Section 7).
+2. **Hydrogen by pipeline to industry (port and industrial clusters).** About {{ivs_central}} tonnes better than injecting, where the buyer would otherwise use grey hydrogen (refining, ammonia, and in future steel).
 3. **On-site use, as a fallback.** Where nobody buys the hydrogen: burn the hydrogen and keep the carbon. Hydrogen can dry digestate for an optional biochar unit, heat the digesters (about 1.5 tonnes better than injecting), or run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kilogram of hydrogen and the torches need about 12, so roughly 70% of the hydrogen can power the plant itself. This is not perpetual motion: the energy comes from the methane, and the plant gives up the energy of the carbon, which is kept solid. A self-powered plant is about 0.8 tonnes better than injecting while fossil gas remains, and about 3.8 tonnes once it has gone.
 
 ### The Regional Blueprint: Flanders Integration
@@ -513,32 +508,54 @@ To derisk the capital investment and prove the chemistry at an industrial scale,
 
 ## 13. Conclusion
 
-Elementals Recycling proves that urban waste and agriculture do not need to exist in opposition. By combining advanced plasma electrolysis with rigorous carbon black adsorption, we can safely unlock the phosphorus and potassium trapped in municipal sludge without spreading PFAS or heavy metals onto our food-producing soils. This model delivers what the modern bioeconomy demands: solid carbon kept out of the air, clean water recovery, nutrient valorization, and a credible path to commercial viability that the pilot and a full techno-economic analysis must confirm.
+Organic waste does not have to be a carbon source. Digest it, split its methane, keep the carbon solid and use the hydrogen where fossil hydrogen is used today, and a large share of its carbon stays out of the air: about {{gas_c_kept}} of all the carbon in the biogas at a port site, about {{port_rem}} tonnes of CO₂ a year per facility, plus the fossil emissions its products replace. For the climate, splitting beats burning and, wherever the hydrogen replaces fossil hydrogen, it beats injecting biomethane into the gas grid; the digesters, nutrient recovery and clean water are worth building either way.
 
-For decades, we have treated organic byproducts and municipal sludge as expensive disposal liabilities. The ERF architecture flips this paradigm, proving that with the correct integration of biological and thermochemical processes, these streams are valuable resources. Scaling this Public-Private Partnership model will permanently sever our reliance on imported synthetic fertilizers and eliminate the environmental threat of legacy pollutants.
+The numbers also show what is not yet true. No site type pays for itself without support at today's prices; the carbon black from biomethane has not yet been qualified by buyers; the plasma units and the small ammonia and urea plants have no public prices; and certified removal credits for carbon in concrete, asphalt or soil do not exist yet. These are the questions Phase 1 and the pilot are designed to answer, in that order, before any full plant is built.
 
-Organic waste is not a problem. It is a resource waiting to be returned to its elemental form, the building blocks of life.
+Organic waste is not a problem. It is a resource waiting to be returned to its elemental form.
 
-The component technologies are proven. The integration is ready to be tested. The clock is ticking.
+The component technologies exist. The integration is ready to be tested.
 
 <p class="closing">Let's get to work!</p>
 
-## Key Frameworks and Literature
+## References
 
-This blueprint is grounded in the following established scientific and regulatory frameworks:
+1. IEA (2025), *Outlook for Biogas and Biomethane*: sustainable biogas potential. https://www.iea.org/reports/outlook-for-biogas-and-biomethane/key-findings
+2. IEA (2024), *Global Hydrogen Review 2024*: emissions of unabated natural-gas hydrogen (10–12 kg CO₂e/kg). https://www.iea.org/reports/global-hydrogen-review-2024
+3. IEA (2025), *Global Hydrogen Review 2025*: global hydrogen demand. https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary
+4. IPCC (2014), *Fifth Assessment Report*: GWP100 of methane (28) and nitrous oxide (265).
+5. IPCC (2006), *Guidelines for National Greenhouse Gas Inventories*, Vol. 3: carbon black process emissions and carbon content; IPCC (2019) Refinement, Vol. 4, Ch. 11: direct N₂O emission factor (1%).
+6. TNO (2020), *Decarbonisation options for the Dutch carbon black industry* (about 3.3 t CO₂ per t at Cabot Rotterdam). https://publications.tno.nl/publication/34638339/Cj10rg/chikri-2020-decarbonisation.pdf
+7. Rosner et al. (2023), *Journal of Cleaner Production*: carbon black life-cycle emissions. https://doi.org/10.1016/j.jclepro.2023.140224
+8. ETRMA end-of-life tyre data, Europe 2017, via *European Rubber Journal*. https://www.european-rubber-journal.com/article/2068946/etrma-reports-steady-trend-in-tire-recycling-rates
+9. Brienza et al. (2021), techno-economic assessment of a full-scale biogas refinery producing bio-based fertilisers (Ghent University). https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8216695/
+10. VLM (2026), *Bemestingsnormen 2026* (nitrogen per tonne of manure); VLM, *Mestrapport*. https://www.vlaanderen.be/publicaties/mestrapport
+11. Statistiek Vlaanderen, processing and export of animal manure. https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/verwerking-en-export-van-dierlijke-mest
+12. Flemish government (2026), *VEKP-voortgangsrapport 2026*: emissions of the Flemish non-ETS sectors. https://www.vlaanderen.be/veka/vekp-voortgangsrapport-2026-uitstoot-vlaamse-esr-sectoren-22-lager-dan-in-2005
+13. Statistiek Vlaanderen, *Broeikasgasemissies*. https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/broeikasgasemissies
+14. Flemish government, measures to reduce nitrogen (Nitrogen Decree, 24 January 2024). https://www.vlaanderen.be/stikstof-in-vlaanderen/maatregelen-om-stikstof-terug-te-dringen
+15. BESIX, Aquafin sludge mono-treatment plant, Ghent. https://www.besix.com/en/projects/aquafin-sludge-mono-treatment-plant
+16. Environment Agency (UK) (2025), *Rapid evidence assessment of PFAS incineration and alternative remediation methods*. https://www.gov.uk/government/publications/rapid-evidence-assessment-of-pfas-incineration-and-alternative-remediation-methods
+17. Korskro biogas plant (Nature Energy): Landbrugsavisen; World Biogas Association; Efacec. https://landbrugsavisen.dk/dronerne-floej-over-byggepladsen-verdens-stoerste-biogasanlaeg-holdt-rejsegilde-128346
+18. CDR.fyi and OPIS (2025), *Durable CDR Market Pricing Survey*. https://www.cdr.fyi/blog/cdr-pricing-survey-jan-2025
+19. Regulation (EU) 2024/3012 (CRCF) and Delegated Regulation (EU) 2026/285: certification methodologies for permanent removals. https://climate.ec.europa.eu/areas-action/carbon-removals-and-carbon-farming/certification-methodologies_en
+20. ACER (2025), European hydrogen markets: cost of conventional hydrogen. https://acer.europa.eu/monitoring/European-hydrogen-markets-2025
+21. ACER, biomethane production costs and prices. https://aegis.acer.europa.eu/chest/dataitems/1226/view
+22. Table.Media (2026), CO₂ transport and storage costs. https://table.media/en/climate/news-en/ccs-transportation-and-storage-likely-to-be-even-more-expensive-than-expected
+23. Electricity Maps, Belgium grid review 2025. https://www.electricitymaps.com/grid-in-review-2025/belgium
+24. EU CBAM default emission intensities (urea). https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en
+25. Procurement Resource, carbon black price trends (N550, Europe). https://www.procurementresource.com/resource-center/carbon-black-price-trends
+26. *MRS Bulletin* (2022), markets for the carbon from methane pyrolysis. https://doi.org/10.1557/s43577-021-00118-z
+27. Zhou et al. (2024), CO₂ activation of carbon black, *RSC Advances* 14, 15656. https://doi.org/10.1039/D4RA01486C
+28. ICIS (2022), Monolith's Olive Creek methane pyrolysis plant. https://icis.com/explore/resources/news/2022/01/05/10722011/insight-us-monolith-to-expand-world-s-largest-methane-pyrolysis-plant
+29. *The Chemical Engineer*, "Can HiiROC's zero-emission hydrogen pass the tyre test?". https://www.thechemicalengineer.com/features/can-hiiroc-s-zero-emission-hydrogen-pass-the-tyre-test/
+30. Liebreich Associates, *Clean Hydrogen Ladder*. https://www.liebreich.com/
+31. Energinet figures via Biogas Danmark (2026): biogas over 40% of Danish gas use in 2025. https://www.doi.dk/en/havenergi/artikel/biogas-stod-for-over-40-pct-af-danmarks-gasforbrug-i-2025-men-potentialet-er-stoerre
+32. Saunois et al. (2025), *Global Methane Budget 2000–2020*, *Earth System Science Data* 17. https://doi.org/10.5194/essd-17-1873-2025
+33. McBride et al. (2025), enhanced weathering field trial in Scotland, *Frontiers in Climate*. https://doi.org/10.3389/fclim.2025.1606574
+34. Regulation (EU) 2017/1938 on security of gas supply. https://eur-lex.europa.eu/eli/reg/2017/1938/oj
 
-- **Biorefine Cluster Europe (Ghent University):** Pioneering research on nutrient recovery from digestate and biobased fertilizers (RENURE criteria).
-- **HiiROC:** Patented thermal plasma electrolysis technology for methane splitting into hydrogen and solid carbon black.
-- **DreiSATS Project (Germany):** Demonstration of decentralized sewage sludge incineration with ceramic hot gas filters for heavy metal capture.
-- **Enhanced Rock Weathering (ERW):** About 0.25 tonnes CO₂ per tonne of basalt is the theoretical maximum once fully weathered; UNDO's Scottish field trial measured 4.2 kg CO₂ per tonne over 18 months (McBride et al., Frontiers in Climate, 2025).
-- **VLAREMA (Flemish Waste Regulations):** Regulatory framework for waste processing and heavy metal leaching thresholds.
-- **European Nitrates Directive:** 170 kg N/ha manure application limit, driving the need for manure processing.
-- **Precision Fermentation and Single-Cell Proteins:** Emerging technologies for converting CO₂ into protein-rich animal feed.
-- **Azolla (Aquatic Fern):** Nitrogen-fixing, protein-rich biomass that can be grown on water surfaces with minimal inputs.
-- **Carbon Black Adsorption:** Reported capacity of carbon materials to bind PFAS, heavy metals, and microplastics from liquid streams; for plasma carbon black from biomethane this must be verified in Phase 1 against activated carbon.
-- **EU Carbon Removals and Carbon Farming Regulation (CRCF):** Regulation (EU) 2024/3012 and Delegated Regulation (EU) 2026/285 with certification methodologies for BioCCS, biochar and DACCS.
-
-For a comprehensive reference list, please refer to the underlying research from the institutions and projects cited above.
+All calculations: https://github.com/Elementals-Recycling/elementalsrecycling.org (analysis/ledger.py, economics.py, inject_vs_split.py, numbers.py). Further sources for individual figures are listed on the pages of elementalsrecycling.org.
 
 ## Research Priorities
 
@@ -551,7 +568,6 @@ To systematically derisk the capital investment and transition the ERF architect
 5. **Conduct a Techno-Economic Analysis (TEA):** execute a high-resolution TEA at the pilot scale to validate operational expenditures, municipal processing fee structures, and commercial offtake viability to secure Series A infrastructure financing.
 6. **Evaluate regulatory pathways:** streamline the legal classification parameters for the resulting biobased fertilizers against European RENURE criteria and validate the vitrified aggregate against VLAREMA heavy metal leaching thresholds.
 7. **Obtain vendor-specific FEED quotes:** secure preliminary front-end engineering design quotes from plasma, biogas upgrading, ammonia and urea synthesis vendors for the units in Section 7, to replace the scaled CAPEX estimates with binding figures.
-
-8. **Qualify the carbon black and choose hydrogen pathways per site:** establish the grade and market price of plasma carbon black from biomethane, which decides whether splitting outperforms biomethane sales, and select the hydrogen offtake pathway (pipeline, ammonia or urea) for each candidate location.
+8. **Choose the hydrogen pathway per site:** green urea, pipeline or on-site use, and check for each site that the hydrogen replaces fossil hydrogen (the one assumption that decides splitting against injecting biomethane).
 
 These priorities form the empirical basis for Phase 1 (proving the carbon black) and the Phase 2 slipstream micro-pilot outlined in Section 12.
