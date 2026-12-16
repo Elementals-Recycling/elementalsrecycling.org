@@ -12,8 +12,8 @@ THEMES = [
     ("carbon", "C", "Route 3", "Carbon black", "b", "Solid carbon from biomethane: tyres, concrete, asphalt, batteries and filters."),
     ("digestate", "SD", "Route 4", "Solid digestate", "g", "The pressed solids leave as soil improver; phosphorus recovery and biochar are options."),
     ("rock", "Ca", "Route 5", "Rock weathering", "g", "Optional add-on: basalt dust that slowly turns CO₂ into bicarbonate."),
-    ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea, K-struvite and liquid fertiliser replace fossil inputs."),
-    ("sludge", "F", "Route 7", "Clean sludge", "b", "Keep PFAS and heavy metals off food soils, recover the nutrients."),
+    ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea and liquid fertiliser replace fossil inputs; struvite where a site has the sludge line."),
+    ("sludge", "F", "Route 7", "Clean sludge", "b", "Optional module: keep PFAS and heavy metals off food soils, recover the nutrients."),
     ("water", "H₂O", "Route 8", "Water and Azolla", "g", "A regional drought buffer of clean water under floating solar, with a protein fern on top."),
     ("co2", "CO₂", "Route 9", "Every CO₂ molecule", "b", "Pure biogenic CO₂ to urea, storage, greenhouses or protein."),
 ]
@@ -33,7 +33,8 @@ def nav(cur):
         return f'<a href="{href(h)}"{on}>{label}</a>'
     quick = [("index#routes", "How it works"), ("ledger", "Climate"), ("economics", "Economics")]
     groups = [("Climate", [("value", "Why split?"), ("ledger", "Carbon ledger"), ("nitrogen", "Nitrogen and farming")]),
-              ("How it works", [("index#routes", "The routes"), ("value#how", "How the split works"), ("carbon", "Carbon black"), ("rock", "Rock weathering (option)")]),
+              ("How it works", [("index#routes", "Overview"), ("value#how", "How the split works"), ("value#developers", "Who builds splitters")]),
+              ("The nine routes", [(r[0], r[3] + (" (option)" if r[0] in ("rock", "sludge") else "")) for r in THEMES]),
               ("Money", [("economics", "Economics"), ("economics#calculator", "Calculator")]),
               ("The plan", [("plan", "The plan"), ("plan#changes", "What changed since July"), ("about", "About us"), ("Elementals-Recycling-Blueprint.pdf", "The paper (PDF)")]),
               ("Questions", [("faq", "FAQ"), ("risks", "Risks and unknowns"), ("faq#words", "Glossary")])]
