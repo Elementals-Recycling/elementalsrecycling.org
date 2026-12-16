@@ -9,7 +9,7 @@
 <li><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses {{low_loss_rng}} million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns {{high_gain_rng}} million. The model sells all carbon at the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about {{fill_price}} a tonne), a port site loses {{fill_port_profit}} million euros a year instead of {{port_profit}} million; the calculator has a separate slider for it.</li>
 <li><b>Farmers' gate fees matter</b>Farmers pay around €19–23 per tonne to have slurry processed today. A gate fee of €15 per tonne adds about €{{gate15}} million a year.</li>
 <li><b>Four levers make every site pay</b>A modest gate fee, a hydrogen price that reflects the carbon permits buyers save, a wind or solar contract, and EU credits for stored CO₂ together give {{lev_all_rng}} million a year of profit on top of the 8% return, with pay-back in {{lev_pb_rng}} years. See <a href="#levers">how to make it pay</a>.</li>
-<li><b>Paying farmers for manure is not realistic yet</b>At central prices the plant needs a small gate fee. Only with high carbon and hydrogen prices could it pay farmers {{maxf_high_rng}} per tonne (up to €{{port_maxfc_high}} for a port site with credits).</li>
+<li><b>Paying farmers for manure is not realistic yet</b>At central prices an ERF needs a small gate fee. Only with high carbon and hydrogen prices could it pay farmers {{maxf_high_rng}} per tonne (up to €{{port_maxfc_high}} for a port site with credits).</li>
 </ol>
 </div>
 <div class="facts" style="margin-top:0">
@@ -38,7 +38,7 @@
 
 <section class="band"><div class="wrap">
 <h2>One facility, one year (central case)</h2>
-<p style="margin-top:14px;color:var(--soft)">December 2026 prices, but with hydrogen at €4 per kg rather than today's €5, because a 20-year plant should not bank on the current gas price spike. Euro million a year.</p>
+<p style="margin-top:14px;color:var(--soft)">December 2026 prices, but with hydrogen at €4 per kg rather than today's €5, because a 20-year ERF should not bank on the current gas price spike. Euro million a year.</p>
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Line</th><th class="n">Port: pipeline + CO₂ storage</th><th class="n">Rural: urea</th><th class="n">Industrial park: hydrogen + CO₂ to greenhouses</th></tr></thead>
 <tbody>
@@ -72,7 +72,7 @@
 <div>
 <h3>Where the money goes</h3>
 <p style="margin-top:8px">Electricity is the largest running cost: about {{port_gwh}} GWh a year at a port site, of which the plasma torches take {{plasma_gwh}}. The rest is hydrogen compression ({{compress_gwh}}), the other plant loads ({{other_gwh}}: gas upgrading, membrane filtration, pumps, mixers and buildings), CO₂ conditioning at port sites ({{co2cond_gwh}}) and a heat pump that tops up the digester heating ({{heatpump_gwh}}).</p>
-<p>The July blueprint priced a 200,000-tonne plant; each capital line is scaled up to the {{feed}}-tonne standard with its own economy-of-scale factor (see <a href="#size">facility size</a>). The list no longer contains the pyrolysis unit, but now includes a grid connection and, where used, CO₂ conditioning at port sites or a CO₂ line to greenhouses.</p>
+<p>The July blueprint priced a 200,000-tonne ERF; each capital line is scaled up to the {{feed}}-tonne standard with its own economy-of-scale factor (see <a href="#size">facility size</a>). The list no longer contains the pyrolysis unit, but now includes a grid connection and, where used, CO₂ conditioning at port sites or a CO₂ line to greenhouses.</p>
 </div>
 <div class="honest"><h3>What the numbers do not include</h3><ul>
 <li>Subsidies. Belgian biomethane investment premiums and Flemish or EU innovation grants could lower the capital; they are left out on purpose.</li>
@@ -105,11 +105,11 @@
 <section class="band tint" id="capex"><div class="wrap two">
 <div>
 <h2>Where the machine prices come from</h2>
-<p style="margin-top:14px">Honestly: nobody has built this plant yet, so there is no price list. Every capital line is a <b>Class 5 estimate</b> (the first of five classes in the AACE scale used in process engineering): good enough to decide whether an idea is worth a study, and expected to be anywhere from half to double the real cost.</p>
+<p style="margin-top:14px">Honestly: nobody has built an ERF yet, so there is no price list. Every capital line is a <b>Class 5 estimate</b> (the first of five classes in the AACE scale used in process engineering): good enough to decide whether an idea is worth a study, and expected to be anywhere from half to double the real cost.</p>
 <ul style="padding-left:20px">
-<li><b>Starting point.</b> The module prices in the July 2026 blueprint, for a 200,000-tonne plant. They are the author's estimates, not vendor quotes.</li>
+<li><b>Starting point.</b> The module prices in the July 2026 blueprint, for a 200,000-tonne ERF. They are the author's estimates, not vendor quotes.</li>
 <li><b>Scaling.</b> Each module is scaled to {{feed}} t with its own exponent (digesters 0.75, upgrading 0.7, plasma 0.9). The code is open: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">economics.py</a>.</li>
-<li><b>Cross-check, digestion side.</b> Denmark's Korskro plant (Nature Energy, opened 2019) treats about 500,000–700,000 t a year. Its first phase cost about DKK 230 million (≈ €31 million) according to <a href="https://landbrugsavisen.dk/dronerne-floej-over-byggepladsen-verdens-stoerste-biogasanlaeg-holdt-rejsegilde-128346" rel="noopener">Landbrugsavisen</a>; the <a href="https://www.worldbiogasassociation.org/?p=4859" rel="noopener">World Biogas Association</a> estimates DKK 165 million for the plant and DKK 145 million for the extension. Our digesters plus gas upgrading come to {{cx_dig_upg}} for {{feed}} t, so they are in the same range or a little higher. Our plant also has membranes, buffer ponds and a separate sludge line, which Korskro does not.</li>
+<li><b>Cross-check, digestion side.</b> Denmark's Korskro plant (Nature Energy, opened 2019) treats about 500,000–700,000 t a year. Its first phase cost about DKK 230 million (≈ €31 million) according to <a href="https://landbrugsavisen.dk/dronerne-floej-over-byggepladsen-verdens-stoerste-biogasanlaeg-holdt-rejsegilde-128346" rel="noopener">Landbrugsavisen</a>; the <a href="https://www.worldbiogasassociation.org/?p=4859" rel="noopener">World Biogas Association</a> estimates DKK 165 million for the plant and DKK 145 million for the extension. Our digesters plus gas upgrading come to {{cx_dig_upg}} for {{feed}} t, so they are in the same range or a little higher. An ERF also has membranes, buffer ponds and a separate sludge line, which Korskro does not.</li>
 <li><b>No cross-check yet for the plasma torches.</b> No company publishes the price of a commercial plasma unit for biomethane, so the {{cx_plasma}} line for {{feed}} t is the weakest number in the model. It is the first quote to ask for.</li>
 </ul>
 </div>
@@ -118,7 +118,7 @@
 <li>A site, so that civil works, the grid connection and permits can be priced.</li>
 <li>Results from the pilot, which set the size of the gas cleaning and the carbon handling.</li>
 </ul>
-<p style="margin-top:10px;font-size:15px">Until then, the calculator above has a "Capital cost" slider from 70% to 150%, so you can see what a dearer plant does to the result. Under "More detail: machine prices" you can also change the digesters, the gas upgrading, the plasma torches and the urea plant one by one.</p></div>
+<p style="margin-top:10px;font-size:15px">Until then, the calculator above has a "Capital cost" slider from 70% to 150%, so you can see what a dearer ERF does to the result. Under "More detail: machine prices" you can also change the digesters, the gas upgrading, the plasma torches and the urea plant one by one.</p></div>
 </div></section>
 
 <section class="band dark" id="levers"><div class="wrap two">
@@ -160,7 +160,7 @@
 <h3>1. When gas is dear: inject instead of split?</h3>
 <p style="margin-top:8px">Sometimes, yes. Selling one tonne of methane as biomethane with an ordinary guarantee of origin (about €15/MWh) earns 15.4 MWh times the gas price plus that premium. Splitting it earns hydrogen and carbon black minus the electricity: about {{flex_split_4}} a tonne with hydrogen at €4/kg, {{flex_split_5}} at €5/kg. So injecting pays more once the gas price is above about <b>{{flex_ttf_4}}/MWh</b> (hydrogen at €4) or <b>{{flex_ttf_5}}/MWh</b> (hydrogen at €5). Gas was near €79 in early December 2026, right between the two.</p>
 <p>Because hydrogen made from natural gas gets dearer when gas does, the two move together: every euro per kilo on hydrogen moves the break-even by about {{flex_per_kg}}/MWh. That makes switching an option worth having, not a rule to follow. A site with a gas-grid connection (an injection cabin, roughly €1–1.5 million, see <a href="#hub">hub-and-spoke</a>) can send biomethane to the grid when that pays, and split it when that pays.</p>
-<p><b>In a gas crisis.</b> If the government asks the plant to stop making urea and deliver gas instead, that is a service, and it should be agreed and paid in advance, as with other flexible industrial users. EU rules on gas supply security already expect compensation when gas is redirected in an emergency (Regulation (EU) 2017/1938). We have not yet checked how Belgium applies this to biomethane producers; that is a question for the regulator and Fluxys.</p>
+<p><b>In a gas crisis.</b> If the government asks an ERF to stop making urea and deliver gas instead, that is a service, and it should be agreed and paid in advance, as with other flexible industrial users. EU rules on gas supply security already expect compensation when gas is redirected in an emergency (Regulation (EU) 2017/1938). We have not yet checked how Belgium applies this to biomethane producers; that is a question for the regulator and Fluxys.</p>
 </div>
 <div>
 <div id="crops">
@@ -197,7 +197,7 @@
 <div class="facts" style="margin-top:0">
 <div class="fact b"><strong>~{{mw}} MW</strong><p>continuous demand of one standard facility; a 100,000-tonne methane hub would need about 48 MW.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
 <div class="fact b"><strong>€82.6</strong><p>per MWh: average Belgian day-ahead price in 2025. The model uses €100 all-in with grid fees.</p><small>Electricity Maps</small></div>
-<div class="fact"><strong>150 g</strong><p>CO₂ per kWh on today's Belgian grid, which is why electricity is the plant's largest emission.</p><small><a href="/ledger">Carbon ledger</a></small></div>
+<div class="fact"><strong>150 g</strong><p>CO₂ per kWh on today's Belgian grid, which is why electricity is an ERF's largest emission.</p><small><a href="/ledger">Carbon ledger</a></small></div>
 </div>
 </div></section>
 
@@ -234,9 +234,9 @@
 <section class="band tint" id="feedstock"><div class="wrap two">
 <div>
 <h2>Feedstock: who pays whom?</h2>
-<p style="margin-top:14px">Feedstock price is a setting in the model. A negative price is a gate fee the farmer pays the plant; a positive price is the plant paying the farmer. The blueprint assumed zero.</p>
-<p>Today farmers pay to get rid of surplus manure. Separating pig slurry into an exportable solid and a liquid fraction costs about €19–23 per tonne in Dutch research; Flemish farmers with surplus manure likewise pay to have it processed or exported. A plant charging less than that still saves the farmer money.</p>
-<p>Could farmers one day be paid for their waste, as collectors now pay for sorted plastic? Only if the products are worth more. The maximum the plant can pay, and still earn its 8% return, is:</p>
+<p style="margin-top:14px">Feedstock price is a setting in the model. A negative price is a gate fee the farmer pays the ERF; a positive price is the ERF paying the farmer. The blueprint assumed zero.</p>
+<p>Today farmers pay to get rid of surplus manure. Separating pig slurry into an exportable solid and a liquid fraction costs about €19–23 per tonne in Dutch research; Flemish farmers with surplus manure likewise pay to have it processed or exported. An ERF charging less than that still saves the farmer money.</p>
+<p>Could farmers one day be paid for their waste, as collectors now pay for sorted plastic? Only if the products are worth more. The maximum an ERF can pay, and still earn its 8% return, is:</p>
 </div>
 <div class="scroll"><table style="margin-top:0">
 <thead><tr><th>Maximum feedstock price, € per tonne</th><th class="n">Low</th><th class="n">Central</th><th class="n">High</th></tr></thead>
@@ -246,16 +246,16 @@
 <tr><td>Rural: urea</td><td class="n">{{rural_maxf_low}}</td><td class="n">{{rural_maxf_central}}</td><td class="n">{{rural_maxf_high}}</td></tr>
 <tr><td>Industrial park</td><td class="n">{{park_maxf_low}}</td><td class="n">{{park_maxf_central}}</td><td class="n">{{park_maxf_high}}</td></tr>
 </tbody></table>
-<p class="src" style="margin-top:10px">Applies to the {{clean_feed}} t of the clean line. A negative number is the gate fee the plant needs. Feedstock is assumed delivered at the gate, as farmers' transport is usually arranged today.</p>
+<p class="src" style="margin-top:10px">Applies to the {{clean_feed}} t of the clean line. A negative number is the gate fee the ERF needs. Feedstock is assumed delivered at the gate, as farmers' transport is usually arranged today.</p>
 </div>
 </div></section>
 
 <section class="band" id="size"><div class="wrap two">
 <div>
 <h2>The most economical size</h2>
-<p style="margin-top:14px">The machines have to be paid for, so size matters. Bigger plants are cheaper per tonne: digesters, gas cleaning, plasma and grid connection all cost less per unit as they grow. But manure is mostly water, so every extra tonne has to be trucked from further away. We modelled plants from 50,000 to 1,000,000 tonnes, with each piece of equipment scaling in its own way. You can try it yourself with the "Facility size" slider in the <a href="#calculator">calculator</a>.</p>
-<p>Two things came out. First, small plants do not pay: below about 200,000 tonnes the fixed costs eat the margin. Second, in Flanders feedstock is dense enough that trucking stays cheap as plants grow, so with the four levers in place the profit per tonne keeps rising with size, but more slowly after about 400,000 tonnes, while truck traffic and the area a plant must collect from keep growing. Without any support, every size loses money, and the loss grows slowly with size.</p>
-<p><b>So the standard facility is now {{feed}} tonnes a year.</b> It is the point where most of the economies of scale are captured with about {{trucks_day}} truckloads a working day and an average haul of {{haul_km}} km. Europe's largest manure biogas plant, Korskro in Denmark, already handles about 700,000 tonnes a year from some 100 farmers within 25 km, so this size is proven for digestion. Larger plants make sense where feedstock is very dense; smaller ones where it is not, or as spokes of a <a href="#hub">hub</a>. The size is a setting per region in the model.</p>
+<p style="margin-top:14px">The machines have to be paid for, so size matters. Bigger ERFs are cheaper per tonne: digesters, gas cleaning, plasma and grid connection all cost less per unit as they grow. But manure is mostly water, so every extra tonne has to be trucked from further away. We modelled ERFs from 50,000 to 1,000,000 tonnes, with each piece of equipment scaling in its own way. You can try it yourself with the "Facility size" slider in the <a href="#calculator">calculator</a>.</p>
+<p>Two things came out. First, small ERFs do not pay: below about 200,000 tonnes the fixed costs eat the margin. Second, in Flanders feedstock is dense enough that trucking stays cheap as ERFs grow, so with the four levers in place the profit per tonne keeps rising with size, but more slowly after about 400,000 tonnes, while truck traffic and the area an ERF must collect from keep growing. Without any support, every size loses money, and the loss grows slowly with size.</p>
+<p><b>So the standard facility is now {{feed}} tonnes a year.</b> It is the point where most of the economies of scale are captured with about {{trucks_day}} truckloads a working day and an average haul of {{haul_km}} km. Europe's largest manure biogas plant, Korskro in Denmark, already handles about 700,000 tonnes a year from some 100 farmers within 25 km, so this size is proven for digestion. Larger ERFs make sense where feedstock is very dense; smaller ones where it is not, or as spokes of a <a href="#hub">hub</a>. The size is a setting per region in the model.</p>
 </div>
 <div>
 <div class="scroll"><table>
@@ -268,7 +268,7 @@
 <tr><td>800,000 t</td><td class="n">{{sz_800k_ch4}} t</td><td class="n">€{{sz_800k_capex}}M</td><td class="n">{{sz_800k_base}}</td><td class="n">{{sz_800k_lev}}</td><td class="n">€{{sz_800k_trk}}</td><td class="n">{{sz_800k_trucks}}</td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px">Port site, central case, € million a year after an 8% return on capital. Capital scales per module: digesters, civil works and separation with feed to the power 0.75, gas upgrading 0.7, plasma 0.9, grid connection 0.5. Staff scale with the square root of size. Trucking (paid by farmers today) €2.5 per tonne plus €0.15 per tonne-km, 20% of the tonnage trucked back out, with 250 t of collectable feedstock per km² a year. "Four levers": gate fee €15/t, hydrogen €4.70/kg, power €80/MWh, BioCCS credits €200/t.</p>
-<p style="margin-top:14px">One plant for all of Flanders would be a step too far: about {{giant_trucks}} truckloads every working day, some €{{giant_meur}} million a year in transport and about {{giant_co2}} t of CO₂ from the trucks alone. That is why the better way to get even more scale is to move gas, not manure.</p>
+<p style="margin-top:14px">One ERF for all of Flanders would be a step too far: about {{giant_trucks}} truckloads every working day, some €{{giant_meur}} million a year in transport and about {{giant_co2}} t of CO₂ from the trucks alone. That is why the better way to get even more scale is to move gas, not manure.</p>
 </div>
 </div></section>
 
@@ -318,7 +318,7 @@
 <tr><td>Manure transport</td><td>~{{haul_km}} km average, ~{{trucks_day}} truckloads a day each</td><td>~{{spoke_km}} km to the nearest spoke</td><td>~75 km, ~{{giant_trucks}} truckloads a day</td></tr>
 <tr><td>Stored CO₂ (removal)</td><td>At port sites</td><td>Only if spokes liquefy and ship their CO₂</td><td>Yes, but at the cost of the trucks</td></tr>
 <tr><td>Removal credits for solid carbon</td><td>Possible once a methodology exists</td><td>Unlikely under mass balance</td><td>Possible</td></tr>
-<tr><td>First step</td><td>A new {{feed}}-t plant</td><td>Retrofit existing digesters, then a hub</td><td>One very large project</td></tr>
+<tr><td>First step</td><td>A new {{feed}}-t ERF</td><td>Retrofit existing digesters, then a hub</td><td>One very large project</td></tr>
 <tr><td>Main risk</td><td>Carbon black price</td><td>Certificate prices and rules</td><td>Traffic, permits, a single point of failure</td></tr>
 </tbody></table></div>
 </div></section>
@@ -414,7 +414,7 @@ function draw(){
  const r=calc();
  const rows=[['Capital',m(r.cx)],['Revenue',m(r.rev)],['Running costs',m(r.cost)],['Carbon credits (net)',m(r.cred)],['Cash margin (EBITDA)',m(r.ebitda)],['Capital charge (8%, 20 yr)',m(r.cap)],['Profit after capital charge',m(r.profit)],['Simple pay-back',isFinite(r.pb)?r.pb.toFixed(1)+' years':'never'],['Most it could pay per tonne of feedstock',(r.maxf<0?'−':'')+'€'+Math.abs(r.maxf).toFixed(0)+'/t'],['Average trucking distance (one way)',r.km+' km']];
  out.innerHTML='<div class="scroll"><table><tbody>'+rows.map((x,i)=>`<tr${i===6||i===8?' style="font-weight:700"':''}><td>${x[0]}</td><td class="n" style="font-variant-numeric:tabular-nums">${x[1]}</td></tr>`).join('')+'</tbody></table></div>';
- note.textContent=(r.maxf<0?`At these prices the plant needs a gate fee of about €${Math.abs(r.maxf).toFixed(0)} per tonne to earn an 8% return.`:`At these prices the plant could pay up to about €${r.maxf.toFixed(0)} per tonne for its feedstock and still earn an 8% return.`)+' Credits are only earned by port sites (stored CO₂) or by solid carbon once a methodology exists.';
+ note.textContent=(r.maxf<0?`At these prices the ERF needs a gate fee of about €${Math.abs(r.maxf).toFixed(0)} per tonne to earn an 8% return.`:`At these prices the ERF could pay up to about €${r.maxf.toFixed(0)} per tonne for its feedstock and still earn an 8% return.`)+' Credits are only earned by port sites (stored CO₂) or by solid carbon once a methodology exists.';
 }
 sl.addEventListener('input',draw);sl2.addEventListener('input',draw);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
