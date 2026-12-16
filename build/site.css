@@ -193,3 +193,10 @@ html.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.js .sidepanel{transition:none}}
 html{overflow-x:clip}
 html.menu-open .nav{z-index:40}
+
+/* term with a small explainer box (home page: ERF) */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.term:focus-visible{outline:2px solid #9ed6ff;outline-offset:2px;border-radius:3px}
+.tipbox{position:fixed;z-index:20;background:#fff;color:#10334a;padding:12px 14px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:16px;line-height:1.45;font-weight:400}
+.tipbox a{color:#1677e0}
+.tipbox[hidden]{display:none}
