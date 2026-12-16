@@ -34,7 +34,7 @@ The nutrient side builds on years of work by Ghent University and the Biorefine 
 
 Nothing here is a new invention. What the blueprint adds is the combination, digestion, gas cleaning, methane splitting, nutrient recovery and CO₂ handling in one ERF, and an honest account of what it does for the climate and what it costs. That account keeps three boxes apart: carbon removed from the air for a century or more, fossil emissions avoided, and the ERF's own emissions. Only the first can ever earn a removal credit.
 
-Flanders is the first region worked out. It has a large manure nitrogen surplus, a dense gas and hydrogen network, a port with CO₂ storage plans and industrial hydrogen users, and an estimated 8.44 million tonnes of organic waste a year, a figure checked from below in Section 8. Section 2 describes the ERF, Sections 3–6 the processes, Section 7 the capital costs, Section 8 the carbon ledger and the comparison with injecting biomethane, Section 10 the economics, and Section 12 the phased rollout. Every number in this paper is produced by code that anyone can read and run.
+Flanders is the first region worked out. It has a large manure nitrogen surplus, a dense gas and hydrogen network, a port with CO₂ storage plans and industrial hydrogen users, and far more organic waste than the network needs: the network is sized for 8.44 million tonnes a year, a share of what exists (Section 8). Section 2 describes the ERF, Sections 3–6 the processes, Section 7 the capital costs, Section 8 the carbon ledger and the comparison with injecting biomethane, Section 10 the economics, and Section 12 the phased rollout. Every number in this paper is produced by code that anyone can read and run.
 
 ## 2. Inside an ERF
 
@@ -223,7 +223,7 @@ The battery in the civil-works line smooths short power dips and price peaks. Th
 | Mechanical Separation & Membrane Array | Decanters, UF, and RO water purification | {{cx_sep}} |
 | Biogas Conditioning & Upgrading Array | {{upgrading_nm3h}} Nm³/h purification & membrane upgrading | {{cx_upg}} |
 | Plasma Methane Splitting Array (reference: HiiROC) | {{ch4}} tonnes per year of methane | {{cx_plasma}} |
-| Grid Connection and Substation | ~{{mw}} MW high-voltage connection | {{cx_grid}} |
+| Grid Connection and Substation | High-voltage connection rated above the ~{{mw}} MW average load, with headroom for peaks and start-up (rating set in design) | {{cx_grid}} |
 | **Core subtotal** | | **{{cx_core}}** |
 | *Hydrogen pathway, chosen per site* | | |
 | Hydrogen Compressor and Pipeline Connection | ~{{h2_day}} tonnes per day | {{cx_pipe}} |
@@ -256,7 +256,9 @@ The ledger follows every tonne of carbon through the ERF and books it in one of 
 | Methane (CH₄) Mass | {{ch4}} tonnes per year |
 | Biogenic CO₂ in the biogas | ~{{co2}} tonnes per year |
 | Hydrogen (H₂) from Plasma | ~{{h2}} tonnes per year |
-| Carbon Black Generated | ~{{carbon}} tonnes per year |
+| Solid carbon from the split (as carbon) | ~{{carbon}} tonnes per year |
+| Carbon black product (at 97% carbon) | ~{{cb_made}} tonnes per year |
+| Carbon black sold (after 5% used in the ERF's own filters) | ~{{carbon_sold}} tonnes per year |
 | Solid Digestate (soil improver) | ~{{solids_t}} tonnes per year wet, ~28% dry matter |
 | Green Urea (urea sites only) | ~{{urea}} tonnes per year |
 | Struvite (only with the optional 10,000 t sludge line) | ~10–60 tonnes per year |
@@ -313,13 +315,13 @@ Because the climate case rests on the hydrogen replacing fossil hydrogen, what h
 
 1. **Green urea (rural sites, and anywhere without hydrogen infrastructure).** Fossil urea is made from grey hydrogen, so green urea replaces fossil hydrogen by definition. It binds most of the biogas CO₂ for the weeks until field use, and it is a dry solid that can be stored and trucked. Per tonne of methane it gives the largest climate gain of any use tested, about {{ivs_urea}} tonnes of CO₂e better than injecting. Fertiliser sits near the top of the Hydrogen Ladder, and in fertiliser-importing regions local urea from local waste adds supply security. The weak point is cost: small ammonia and urea units have no public price yet and are the second most uncertain capital line (Section 7).
 2. **Hydrogen by pipeline to industry (port and industrial clusters).** About {{ivs_central}} tonnes better than injecting, where the buyer would otherwise use grey hydrogen (refining, ammonia, and in future steel).
-3. **On-site use, as a fallback.** Where nobody buys the hydrogen: burn the hydrogen and keep the carbon. Hydrogen can dry digestate for an optional biochar unit, heat the digesters (about {{ivs_heat}} tonnes better than injecting), or run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kilogram of hydrogen and the torches need about 12, so roughly 70% of the hydrogen can power the ERF itself. This is not perpetual motion: the energy comes from the methane, and the ERF gives up the energy of the carbon, which is kept solid. A self-powered plant is about {{ivs_self}} tonnes better than injecting while fossil gas remains, and about {{ivs_self_nofossil}} tonnes once it has gone.
+3. **On-site use, as a fallback.** Where nobody buys the hydrogen: burn the hydrogen and keep the carbon. Hydrogen can dry digestate for an optional biochar unit, heat the digesters (about {{ivs_heat}} tonnes better than injecting), or run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kilogram of hydrogen and the torches need about 12, so roughly 70% of the hydrogen can power the plasma torches. The torches are the largest electricity user, about half of the ERF's demand; the rest of the ERF still needs power from the grid. This is not perpetual motion: the energy comes from the methane, and the ERF gives up the energy of the carbon, which is kept solid. A self-powered plant is about {{ivs_self}} tonnes better than injecting while fossil gas remains, and about {{ivs_self_nofossil}} tonnes once it has gone.
 
 ### The Regional Blueprint: Flanders Integration
 
 | Metric | Value |
 |---|---|
-| Total Organic Waste in Flanders | ~8.44 million tonnes per year (order of magnitude; no published source; checked from below: manure alone ~{{fl_manure_wet}} million tonnes from 122.5 million kg N in 2023, VLM) |
+| Feedstock the network is sized for | ~8.44 million tonnes per year, about 55% of it manure. This is a share of Flemish organic waste, not the total: manure alone is ~{{fl_manure_wet}} million tonnes a year (from 122.5 million kg N in 2023, VLM), and households and the food industry add about 5 million tonnes. The 8.44 figure comes from the first edition and has no published source; how much can really be collected at a fair price only talks with farmers and waste firms will show. |
 | ERFs required (at the {{feed}}-tonne standard size) | ~{{facilities}} (more, smaller ERFs where feedstock is sparse) |
 | Assumed site mix | 30% port, 40% rural, 30% industrial park |
 | Permanent removal | ~{{fl_rem}} million tonnes CO₂ per year ({{fl_rem_rng}}) |
@@ -498,7 +500,7 @@ Pyrolysis of the solid digestate remains available as a bolt-on. At the standard
 
 ## 11. Logistical Geography: The Flemish Deployment Model
 
-Processing Flanders' estimated 8.44 million tonnes of organic waste a year takes about {{facilities}} ERFs at the {{feed}}-tonne standard size, but they need not be identical. Larger ERFs can serve regions with dense feedstock, or the network can be organised as hub-and-spoke around a port hub fed by existing biogas plants (Section 10). Smaller ERFs can serve areas with sparse feedstock, and only sites near suitable sludge add the optional sludge line.
+Processing the 8.44 million tonnes a year the network is sized for takes about {{facilities}} ERFs at the {{feed}}-tonne standard size, but they need not be identical. Larger ERFs can serve regions with dense feedstock, or the network can be organised as hub-and-spoke around a port hub fed by existing biogas plants (Section 10). Smaller ERFs can serve areas with sparse feedstock, and only sites near suitable sludge add the optional sludge line.
 
 - **Canals and ports:** bulk urea and carbon black travel more cheaply by barge than by road, so ERFs should sit in ports or along waterways such as the Albert Canal. Where the optional rock-weathering route is used, basalt could come from European quarries (for example in the German Eifel) over the Rhine, Meuse and Scheldt waterways.
 - **Ammonia as barge fuel (option):** urea sites make ammonia on the way to urea. If ammonia-fuelled barges become available, such a site could supply part of its own transport fuel. This is a possibility, not part of the base design.
@@ -587,7 +589,7 @@ To systematically derisk the capital investment and transition the ERF architect
 1. **Prove the carbon black (Phase 1):** establish its grade, buyers and price, and test its adsorption of siloxanes and, for the optional sludge line, of heavy metals, PFAS and pharmaceuticals from Flemish sludge as made and after CO₂ activation, against commercial activated carbon.
 2. **Run the plasma unit continuously:** on a biogas side stream from mixed farm and municipal waste, measuring fouling and energy use.
 3. **Measure nutrient recovery:** how much nitrogen, phosphorus and potassium each separation step recovers, and whether the liquid concentrate meets the RENURE criteria.
-4. **Perform a Life-Cycle Assessment (LCA):** conduct a peer-reviewed LCA of the fully integrated system that validates each line of the Section 8 carbon ledger against measured pilot data, and adds the flows not yet counted (recovered nutrients replacing mineral fertiliser, nitrous oxide, rock weathering).
+4. **Perform a Life-Cycle Assessment (LCA):** conduct a peer-reviewed LCA of the fully integrated system that validates each line of the Section 8 carbon ledger against measured pilot data, and adds the flows not yet counted (recovered nutrients replacing mineral fertiliser, nitrous oxide, rock weathering). The manure methane baseline (1.4 kg CH₄ per tonne avoided in storage) must be checked against Flemish manure types and storage practice.
 5. **Techno-economic analysis (TEA):** check operating costs, gate fees and offtake contracts against pilot data, as a basis for financing.
 6. **Check the legal status of the products:** test the fertilisers against the RENURE criteria and any vitrified residue against the VLAREMA leaching limits.
 7. **Obtain vendor-specific FEED quotes:** secure preliminary front-end engineering design quotes from plasma, biogas upgrading, ammonia and urea synthesis vendors for the units in Section 7, to replace the scaled CAPEX estimates with binding figures.
