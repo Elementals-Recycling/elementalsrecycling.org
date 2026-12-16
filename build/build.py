@@ -23,17 +23,33 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 
 
 def nav(cur):
-    items = [("index#routes", "How it works"), ("value", "Why split?"), ("economics", "Economics"), ("ledger", "Climate"), ("nitrogen", "Nitrogen"), ("plan", "The plan"), ("faq", "FAQ"), ("index#join", "Get involved")]
-    links = []
-    for href, label in items:
-        on = ' aria-current="page"' if (href == cur or (label == "How it works" and cur in [t[0] for t in THEMES])) else ""
-        h = "/" + ("" if href.startswith("index") else href) if "#" not in href else "/" + href.split("#",1)[0].replace("index","") + "#" + href.split("#",1)[1]
-        cls = ' class="cta"' if label == "Get involved" else ""
-        links.append(f'<a href="{h}"{cls}{on}>{label}</a>')
-    return (f'''<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a>'''
-            f'''<button type="button" class="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button>'''
-            f'''<nav class="menu" id="menu" aria-label="Main">{"".join(links)}</nav></div></header>'''
-            '''<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),l=b.querySelector('.lbl');const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);l.textContent=o?'Close':'Menu';document.documentElement.classList.toggle('menu-open',o)};b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script>''')
+    """Header: logo, three quick links (desktop), and a Menu button that opens a grouped side panel."""
+    def href(h):
+        if h.startswith("index#"):
+            return "/#" + h.split("#", 1)[1]
+        return "/" + h
+    def link(h, label):
+        on = ' aria-current="page"' if ("#" not in h and h == cur) else ""
+        return f'<a href="{href(h)}"{on}>{label}</a>'
+    quick = [("index#routes", "How it works"), ("ledger", "Climate"), ("economics", "Economics")]
+    groups = [("Climate", [("value", "Why split?"), ("ledger", "Carbon ledger"), ("nitrogen", "Nitrogen and farming")]),
+              ("How it works", [("index#routes", "The routes"), ("value#how", "How the split works"), ("carbon", "Carbon black"), ("rock", "Rock weathering (option)")]),
+              ("Money", [("economics", "Economics"), ("economics#calculator", "Calculator")]),
+              ("The plan", [("plan", "The plan"), ("plan#changes", "What changed since July"), ("about", "About us"), ("Elementals-Recycling-Blueprint.pdf", "The paper (PDF)")]),
+              ("Questions", [("faq", "FAQ"), ("risks", "Risks and unknowns"), ("faq#words", "Glossary")])]
+    q = "".join(link(h, l) for h, l in quick)
+    g = "".join(f'<div class="grp"><p>{t}</p>{"".join(link(h, l) for h, l in items)}</div>' for t, items in groups)
+    js = ("<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),sc=document.querySelector('.scrim'),l=b.querySelector('.lbl');"
+          "const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);sc.hidden=!o;l.textContent=o?'Close':'Menu';"
+          "document.documentElement.classList.toggle('menu-open',o);if(o){const f=m.querySelector('a');f&&f.focus()}};"
+          "b.addEventListener('click',()=>set(b.getAttribute('aria-expanded')!=='true'));sc.addEventListener('click',()=>set(false));"
+          "m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});"
+          "document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script>")
+    return ('<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a>'
+            f'<nav class="quick" aria-label="Main topics">{q}</nav>'
+            '<button type="button" class="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button></div></header>'
+            f'<nav class="sidepanel" id="menu" aria-label="Site menu"><div class="grps">{g}</div><a class="cta" href="/#join">Get involved</a></nav><div class="scrim" hidden></div>'
+            + js)
 
 
 def tile(t, link=True, extra="", num=True):
@@ -63,13 +79,16 @@ def grouped_table():
     return out
 
 
-FOOT = '''<footer class="band"><div class="wrap">
+FOOT_T = '''<footer class="band"><div class="wrap">
 <div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
 <div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.5)</a></div>
-<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment.</div>
+<div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment. <a href="/risks">Risks and unknowns</a></div>
+<div><b>About</b><a href="/about">Who we are</a><br>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Code: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org" rel="noopener">GitHub</a>.<br>Last updated: {UPDATED}</div>
 </div></footer>'''
 
+import datetime
+FOOT = FOOT_T.replace('{UPDATED}', datetime.date.today().strftime('%-d %B %Y'))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 subprocess.run([sys.executable, str(ROOT / "analysis" / "numbers.py")], check=True, stdout=subprocess.DEVNULL)
@@ -90,7 +109,7 @@ def page(pid, title, body, desc):
     body = fill(body)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{html.escape(desc)}">
+<title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Elementals Recycling"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://elementalsrecycling.org/{"" if pid == "index" else pid}"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://elementalsrecycling.org/{"" if pid == "index" else pid}">
 {FONTS}<link rel="stylesheet" href="/site.css"></head>
 <body>{nav(pid)}<main>{body}</main>{FOOT}</body></html>
 '''
@@ -125,7 +144,9 @@ def main():
     (OUT / "ledger.html").write_text(page("ledger", "Carbon ledger | Elementals", ledger, "The Elementals Recycling carbon ledger: permanent removal, avoided emissions and the plant's own emissions, kept apart, per facility and for Flanders."))
     plan = (FRAG / "plan.html").read_text()
     (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Costs, revenue, rollout and the pilot that proves the Elementals Recycling Facility."))
-    for pid, title, desc in (("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders."),
+    for pid, title, desc in (("about", "About us | Elementals", "Who is behind Elementals Recycling: an open blueprint, not a company. No legal entity, no donations, no partners yet; open code and Creative Commons text."),
+                             ("risks", "Risks and unknowns | Elementals", "The weak points of the Elementals Recycling blueprint: carbon black grade, plasma at scale, hydrogen, machine prices, certification, methane slip, permits."),
+                             ("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders."),
                              ("nitrogen", "Nitrogen | Elementals", "What an Elementals Recycling facility does with manure nitrogen in Flanders: liquid concentrate, ammonium sulphate, the urea idea, ammonia emissions, and why struvite comes from the sludge line."),
                              ("faq", "Questions and criticism | Elementals", "Honest answers to the hardest questions about Elementals Recycling: biogas, methane leaks, plasma hydrogen, carbon credits, nitrogen and biochar.")):
         (OUT / f"{pid}.html").write_text(page(pid, title, (FRAG / f"{pid}.html").read_text(), desc))
@@ -139,7 +160,7 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>https://elementalsrecycling.org/{'' if u == 'index' else u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://elementalsrecycling.org/sitemap.xml\n")
-    print("built", len(THEMES) + 7, "pages + 1 redirect")
+    print("built", len(THEMES) + 9, "pages + 1 redirect")
 
 
 main()
