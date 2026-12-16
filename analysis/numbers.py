@@ -329,6 +329,7 @@ for T in SIZES:
                      SLF=round(x["revenue"]["Sludge gate fees"], 3), SLO=round(x["cost"]["Off-site incineration of sludge solids"], 3))
     SZ.append(z)
 N["js_sizes"] = json.dumps(SZ, separators=(",", ":"))
+T = REG["facility_t"]   # restore: the size loop above reuses T
 N["js_size_std"] = str(SIZES.index(LG.FLANDERS["facility_t"]))
 N["js_h2"] = f"{p['h2_t']:.1f}"; N["js_cb"] = f"{p['c_t']*0.95:.0f}"; N["js_dur"] = f"{p['removal']['Carbon black in durable uses']:.0f}"
 N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab']:.3f}"

@@ -157,8 +157,8 @@
 </div>
 <div id="mix" style="margin-top:22px">
 <h3>3. More rural sites, if they earn more?</h3>
-<p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €28 million to €22 million, and the climate result hardly changes (0.62 → 0.62 Mt net). Permanent removal drops a little (0.18 → 0.16 Mt), because only port sites store CO₂.</p>
-<p>The limit is the urea: about 140,000 t a year instead of 100,000. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home. Every tonne that does replace fossil urea saves the gas behind it, and if buyers pay a green premium, rural sites earn more still (see <a href="#levers">levers</a>).</p>
+<p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €69 million to €55 million, and the climate result hardly changes (1.54 → 1.54 Mt net). Permanent removal drops a little (0.46 → 0.41 Mt), because only port sites store CO₂.</p>
+<p>The limit is the urea: about 360,000 t a year instead of 240,000. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home. Every tonne that does replace fossil urea saves the gas behind it, and if buyers pay a green premium, rural sites earn more still (see <a href="#levers">levers</a>).</p>
 </div>
 <div id="fossil" style="margin-top:22px">
 <h3>4. Fossil gas in the torches when it is cheap?</h3>
@@ -387,7 +387,7 @@ const SD=[
  {id:'m1',ex:'capex',label:'Biogas cleaning and upgrading',unit:'€M',min:0,max:1,step:0.1,v:0,top:2},
  {id:'m2',ex:'capex',label:'Plasma torches',unit:'€M',min:0,max:1,step:0.1,v:0,top:3},
  {id:'m3',ex:'capex',label:'Ammonia and urea plant',unit:'€M',min:0,max:1,step:0.1,v:0,top:2}];
-const CRF=0.08/(1-Math.pow(1.08,-20)),H2=2863.5,CB=8104,DUR=14846,STAFF=3.960,CONS=1.300,DIG=0.600,MINOR=1.000,CLEAN=1000000;
+const CRF=0.08/(1-Math.pow(1.08,-20)),H2=2863.5,CB=8104,DUR=14846,STAFF=3.960,CONS=1.300,DIG=0.600,MINOR=1.000,CLEAN=400000;
 let site='port';
 const sl=document.getElementById('ecosl'),out=document.getElementById('ecoout'),note=document.getElementById('econote'),st=document.getElementById('ecosite');
 const SLROW=s=>`<label for="e-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}${s.ex?` <a href="#${s.ex}" style="font-weight:400;font-size:13px">what is this?</a>`:''}</span><span id="eo-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="e-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1677e0">`;
