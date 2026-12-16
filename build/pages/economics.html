@@ -47,7 +47,6 @@
 <tr><td>Hydrogen, {{h2}} t at €4/kg</td><td class="n">{{port_rev_h2}}</td><td class="n">–</td><td class="n">{{park_rev_h2}}</td></tr>
 <tr><td>Urea, {{urea}} t at €620/t</td><td class="n">–</td><td class="n">{{rural_rev_urea}}</td><td class="n">–</td></tr>
 <tr><td>Carbon black, {{carbon_sold}} t at €950/t</td><td class="n">{{port_rev_cb}}</td><td class="n">{{rural_rev_cb}}</td><td class="n">{{park_rev_cb}}</td></tr>
-<tr><td>Sludge gate fees, 10,000 t at €100/t</td><td class="n">1.0</td><td class="n">1.0</td><td class="n">1.0</td></tr>
 <tr><td>CO₂ to greenhouses at €20/t</td><td class="n">–</td><td class="n">–</td><td class="n">{{park_rev_co2}}</td></tr>
 <tr><td>Liquid fertiliser and other minor sales</td><td class="n">{{port_rev_minor}}</td><td class="n">{{rural_rev_minor}}</td><td class="n">{{park_rev_minor}}</td></tr>
 <tr><th>Total revenue</th><th class="n">{{port_R}}</th><th class="n">{{rural_R}}</th><th class="n">{{park_R}}</th></tr>
@@ -58,7 +57,6 @@
 <tr><td>Membranes, chemicals, plasma parts, laboratory</td><td class="n">{{port_cost_cons}}</td><td class="n">{{rural_cost_cons}}</td><td class="n">{{park_cost_cons}}</td></tr>
 <tr><td>CO₂ transport and storage at €125/t</td><td class="n">{{port_cost_ccs}}</td><td class="n">–</td><td class="n">–</td></tr>
 <tr><td>Solid digestate out as soil improver</td><td class="n">{{port_cost_dig}}</td><td class="n">{{rural_cost_dig}}</td><td class="n">{{park_cost_dig}}</td></tr>
-<tr><td>Off-site incineration of sludge solids</td><td class="n">{{port_cost_sludge}}</td><td class="n">{{rural_cost_sludge}}</td><td class="n">{{park_cost_sludge}}</td></tr>
 <tr><th>Total running costs</th><th class="n">{{port_C}}</th><th class="n">{{rural_C}}</th><th class="n">{{park_C}}</th></tr>
 <tr><th>Cash margin (EBITDA)</th><th class="n">{{port_ebitda}}</th><th class="n">{{rural_ebitda}}</th><th class="n">{{park_ebitda}}</th></tr>
 <tr><td>Capital charge: 8% return over 20 years</td><td class="n">{{port_capch}}</td><td class="n">{{rural_capch}}</td><td class="n">{{park_capch}}</td></tr>
@@ -109,7 +107,7 @@
 <ul style="padding-left:20px">
 <li><b>Starting point.</b> The module prices in the July 2026 blueprint, for a 200,000-tonne ERF. They are the author's estimates, not vendor quotes.</li>
 <li><b>Scaling.</b> Each module is scaled to {{feed}} t with its own exponent (digesters 0.75, upgrading 0.7, plasma 0.9). The code is open: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">economics.py</a>.</li>
-<li><b>Cross-check, digestion side.</b> Denmark's Korskro plant (Nature Energy, opened 2019) treats about 500,000–700,000 t a year. Its first phase cost about DKK 230 million (≈ €31 million) according to <a href="https://landbrugsavisen.dk/dronerne-floej-over-byggepladsen-verdens-stoerste-biogasanlaeg-holdt-rejsegilde-128346" rel="noopener">Landbrugsavisen</a>; the <a href="https://www.worldbiogasassociation.org/?p=4859" rel="noopener">World Biogas Association</a> estimates DKK 165 million for the plant and DKK 145 million for the extension. Our digesters plus gas upgrading come to {{cx_dig_upg}} for {{feed}} t, so they are in the same range or a little higher. An ERF also has membranes, buffer ponds and a separate sludge line, which Korskro does not.</li>
+<li><b>Cross-check, digestion side.</b> Denmark's Korskro plant (Nature Energy, opened 2019) treats about 500,000–700,000 t a year. Its first phase cost about DKK 230 million (≈ €31 million) according to <a href="https://landbrugsavisen.dk/dronerne-floej-over-byggepladsen-verdens-stoerste-biogasanlaeg-holdt-rejsegilde-128346" rel="noopener">Landbrugsavisen</a>; the <a href="https://www.worldbiogasassociation.org/?p=4859" rel="noopener">World Biogas Association</a> estimates DKK 165 million for the plant and DKK 145 million for the extension. Our digesters plus gas upgrading come to {{cx_dig_upg}} for {{feed}} t, so they are in the same range or a little higher. An ERF also has membranes and buffer ponds, which Korskro does not.</li>
 <li><b>No cross-check yet for the plasma torches.</b> No company publishes the price of a commercial plasma unit for biomethane, so the {{cx_plasma}} line for {{feed}} t is the weakest number in the model. It is the first quote to ask for.</li>
 </ul>
 </div>

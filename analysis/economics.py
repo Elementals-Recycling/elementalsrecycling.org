@@ -17,6 +17,7 @@ from ledger import FLANDERS, CASES, SITES, ledger, region, gas, CB_CARBON   # no
 REG = FLANDERS
 WACC, YEARS = 0.08, 20
 CRF = WACC / (1 - (1 + WACC) ** -YEARS)          # capital recovery factor, ~0.102
+SLUDGE_T = 0                                      # optional sludge line (10,000 t when installed); not in the standard ERF since Dec 2026
 CLEAN_FEED_T = 190_000                            # clean-line feedstock that a feedstock price applies to
 SOLID_DIGESTATE_T = 30_000                        # pressed solid fraction, ~28% dry matter
 
@@ -95,7 +96,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
     e, f = ECON[k], CASES[k]
     reg = REG if feed_t is None else region(REG, feed_t)
     T = reg["facility_t"]; x = T / 200_000
-    clean_t = T - 10_000                                   # sludge line stays 10,000 t
+    clean_t = T - SLUDGE_T
     L = ledger(reg, f, site)
     s = SITES[site]
     cx = capex_override if capex_override is not None else capex(site, k, L, T)[0]
@@ -108,7 +109,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         # cb_dur: price for the carbon sold into durable uses (concrete, asphalt, soil). Main case = carbon black price;
         # FILLER below is the cautious case where that half only fetches filler prices.
         "Carbon black": cb_sold * ((1 - f["cb_durable"]) * e["cb"] + f["cb_durable"] * e["cb_dur"]) / 1e6,
-        "Sludge gate fees (10,000 t)": 10_000 * e["sludge_fee"] / 1e6,
+        "Sludge gate fees": SLUDGE_T * e["sludge_fee"] / 1e6,
         "CO2 to greenhouses": co2_used * e["co2_sale"] / 1e6,
         "Liquid fertiliser and other minor sales": e["minor"] * x,
         "Feedstock gate fees": max(0, -feed_price) * clean_t / 1e6,
@@ -120,7 +121,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         "Membranes, chemicals, plasma consumables, lab": e["consumables"] * x ** 0.7,
         "CO2 transport and storage": co2_stored / 0.9 * e["co2_ts"] / 1e6 if s["co2"] == "storage" else 0,  # pay per tonne shipped
         "Solid digestate out as soil improver": -T * 0.15 * e["digestate"] / 1e6,
-        "Off-site incineration of sludge solids": e["sludge_out"],
+        "Off-site incineration of sludge solids": e["sludge_out"] * SLUDGE_T / 10_000,
         "Feedstock bought from farmers": max(0, feed_price) * clean_t / 1e6,
     }
     cred = {}

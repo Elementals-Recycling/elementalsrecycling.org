@@ -28,7 +28,7 @@ REG = LG.FLANDERS
 T = REG["facility_t"]
 C, LO, HI = (LG.CASES[k] for k in ("central", "low", "high"))
 N["feed"] = fmt(T, 1000); N["feed_k"] = f"{T//1000:,}"
-N["clean_feed"] = fmt(T - 10_000, 1000)
+N["clean_feed"] = fmt(T - EC.SLUDGE_T, 1000)
 N["manure_t"] = fmt(T * REG["feed"]["manure"], 1000)
 N["manure_pct"] = f"{REG['feed']['manure']*100:.0f}%"
 # nitrogen (Dec 2026): manure nitrogen through one facility and the network
@@ -158,7 +158,7 @@ for s in LG.SITES:
     N[f"{s}_cred"] = m(cred[s]["central"]["K"]); N[f"{s}_cred_profit"] = sgn(cred[s]["central"]["profit"])
     N[f"{s}_cred_pb"] = f"{cred[s]['central']['payback']:.0f}" if math.isfinite(cred[s]['central']['payback']) else "never"
     for item, v in c["revenue"].items():
-        key = {"Hydrogen": "rev_h2", "Urea": "rev_urea", "Carbon black": "rev_cb", "Sludge gate fees (10,000 t)": "rev_sludge",
+        key = {"Hydrogen": "rev_h2", "Urea": "rev_urea", "Carbon black": "rev_cb", "Sludge gate fees": "rev_sludge",
                "CO2 to greenhouses": "rev_co2", "Liquid fertiliser and other minor sales": "rev_minor"}.get(item)
         if key: N[f"{s}_{key}"] = m(v) if v else "–"
     for item, v in c["cost"].items():
@@ -221,7 +221,7 @@ N["dig_cost"] = m(T * 0.15 * 10 / 1e6)
 
 # gate fee
 g = {s: EC.economics(s, "central", feed_price=-15) for s in LG.SITES}
-N["gate15"] = m(15 * (T - 10_000) / 1e6)
+N["gate15"] = m(15 * (T - EC.SLUDGE_T) / 1e6)
 for s in LG.SITES:
     N[f"{s}_gate_profit"] = sgn(g[s]["profit"]); N[f"{s}_gate_pb"] = f"{g[s]['payback']:.1f}"
 gc = EC.economics("port", "central", feed_price=-15, credits=dict(bioccs=200, solid_c=0))
@@ -325,14 +325,14 @@ for T in SIZES:
             z.update(H2=round(Lx["h2_t"], 1), CB=round(Lx["c_t"] * 0.95), DUR=round(Lx["removal"]["Carbon black in durable uses"]),
                      STAFF=round(x["cost"]["Staff"], 3), CONS=round(x["cost"]["Membranes, chemicals, plasma consumables, lab"], 3),
                      DIG=round(x["cost"]["Solid digestate out as soil improver"], 3),
-                     MINOR=round(x["revenue"]["Liquid fertiliser and other minor sales"], 3), CLEAN=T - 10_000, km=round(x["haul_km"]))
+                     MINOR=round(x["revenue"]["Liquid fertiliser and other minor sales"], 3), CLEAN=T - EC.SLUDGE_T, km=round(x["haul_km"]))
     SZ.append(z)
 N["js_sizes"] = json.dumps(SZ, separators=(",", ":"))
 N["js_size_std"] = str(SIZES.index(LG.FLANDERS["facility_t"]))
 N["js_h2"] = f"{p['h2_t']:.1f}"; N["js_cb"] = f"{p['c_t']*0.95:.0f}"; N["js_dur"] = f"{p['removal']['Carbon black in durable uses']:.0f}"
 N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab']:.3f}"
 N["js_dig"] = f"{cp['cost']['Solid digestate out as soil improver']:.3f}"; N["js_minor"] = f"{cp['revenue']['Liquid fertiliser and other minor sales']:.3f}"
-N["js_clean"] = f"{T-10_000}"
+N["js_clean"] = f"{T-EC.SLUDGE_T}"
 N["js_ch4k"] = f"{p['ch4_t']/1000:.2f}"
 
 # ---------------------------------------------------------------- Dec 10: model questions
@@ -367,6 +367,10 @@ for _p in (50, 100):
 N["up_breakeven"] = f"€{-EC.economics('rural', 'central')['profit'] * 1e6 / float(N['urea'].replace(',', '')):.0f}"
 
 out = pathlib.Path(__file__).resolve().parent / "numbers.json"
+# absolute shortfalls for prose
+for _s in ("rural","park"):
+    _v=EC.economics(_s,"central")["profit"]
+    N[f"{_s}_loss_abs"]=f"{abs(_v):.1f}"
 out.write_text(json.dumps(N, indent=1, ensure_ascii=False, sort_keys=True))
 if __name__ == "__main__":
     for k in sorted(N): print(f"{k:24s} {N[k]}")
