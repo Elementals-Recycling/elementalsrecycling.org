@@ -67,6 +67,22 @@
 </div>
 </div></section>
 
+<section class="band" id="compare"><div class="wrap">
+<h2>How it compares</h2>
+<p style="margin-top:14px">Per tonne of methane, what each common use of biogas does with the carbon. Values at gas €80/MWh and hydrogen €5/kg; removal counts only carbon kept out of the air for a century or more.</p>
+<div class="scroll"><table style="margin-top:14px">
+<thead><tr><th>Option</th><th>What happens to the carbon</th><th>Value per t methane</th><th>Kept out of the air for good</th></tr></thead>
+<tbody>
+<tr><td><b>Burn for heat</b></td><td>All back into the air</td><td class="n">{{val_heat_b}}</td><td>None</td></tr>
+<tr><td><b>Combined heat and power</b></td><td>All back into the air</td><td class="n">{{val_chp_b}}</td><td>None</td></tr>
+<tr><td><b>Biomethane into the grid</b></td><td>Methane burned elsewhere; the biogas CO₂ is usually vented</td><td class="n">{{val_bm_b}}</td><td>None, or the biogas CO₂ if it is captured and stored</td></tr>
+<tr><td><b>Biomethane + capture of the flue gas (BECCS)</b></td><td>Burned, then the CO₂ is captured from the exhaust and stored underground</td><td class="n">Energy sales minus capture costs</td><td>Most of it, but only with a CO₂ pipeline or ship and capture on every burner</td></tr>
+<tr><td><b>Split (this blueprint)</b></td><td>Solid carbon kept; biogas CO₂ stored or bound in urea</td><td class="n">{{val_split_b}}</td><td>About {{gas_c_kept}} of all the carbon in the biogas at a port site</td></tr>
+<tr><td><b>Direct air capture (for scale)</b></td><td>CO₂ filtered from ambient air and stored</td><td class="n">Costs ~$670 per tonne of CO₂</td><td>All of it, at a high energy and money cost</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">Values per tonne of methane from <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/numbers.py" rel="noopener">analysis/numbers.py</a> (same assumptions as the table in the paper, Section 10). Direct air capture break-even: CDR.fyi/OPIS 2025, as on the <a href="/#cost">home page</a>.</p>
+</div></section>
+
 <section class="band tint" id="after"><div class="wrap">
 <h2>What to do after the split</h2>
 <ol style="margin-top:14px">
