@@ -7,7 +7,7 @@
 <section class="band"><div class="wrap two">
 <div>
 <h2>What one tonne of methane is worth</h2>
-<p style="margin-top:14px">Move the sliders to try your own prices. The defaults are December 2026 levels. Every bar is net of the main running cost it needs: electricity for the plasma split. Running the whole plant costs more; that is on the <a href="/economics">economics page</a>.</p>
+<p style="margin-top:14px">Move the sliders to try your own prices. The defaults are December 2026 levels. Every bar is net of the main running cost it needs: electricity for the plasma split. Running the whole ERF costs more; that is on the <a href="/economics">economics page</a>.</p>
 <div id="bars" style="margin-top:22px"></div>
 <p class="src" id="perfac" style="margin-top:14px"></p>
 </div>
@@ -42,8 +42,8 @@
 </div>
 <div class="honest"><h3>What the comparison depends on</h3><ul>
 <li><b>The carbon price is the swing factor.</b> At commodity N550 prices (about €950 per tonne) splitting wins clearly. If plasma carbon only sells as a low-grade filler, at around €400, it roughly ties with burning for heat and loses to biomethane. Proving carbon quality is therefore pilot priority number one.</li>
-<li>The plant needs a steady supply of electricity; with expensive power the margin shrinks.</li>
-<li>Splitting needs more equipment than a boiler. The plasma array is estimated at €6–9 million per facility.</li>
+<li>The ERF needs a steady supply of electricity; with expensive power the margin shrinks.</li>
+<li>Splitting needs more equipment than a boiler. The plasma array is estimated at €6–9 million per ERF.</li>
 <li><b>Manure biomethane can fetch much more.</b> Sold with its certificates into transport-fuel markets, manure biomethane averaged about €103/MWh in 2025 against €38 for plain gas, because transport rules reward the manure methane it avoids. At that premium, selling the gas beats splitting it. Try the "Manure gas into transport" preset.</li>
 <li>Removal credits for the solid carbon only count where the carbon stays solid and is never burned: asphalt, concrete or soil, about half of sales. Plastics count only as avoided, because most are incinerated in the end. No approved methodology exists yet, so they are left out of the default numbers.</li>
 <li>Combined heat and power can earn extra support in Flanders, which this simple comparison leaves out.</li>
@@ -55,7 +55,7 @@
 <h2>Inject or split?</h2>
 <p style="margin-top:14px">The hardest question: biomethane can also go into the gas grid, where it replaces fossil gas. If it is split instead, the grid burns fossil gas in its place, plus the methane that leaks on the way from the well. Counting that fossil gas once, per tonne of methane, splitting still comes out ahead in almost every case we tested.</p>
 <p>One thing flips it: whether the hydrogen replaces hydrogen made from fossil gas. If clean hydrogen would be made anyway (by electrolysis, or from natural hydrogen underground), injecting is slightly better while fossil gas is still in the grid. Once fossil gas has left the grid, splitting wins on the carbon alone. Denmark is on its way there: biogas covered more than 40% of its gas use in 2025 (<a href="https://www.doi.dk/en/havenergi/artikel/biogas-stod-for-over-40-pct-af-danmarks-gasforbrug-i-2025-men-potentialet-er-stoerre" rel="noopener">Energinet figures via Biogas Danmark</a>).</p>
-<p>The digesters, the nutrient recovery, the clean water and the capture of the biogas CO₂ are the same either way. That part of the plant is never a wrong bet.</p>
+<p>The digesters, the nutrient recovery, the clean water and the capture of the biogas CO₂ are the same either way. That part of the ERF is never a wrong bet.</p>
 </div>
 <div>
 <div class="scroll"><table style="margin-top:16px" class="stack">
@@ -92,7 +92,7 @@
 <ol style="margin-top:14px">
 <li><b>Green urea, wherever there is no hydrogen pipeline.</b> Fossil urea is made from fossil hydrogen, so green urea always replaces it. It is a dry solid that can be stored and trucked, and it binds most of the biogas CO₂ until it is spread. This is the default for rural sites, and the strongest case in fertiliser-importing regions.</li>
 <li><b>Hydrogen by pipeline to industry</b> at port and industrial sites, where refineries, ammonia plants and, in future, steelworks now use hydrogen made from fossil gas.</li>
-<li><b>Burn the hydrogen, keep the carbon,</b> where nobody buys it: to dry digestate for biochar, to heat the digesters, or to run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kg of hydrogen and the torches need about 12, so about 70% of the hydrogen can power the plant. That is not perpetual motion: the energy comes from the methane, and the plant gives up the energy of the carbon, which it keeps solid.</li>
+<li><b>Burn the hydrogen, keep the carbon,</b> where nobody buys it: to dry digestate for biochar, to heat the digesters, or to run the plasma torches through a fuel cell. A fuel cell returns about 16.7 kWh per kg of hydrogen and the torches need about 12, so about 70% of the hydrogen can power the ERF. That is not perpetual motion: the energy comes from the methane, and the ERF gives up the energy of the carbon, which it keeps solid.</li>
 </ol>
 </div></section>
 
@@ -108,7 +108,7 @@
 <li><b>Electrically heated reactor:</b> carbon granules. <a href="https://www.basf.com/" rel="noopener">BASF</a> has tested this at pilot scale.</li>
 <li><b>Molten metal or salt:</b> the gas bubbles through a hot liquid, and the carbon floats to the top. Still at research stage.</li>
 </ul>
-<p>Our model uses thermal plasma, because carbon black has the largest existing market. The design does not depend on one supplier: the plant needs a splitting unit, and the carbon it makes decides which buyers fit.</p>
+<p>Our model uses thermal plasma, because carbon black has the largest existing market. The design does not depend on one supplier: the ERF needs a splitting unit, and the carbon it makes decides which buyers fit.</p>
 </div>
 <div class="honest"><h3>What is not yet proven</h3><ul>
 <li>No plant splits biomethane at our scale yet; most work runs on natural gas.</li>
@@ -129,7 +129,7 @@
 <li>Electricity: Belgian day-ahead averaged €82.6/MWh in 2025 and €79–112/MWh per month in 2026 (<a href="https://www.electricitymaps.com/grid-in-review-2025/belgium" rel="noopener">Electricity Maps</a>; Elexys). Default €100/MWh.</li>
 <li>Hydrogen: conventional hydrogen from natural gas cost a little over €2/kg in 2025 with gas near €30–40/MWh; renewable hydrogen about €8/kg <a href="https://acer.europa.eu/monitoring/European-hydrogen-markets-2025" rel="noopener">(ACER)</a>. At €80 gas, fossil hydrogen costs roughly €4.5–5/kg. Default €5/kg.</li>
 <li>Carbon black: €950/t for N550 commodity grade, Q1 2026 (Elementals Recycling Blueprint).</li>
-<li>The calculator runs in this page; the facility model behind the other pages is in <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a>.</li>
+<li>The calculator runs in this page; the ERF model behind the other pages is in <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a>.</li>
 </ol>
 </div></section>
 
@@ -160,7 +160,7 @@ function draw(){
   ['Split + removal credits',split+2.75*0.95*0.5*cr,'b']];
  const mx=Math.max(...rows.map(r=>r[1]),1),best=rows.reduce((a,b)=>b[1]>a[1]?b:a);
  bars.innerHTML=rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:10px 0"><span style="font-weight:${r===best?700:400}">${r[0]}</span><span style="height:22px;border-radius:5px;background:${r[2]==='b'?'#1677e0':'#1f9d57'};width:${Math.max(0,r[1])/mx*100}%;opacity:${r===best?1:.75}"></span><span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:700">${eur(r[1])}</span></div>`).join('');
- pf.textContent=`Per standard facility with 11,400 t of methane a year: heat €${(rows[0][1]*11.39/1000).toFixed(1)}M, biomethane €${(rows[2][1]*11.39/1000).toFixed(1)}M, split €${(rows[3][1]*11.39/1000).toFixed(1)}M${cr?`, split with credits €${(rows[4][1]*11.39/1000).toFixed(1)}M`:''}. Values per tonne of methane; the split assumes full conversion and 12 kWh of electricity per kg of hydrogen.`;
+ pf.textContent=`Per standard ERF with 11,400 t of methane a year: heat €${(rows[0][1]*11.39/1000).toFixed(1)}M, biomethane €${(rows[2][1]*11.39/1000).toFixed(1)}M, split €${(rows[3][1]*11.39/1000).toFixed(1)}M${cr?`, split with credits €${(rows[4][1]*11.39/1000).toFixed(1)}M`:''}. Values per tonne of methane; the split assumes full conversion and 12 kWh of electricity per kg of hydrogen.`;
 }
 sl.addEventListener('input',draw);
 pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.p];for(const k in p)document.getElementById('s-'+k).value=p[k];draw()});

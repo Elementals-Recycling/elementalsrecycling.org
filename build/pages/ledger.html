@@ -1,32 +1,32 @@
-<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>The carbon ledger</h1><p>Every tonne in its own box: carbon removed from the air, fossil emissions avoided, and what the plant itself emits.</p></div></div></section>
+<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>The carbon ledger</h1><p>Every tonne in its own box: carbon removed from the air, fossil emissions avoided, and what the ERF itself emits.</p></div></div></section>
 
 <section class="band"><div class="wrap two">
 <div>
 <h2>Three boxes that are never mixed</h2>
 <p style="margin-top:14px">A climate claim only stands up if removal and avoided emissions are kept apart. Removal means carbon that plants took from the air is now stored for centuries. Avoided means a fossil emission that no longer happens because our product replaces a fossil one. Both are real, but only removal can ever back a removal credit, and a tonne may never be counted twice. At a port site, about {{gas_c_kept}} of all the carbon in the biogas, from its methane and its CO₂, ends up out of the air for good. An ordinary biogas plant keeps none of it.</p>
-<p>The plant also emits: it uses electricity, some methane escapes, and trucks bring in the waste. Those tonnes are subtracted before we state a net figure.</p>
+<p>The ERF also emits: it uses electricity, some methane escapes, and trucks bring in the waste. Those tonnes are subtracted before we state a net figure.</p>
 </div>
 <div class="facts" style="margin-top:0">
-<div class="fact g"><strong>{{port_rem_k}} t</strong><p>CO₂ permanently removed per year by a port-site facility: solid carbon in durable uses and biogenic CO₂ sent to storage.</p><small>Central case, range {{port_rem_rng}} t</small></div>
+<div class="fact g"><strong>{{port_rem_k}} t</strong><p>CO₂ permanently removed per year by a port-site ERF: solid carbon in durable uses and biogenic CO₂ sent to storage.</p><small>Central case, range {{port_rem_rng}} t</small></div>
 <div class="fact b"><strong>{{port_avo_k}} t</strong><p>CO₂e of fossil emissions avoided: hydrogen replacing grey hydrogen, carbon black replacing oil-based black, manure methane kept out of the air.</p><small>Central case, range {{port_avo_rng}} t</small></div>
-<div class="fact"><strong>{{port_emi_k}} t</strong><p>CO₂e emitted by the plant itself, mostly from grid electricity. With renewable power this falls to about {{ren_emi}} t.</p><small>Central case, range {{port_emi_rng}} t</small></div>
+<div class="fact"><strong>{{port_emi_k}} t</strong><p>CO₂e emitted by the ERF itself, mostly from grid electricity. With renewable power this falls to about {{ren_emi}} t.</p><small>Central case, range {{port_emi_rng}} t</small></div>
 </div>
 </div></section>
 
 <section class="band tint"><div class="wrap">
-<h2>One facility, line by line</h2>
-<p style="margin-top:14px;color:var(--soft)">A port facility that sends its hydrogen into a pipeline and its CO₂ to geological storage. {{feed}} t of wet waste a year, giving about {{ch4}} t of methane; tonnes of CO₂-equivalent a year (GWP100, IPCC AR5).</p>
+<h2>One ERF, line by line</h2>
+<p style="margin-top:14px;color:var(--soft)">A port ERF that sends its hydrogen into a pipeline and its CO₂ to geological storage. {{feed}} t of wet waste a year, giving about {{ch4}} t of methane; tonnes of CO₂-equivalent a year (GWP100, IPCC AR5).</p>
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Line</th><th>How it is worked out</th><th class="n">Central</th><th class="n">Range</th></tr></thead>
 <tbody>
 <tr><th colspan="4">Removal</th></tr>
-<tr><td>Solid carbon in durable uses</td><td>{{carbon}} t carbon, 5% lost in the plant's own filters, half sold into concrete, asphalt and soil (soil has no certification method yet; plastics count as avoided, because most are incinerated)</td><td class="n">{{cb_dur}}</td><td class="n">{{cb_dur_rng}}</td></tr>
+<tr><td>Solid carbon in durable uses</td><td>{{carbon}} t carbon, 5% lost in the ERF's own filters, half sold into concrete, asphalt and soil (soil has no certification method yet; plastics count as avoided, because most are incinerated)</td><td class="n">{{cb_dur}}</td><td class="n">{{cb_dur_rng}}</td></tr>
 <tr><td>Biogenic CO₂ to storage</td><td>{{co2}} t CO₂ separated from the biogas, 90% stored after capture and shipping losses</td><td class="n">{{ccs}}</td><td class="n">{{ccs_rng}}</td></tr>
 <tr><th colspan="4">Avoided</th></tr>
 <tr><td>Hydrogen into the pipeline</td><td>{{h2}} t hydrogen replacing hydrogen made from natural gas at 11 kg CO₂e per kg</td><td class="n">{{av_h2}}</td><td class="n">{{av_h2_rng}}</td></tr>
 <tr><td>Carbon black for tyres and rubber</td><td>The other half of the sold carbon, replacing furnace black: 3.3 t CO₂ per tonne to make it, plus the fossil CO₂ it would release when burned (44% of end-of-life tyres are burned, ETRMA)</td><td class="n">{{av_cb}}</td><td class="n">{{av_cb_rng}}</td></tr>
 <tr><td>Manure methane</td><td>{{manure_t}} t manure going straight into sealed digesters instead of open storage, 1.4 kg methane per tonne</td><td class="n">{{av_ch4}}</td><td class="n">{{av_ch4_rng}}</td></tr>
-<tr><th colspan="4">Emitted by the plant</th></tr>
+<tr><th colspan="4">Emitted by the ERF</th></tr>
 <tr><td>Electricity</td><td>{{port_gwh}} GWh (plasma torches {{plasma_gwh}}, hydrogen compression {{compress_gwh}}, CO₂ conditioning {{co2cond_gwh}}, other plant loads {{other_gwh}}, heat pump {{heatpump_gwh}}) at 150 g CO₂ per kWh</td><td class="n">−{{em_el}}</td><td class="n">{{em_el_rng}}</td></tr>
 <tr><td>Methane losses</td><td>1% of the methane escaping from digesters, gas cleaning and storage</td><td class="n">−{{em_ch4}}</td><td class="n">{{em_ch4_rng}}</td></tr>
 <tr><td>Trucking</td><td>{{feed}} t hauled an average of 25 km</td><td class="n">−{{em_truck}}</td><td class="n">{{em_truck_rng}}</td></tr>
@@ -51,10 +51,10 @@
 <div>
 <h2>Flanders as a whole</h2>
 <div class="facts" style="margin-top:14px">
-<div class="fact b"><strong>~{{fl_net}} Mt</strong><p>CO₂e net per year from {{facilities}} facilities of {{feed}} t, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small>Range {{fl_net_rng}} Mt</small></div>
+<div class="fact b"><strong>~{{fl_net}} Mt</strong><p>CO₂e net per year from {{facilities}} ERFs of {{feed}} t, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small>Range {{fl_net_rng}} Mt</small></div>
 <div class="fact g"><strong>{{fl_share_round}}</strong><p>of the 66.4 Mt the Flemish Region emitted in 2024 ({{fl_share}}). About {{fl_rem}} Mt of it is permanent removal.</p><small>Range {{fl_share_rng}}</small></div>
 </div>
-<p style="margin-top:18px">Earlier versions of the blueprint claimed about 90,000 t per facility and 3.8 Mt for Flanders. That figure was never derived step by step, it counted urea as carbon storage, it used a biochar tonnage four times too high (biochar has since left the base design), and it did not subtract the plant's own emissions. We have withdrawn it.</p>
+<p style="margin-top:18px">Earlier versions of the blueprint claimed about 90,000 t per ERF and 3.8 Mt for Flanders. That figure was never derived step by step, it counted urea as carbon storage, it used a biochar tonnage four times too high (biochar has since left the base design), and it did not subtract the ERF's own emissions. We have withdrawn it.</p>
 </div>
 </div></section>
 

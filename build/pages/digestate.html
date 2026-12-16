@@ -2,7 +2,7 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <section class="band"><div class="wrap two">
 <div>
 <h2>What is left after digestion</h2>
-<p style="margin-top:14px">After 30 to 40 days in the digesters, a screw press or decanter splits the digestate. The liquid fraction goes to membrane filtration and becomes liquid fertiliser and clean water. The solid fraction is about 15% of the mass: some {{solids_t}} tonnes a year in a {{feed}}-tonne facility, still about 70% water, rich in organic matter and phosphorus.</p>
+<p style="margin-top:14px">After 30 to 40 days in the digesters, a screw press or decanter splits the digestate. The liquid fraction goes to membrane filtration and becomes liquid fertiliser and clean water. The solid fraction is about 15% of the mass: some {{solids_t}} tonnes a year in a {{feed}}-tonne ERF, still about 70% water, rich in organic matter and phosphorus.</p>
 <p>Flanders already has more manure phosphorus than its fields may take, so these solids cannot simply go back onto local land. They have to leave the region in a useful form, or the phosphorus has to be taken out.</p>
 <h3 style="margin-top:22px">The base design: soil improver for export</h3>
 <p style="margin-top:8px">The solids are hygienised and composted, then sold or given to regions that are short of organic matter. Flemish manure processors already treat and export separated manure solids, so the route and the rules exist. The economics count it as a cost of about €10 per tonne (range €0 to €25), roughly €{{dig_cost}} million a year.</p>
@@ -24,7 +24,7 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <tbody>
 <tr><td><b>Soil improver for export</b></td><td>Hygienised, composted solids go to arable regions short of organic matter.</td><td>Not counted: most of it returns to the air as CO₂ within years.</td><td>Base design</td></tr>
 <tr><td><b>Phosphorus recovery</b></td><td>Acid extraction or ash treatment pulls the phosphorus out as a mineral fertiliser, so it can be sold anywhere. Phosphate rock is on the EU list of critical raw materials.</td><td>Not a carbon route.</td><td>Option, to be worked out with the nutrient step</td></tr>
-<tr><td><b>Hydrothermal carbonisation</b></td><td>Cooks the wet solids under pressure at about 200 °C. No drying needed, so it fits a plant without spare heat.</td><td>The char is less stable than biochar; not counted as removal.</td><td>Option</td></tr>
+<tr><td><b>Hydrothermal carbonisation</b></td><td>Cooks the wet solids under pressure at about 200 °C. No drying needed, so it fits an ERF without spare heat.</td><td>The char is less stable than biochar; not counted as removal.</td><td>Option</td></tr>
 <tr><td><b>Pyrolysis to biochar</b></td><td>Dries the solids and heats them without oxygen. Biochar holds water and nutrients in soil.</td><td>Removal: about {{bc_removal}} t CO₂ a year, certifiable under the EU framework.</td><td>Optional add-on where it pays</td></tr>
 </tbody></table></div>
 </div></section>
@@ -32,9 +32,9 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <section class="band"><div class="wrap two">
 <div>
 <h2>Why biochar left the base design</h2>
-<p style="margin-top:14px">Biochar was in the first blueprint. In December 2026 we took it out of the base design, because it adds a whole second process for a modest gain. The numbers below are for a {{feed}}-tonne facility.</p>
+<p style="margin-top:14px">Biochar was in the first blueprint. In December 2026 we took it out of the base design, because it adds a whole second process for a modest gain. The numbers below are for a {{feed}}-tonne ERF.</p>
 <ol class="steps">
-<li><b>Drying eats the heat</b>Pressed solids are about 70% water. Drying them to 90% dry matter takes about {{bc_drying}} GWh of heat a year, more than twice what the digesters need. The plant would need an extra {{bc_gap}} GWh of heat from a heat pump or fuel.</li>
+<li><b>Drying eats the heat</b>Pressed solids are about 70% water. Drying them to 90% dry matter takes about {{bc_drying}} GWh of heat a year, more than twice what the digesters need. The ERF would need an extra {{bc_gap}} GWh of heat from a heat pump or fuel.</li>
 <li><b>Modest money</b>About {{bc_t}} t of biochar at €300 a tonne is €{{bc_sales}} million a year. Removal credits at the August 2026 market level of about €135 a tonne add some €{{bc_credits}} million.</li>
 <li><b>Real cost</b>A pyrolysis unit and belt dryer of about €{{bc_capex}} million, the extra heat, maintenance and staff. In the central case the add-on earns about €{{bc_net}} million a year after paying back its capital ({{bc_net_rng}} million): worth considering at a large site with good credit prices, but not worth the complexity at the start.</li>
 </ol>
@@ -49,7 +49,7 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <tr><td>Recovered plasma heat</td><td class="n">{{heat_fav_pl}}</td><td class="n">{{heat_cen_pl}}</td><td class="n">{{heat_tough_pl}}</td></tr>
 <tr><th>Balance over the year</th><th class="n">{{heat_fav_bal}}</th><th class="n">{{heat_cen_bal}}</th><th class="n">{{heat_tough_bal}}</th></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:8px">{{feed}}-tonne facility. Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55 °C). Plasma heat = 60% of the electricity not stored in the products. Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a>.</p>
+<p class="src" style="margin-top:8px">{{feed}}-tonne ERF. Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55 °C). Plasma heat = 60% of the electricity not stored in the products. Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a>.</p>
 <p style="margin-top:14px">Since the corrected biogas yield (about {{biogas_per_t}} m³ per tonne instead of 100), the torches make less heat per tonne of feed. In the central case they cover about {{heat_cover}} of the digester heat. A heat pump on the torch cooling water closes the rest with about {{heatpump_gwh}} GWh of electricity a year, already in the ledger and the costs. The tough case shows why the digesters should stay mesophilic (37 °C).</p>
 <p>With pyrolysis added, the heat gap would grow to about {{bc_gap}} GWh, which is why the first blueprint's claim that waste heat removes all drying energy was withdrawn.</p>
 </div>
