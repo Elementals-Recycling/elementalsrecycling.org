@@ -159,7 +159,7 @@ for s in LG.SITES:
     N[f"{s}_cred_pb"] = f"{cred[s]['central']['payback']:.0f}" if math.isfinite(cred[s]['central']['payback']) else "never"
     for item, v in c["revenue"].items():
         key = {"Hydrogen": "rev_h2", "Urea": "rev_urea", "Carbon black": "rev_cb", "Sludge gate fees (10,000 t)": "rev_sludge",
-               "CO2 to greenhouses": "rev_co2", "K-struvite, liquid fertiliser, aggregate": "rev_minor"}.get(item)
+               "CO2 to greenhouses": "rev_co2", "Liquid fertiliser and other minor sales": "rev_minor"}.get(item)
         if key: N[f"{s}_{key}"] = m(v) if v else "–"
     for item, v in c["cost"].items():
         key = ("cost_el" if item.startswith("Electricity") else {"Staff": "cost_staff", "Maintenance, insurance, overheads": "cost_maint",
@@ -325,13 +325,13 @@ for T in SIZES:
             z.update(H2=round(Lx["h2_t"], 1), CB=round(Lx["c_t"] * 0.95), DUR=round(Lx["removal"]["Carbon black in durable uses"]),
                      STAFF=round(x["cost"]["Staff"], 3), CONS=round(x["cost"]["Membranes, chemicals, plasma consumables, lab"], 3),
                      DIG=round(x["cost"]["Solid digestate out as soil improver"], 3),
-                     MINOR=round(x["revenue"]["K-struvite, liquid fertiliser, aggregate"], 3), CLEAN=T - 10_000, km=round(x["haul_km"]))
+                     MINOR=round(x["revenue"]["Liquid fertiliser and other minor sales"], 3), CLEAN=T - 10_000, km=round(x["haul_km"]))
     SZ.append(z)
 N["js_sizes"] = json.dumps(SZ, separators=(",", ":"))
 N["js_size_std"] = str(SIZES.index(LG.FLANDERS["facility_t"]))
 N["js_h2"] = f"{p['h2_t']:.1f}"; N["js_cb"] = f"{p['c_t']*0.95:.0f}"; N["js_dur"] = f"{p['removal']['Carbon black in durable uses']:.0f}"
 N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab']:.3f}"
-N["js_dig"] = f"{cp['cost']['Solid digestate out as soil improver']:.3f}"; N["js_minor"] = f"{cp['revenue']['K-struvite, liquid fertiliser, aggregate']:.3f}"
+N["js_dig"] = f"{cp['cost']['Solid digestate out as soil improver']:.3f}"; N["js_minor"] = f"{cp['revenue']['Liquid fertiliser and other minor sales']:.3f}"
 N["js_clean"] = f"{T-10_000}"
 N["js_ch4k"] = f"{p['ch4_t']/1000:.2f}"
 

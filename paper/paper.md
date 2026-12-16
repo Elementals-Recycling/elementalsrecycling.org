@@ -36,14 +36,14 @@ Nothing here is a new invention. What the blueprint adds is the combination, dig
 
 Flanders is the first region worked out. It has a large manure nitrogen surplus, a dense gas and hydrogen network, a port with CO₂ storage plans and industrial hydrogen users, and an estimated 8.44 million tonnes of organic waste a year, a figure checked from below in Section 8. Section 2 describes the ERF, Sections 3–6 the processes, Section 7 the capital costs, Section 8 the carbon ledger and the comparison with injecting biomethane, Section 10 the economics, and Section 12 the phased rollout. Every number in this paper is produced by code that anyone can read and run.
 
-## 2. The Elementals Recycling Facility (ERF) Architecture
+## 2. Inside an ERF
 
-The ERF is a new class of centralized industrial infrastructure, operating as a large-scale Public-Private Partnership. Designed to operate dynamically alongside a renewable microgrid, the ERF is supported by a behind-the-meter Battery Energy Storage System (BESS) to maintain continuous operations on clean energy.
+The ERF is a large biogas and processing plant for organic waste. It runs on grid electricity, bought where possible under a contract for new wind or solar power (Section 10, Power Supply); a battery in the civil-works budget smooths short dips and price peaks but does not make the ERF independent of the grid. Who owns and finances an ERF, private investors, public bodies or both, is still open.
 
-To maintain regulatory compliance under VLAREMA—and critically, to avoid legally reclassifying clean agricultural feedstocks as toxic municipal waste—incoming waste streams are processed in structurally isolated, hydraulically independent containment zones using a modular four-digester configuration:
+Sewage sludge must not mix with farm feedstock: under VLAREMA, mixing would turn the whole digestate into waste that farmers can no longer use. The ERF therefore runs two separate lines, each with its own digesters:
 
-- **The Clean Line ({{clean_feed}} tonnes per year):** This track utilizes several large, modular digesters to process safe, non-toxic organics—including agricultural manure, crop residues, source-separated household organics, and homogeneous agro-industrial byproducts (e.g., spoiled harvest batches, vegetable processing rejects). The multi-digester setup provides critical operational redundancy; if one unit is taken offline for maintenance, the others maintain continuous biomethane production for the plasma torches.
-- **The Toxic Line (10,000 tonnes per year):** This track utilizes one smaller, physically isolated digester dedicated exclusively to concentrated municipal sewage sludge. To overcome the poor Carbon-to-Nitrogen ratio of pure sludge and prevent ammonia toxicity, the sludge is co-fed with low-grade structural greens (e.g., roadside grass clippings). The 10,000-tonne annual capacity reflects this combined biological ratio. If this digester requires maintenance, sludge tanker fleets are dynamically rerouted to the nearest active ERF in the regional network.
+- **The clean line ({{clean_feed}} tonnes a year):** several modular digesters take manure, crop residues, source-separated household organics and clean food-industry residues (for example rejected harvest batches and vegetable-processing waste). With several digesters, one can be taken offline for maintenance while the others keep the gas flowing.
+- **The sludge line (10,000 tonnes a year):** one smaller, physically separate digester takes municipal sewage sludge, co-fed with roadside grass to balance its carbon-to-nitrogen ratio and avoid ammonia inhibition; the 10,000 tonnes include the grass. While this digester is down for maintenance, the sludge goes to another treatment plant. Section 4 describes this line.
 
 <div class="flow">
 <p class="flow-title">ERF Process &amp; Mass Flow Diagram</p>
@@ -53,34 +53,34 @@ To maintain regulatory compliance under VLAREMA—and critically, to avoid legal
 <tr><td>↓</td><td>↓</td></tr>
 <tr><td>Biogas Upgrading Train</td><td>Mechanical Separation</td></tr>
 <tr><td>↓</td><td>↓</td></tr>
-<tr><td>Plasma Electrolysis</td><td>Solid &amp; Liquid Fractions</td></tr>
+<tr><td>Plasma Splitting</td><td>Solid &amp; Liquid Fractions</td></tr>
 <tr><td>↓</td><td>↓</td></tr>
 <tr><td>Hydrogen Offtake: Pipeline, Ammonia or Urea (with biogenic CO₂)</td><td>Composting &amp; Filtration</td></tr>
 <tr><td>↓</td><td>↓</td></tr>
-<tr><td><b>Hydrogen or Green Urea, Carbon Black &amp; Biogenic CO₂</b></td><td><b>Soil Improver, K-Struvite &amp; Clean Water</b></td></tr>
+<tr><td><b>Hydrogen or Green Urea, Carbon Black &amp; Biogenic CO₂</b></td><td><b>Soil Improver, Liquid Fertiliser &amp; Clean Water</b></td></tr>
 </table>
 </div>
 
-Raw Organic Waste Input flows into Anaerobic Digestion, which splits into two streams. The first is raw Biogas, which must pass through the Biogas Upgrading Train. This separates a concentrated stream of biogenic CO₂ from pure Biomethane. The biomethane flows to Plasma Electrolysis, producing Carbon Black and hydrogen. The hydrogen is sold into a pipeline or converted into ammonia or green urea, depending on the site (Section 6); the CO₂ goes to urea synthesis, permanent storage or other uses. The second stream is Wet Digestate, which flows to Mechanical Separation and then to composting and membrane filtration, producing a soil improver, liquid fertilizer, K-Struvite, and Clean Water.
+Organic waste goes into the digesters, which give two streams. The biogas is cleaned and upgraded, which separates nearly pure biogenic CO₂ from the biomethane. The biomethane is split by plasma into carbon black and hydrogen. The hydrogen is sold into a pipeline or made into urea, depending on the site (Section 6); the CO₂ goes into urea, to permanent storage or to other uses. The wet digestate is separated mechanically: the solids are composted into a soil improver, and the liquid is filtered into liquid fertiliser and clean water.
 
 ### Mechanical Separation and the Nutrient Split
 
-Following a 30 to 40 day retention time, the digestate from The Clean Line undergo mechanical separation via screw press or centrifuge. This yields two distinct fractions engineered for specific nutrient recovery pathways:
+After 30 to 40 days in the digesters, the clean line's digestate is separated by a screw press or centrifuge into two fractions:
 
 - **The Solid Fraction (approx. 15 to 20% by mass):** About {{solids_t}} tonnes a year at roughly 28% dry matter, rich in organic matter and structural phosphorus. Because Flanders has a phosphorus surplus, it is hygienised and composted into a soil improver for export to regions short of organic matter. Phosphorus recovery and hydrothermal carbonisation are options; pyrolysis to biochar (about {{bc_t}} tonnes a year) is an optional add-on, no longer part of the base design (December 2026; see Section 3 and Section 10).
-- **The Liquid Fraction (approx. 80 to 85% by mass):** High in soluble ammonium and potassium, this is routed to the Ultrafiltration (UF) and Reverse Osmosis (RO) lines for concentration into potent liquid fertilizer.
+- **The liquid fraction (about 80 to 85% by mass):** rich in dissolved ammonium and potassium. It goes through ultrafiltration (UF) and reverse osmosis (RO), which concentrate it into liquid fertiliser.
 
-Both The Clean Line and The Toxic Line capture and pool their biomethane into a centralized chemical upgrading process, but their solid and liquid digestates remain permanently separated.
+The biomethane from both lines is pooled for upgrading and splitting, but their digestates stay separate at all times.
 
 ## 3. Plasma Methane Splitting and the Heat Balance
 
 ### Pre-Conditioning: The Biogas Upgrading Train
 
-Raw biogas emerging from the anaerobic digesters is saturated with moisture and laced with trace contaminants—like hydrogen sulfide (H₂S) and siloxanes. If fed directly into the plasma array, these impurities would corrode internal components, destabilize the plasma arc, and scale the machinery with glass-like silica.
+Raw biogas is wet and carries hydrogen sulphide (H₂S) and siloxanes. Fed straight into the plasma unit, these would corrode parts, upset the arc and leave silica deposits.
 
-To bridge the gap between biological digestion and thermochemical upgrading, the ERF utilizes a dedicated Biogas Upgrading Train. The gas is first chilled to condense and remove moisture, then passed through a biological trickling filter for desulfurization. Crucially, to strip out volatile organic compounds (VOCs) and siloxanes, the gas is pushed through a deep-bed adsorption filter utilizing the ERF's own internally generated carbon black. If the pilot shows that plasma carbon black performs well enough here, this could reduce the cost of buying activated carbon; if not, activated carbon is used.
+The gas is therefore cleaned first. It is chilled to remove water, then passed through a biological trickling filter that removes sulphur. Volatile organic compounds and siloxanes are taken out in an adsorption filter. That filter could use the ERF's own carbon black and save buying activated carbon, but only if the pilot shows it works well enough; otherwise activated carbon is used (Section 4).
 
-Finally, the clean gas passes through a membrane separation unit, stripping out the CO₂ (which is diverted to the urea synthesis loop) and yielding 98-99% pure biomethane—perfectly primed for the plasma torches.
+Finally, a membrane unit separates the CO₂ (for urea, storage or other uses) from the biomethane, which leaves at 98–99% purity for splitting.
 
 The step that turns a biogas plant into a carbon sink is methane pyrolysis. The reference design uses modular plasma torches; HiiROC calls its version Thermal Plasma Electrolysis, and other suppliers use microwave plasma, catalysts or electrically heated reactors (Section 1). The ERF needs a splitting unit, not a particular brand.
 
@@ -90,7 +90,7 @@ Running on electricity, the torches split the methane into hydrogen gas and soli
 
 <p class="equation">CH₄ → C(s) + 2H₂</p>
 
-Crucially, no carbon dioxide is produced in this split. The extracted hydrogen flows forward into an adjacent synthesis loop, while the nanostructured carbon black functions as the primary operational currency for the ERF's internal filtration requirements, soil remediation, and advanced material exports.
+No CO₂ is formed in the split. The hydrogen goes on to a pipeline or the urea section; the carbon black is sold, apart from a small part used in the ERF's own filters.
 
 By mass, this reaction splits methane into approximately 75% carbon and 25% hydrogen: about {{carbon}} tonnes of carbon a year and {{h2}} tonnes of green hydrogen from the ERF's {{ch4}} tonnes of methane. Carbon black is not pure carbon; we assume 97% carbon (IPCC default), so the carbon makes about {{cb_made}} tonnes of carbon black. About 5% is used in the ERF's own filters, leaving about {{carbon_sold}} tonnes to sell. The carbon ledger always counts tonnes of carbon (converted to CO₂ at 44/12); prices always apply to tonnes of carbon black.
 
@@ -137,13 +137,13 @@ Filter carbon loaded with metals and organic pollutants can be regenerated a lim
 
 ## 5. Closing the Loops: Strict Regulatory Alignment
 
-Once the waste streams are stripped of toxins, the ERF concentrates the materials into a set of bio-based products. These products are rigorously engineered to exceed the strict European RENURE criteria, achieving a mineral-to-total nitrogen ratio of over 90%, legally permitting farmers to substitute synthetic inputs with these biobased options:
+The ERF turns the waste into a set of bio-based products. The liquid nitrogen concentrate is designed to meet the European RENURE criteria (at least 90% of its nitrogen in mineral form), which would let farmers use it in place of synthetic fertiliser above the limit for manure; whether it does must be shown in the pilot.
 
-- **Green Urea:** The green hydrogen from the plasma torches is combined with atmospheric nitrogen to create ammonia. This is instantly reacted with the biogenic CO₂ from the digesters to synthesize granular green urea, displacing fossil-derived fertilizers. Urea is one of three offtake options for the hydrogen (Section 6) and is best suited to rural sites without a hydrogen pipeline.
-- **Carbon Black:** Solid nanostructured carbon captured from plasma electrolysis, sold at commodity grade with a future upgrade pathway to battery-grade conductive carbon.
+- **Green urea:** hydrogen from the plasma unit and nitrogen from the air make ammonia, which reacts with the biogas CO₂ to form granular urea that replaces fossil urea. Urea is one of three uses for the hydrogen (Section 6) and suits rural sites without a hydrogen pipeline.
+- **Carbon black:** the solid carbon from the split, to be sold as a commodity grade for tyres, rubber, concrete and asphalt if Phase 1 confirms its quality. Higher-value grades, such as conductive carbon for batteries, are a possible later step, not part of the plan.
 - **Soil Improver:** The hygienised, composted solid fraction of the clean-line digestate, exported to regions short of organic matter. Its carbon is not counted as removal, because most of it returns to the air within years. Optionally, crushed basalt rock dust can be supplied with it, or spread separately, for Enhanced Rock Weathering; the basalt also supplies magnesium and calcium and buffers soil acidity. Rock weathering is not part of the base design or the carbon ledger until field measurements show how much CO₂ is actually removed. (The first edition proposed charged biochar here; biochar is now an optional add-on, see Section 10.)
 - **K-Struvite (option):** Only where the ERF treats sludge ash itself (Section 4): the clean acid solution is treated with magnesium to precipitate phosphorus and potassium as slow-release K-Struvite.
-- **Concentrated Liquid Fertilizer:** Soluble ammonium nitrogen and potassium are recovered from the liquid digestate fractions via Ultrafiltration (UF) and Reverse Osmosis (RO).
+- **Concentrated liquid fertiliser:** dissolved ammonium nitrogen and potassium, recovered from the liquid digestate by ultrafiltration (UF) and reverse osmosis (RO).
 - **Vitrified Aggregate (option):** Exhausted filter carbon treated above 1,200 °C; sold as construction aggregate only if independent leaching tests meet the VLAREMA limits (Section 4). The economics do not count on it.
 
 ### Manure Nitrogen: Out of the Surplus
@@ -152,30 +152,30 @@ A standard ERF takes about {{manure_t}} t of manure carrying roughly {{manure_n}
 
 ### The Clean Water Loop
 
-The Reverse Osmosis step yields pure permeate water. A portion is re-channeled internally to maintain digester hydration balances, while the remainder is stored in large regional buffer ponds covered by floating solar arrays to block evaporative loss. These ponds form a regional water buffer for nearby farms in dry summers. Flanders needs one: together with Brussels it ranks fourth lowest of all OECD regions in water available per inhabitant, below Spain and Portugal, and in recent dry summers farmers in West Flanders, East Flanders and Antwerp were barred from pumping from rivers and ditches. One standard ERF can release about {{water_m3}} m³ of clean water a year, enough to irrigate roughly {{water_ha}} hectares in a dry summer. A network of {{facilities}} ERFs would hold about {{fl_water}} million m³ a year spread over the farming regions, enough for {{fl_water_ha}} hectares: a real regional resource in a drought, though not enough to secure water for all of Flemish agriculture.
+Reverse osmosis also yields clean water (the permeate). Part of it goes back to the digesters to dilute the feed; the rest is stored in buffer ponds, which can be covered with floating solar panels to cut evaporation. These ponds form a regional water buffer for nearby farms in dry summers. Flanders needs one: together with Brussels it ranks fourth lowest of all OECD regions in water available per inhabitant, below Spain and Portugal, and in recent dry summers farmers in West Flanders, East Flanders and Antwerp were barred from pumping from rivers and ditches. One standard ERF can release about {{water_m3}} m³ of clean water a year, enough to irrigate roughly {{water_ha}} hectares in a dry summer. A network of {{facilities}} ERFs would hold about {{fl_water}} million m³ a year spread over the farming regions, enough for {{fl_water_ha}} hectares: a real regional resource in a drought, though not enough to secure water for all of Flemish agriculture.
 
-Furthermore, the floating solar panels benefit from the cooling effect of the water beneath them, operating at a higher electrical efficiency. Meanwhile, any residual suspended solids slowly precipitate to the bottom of the pond, where they are periodically recovered as an additional nutrient fraction.
+Floating panels run somewhat cooler than panels on land. Solids that settle in the ponds are removed from time to time and returned to the nutrient stream.
 
-## 6. The Biogenic Carbon Reality and Adaptive Deployment
+## 6. Where the Carbon Goes, and a Pathway per Site
 
-The architecture of the ERF is designed to keep as much biogenic carbon as possible out of the atmosphere. The methane carbon is turned into solid carbon black via plasma electrolysis, which stays stored where it goes into durable uses. Biogenic CO₂ is stored permanently only where it reaches geological storage. CO₂ bound in green urea is not stored: it is released within weeks of field application, so urea's climate gain is the fossil urea it replaces (Section 8).
+The architecture of the ERF is designed to keep as much biogenic carbon as possible out of the atmosphere. The methane carbon is turned into solid carbon black via plasma splitting, which stays stored where it goes into durable uses. Biogenic CO₂ is stored permanently only where it reaches geological storage. CO₂ bound in green urea is not stored: it is released within weeks of field application, so urea's climate gain is the fossil urea it replaces (Section 8).
 
-The pure CO₂ stream isolated via the membrane separation unit in the biogas upgrading train is highly concentrated and easily captured. With a realistic biogas composition of 55 percent methane and 45 percent CO₂, the stoichiometry of the ERF remains highly efficient. The plasma torches produce two molecules of hydrogen for every molecule of methane split. Synthesizing solid urea requires three molecules of hydrogen per molecule of CO₂.
+The CO₂ separated in gas upgrading is nearly pure, so it is cheap to capture. Biogas is about 55% methane and 45% CO₂. Splitting gives two molecules of hydrogen per molecule of methane; making urea takes three molecules of hydrogen per molecule of CO₂.
 
-Operating strictly on the hydrogen generated internally by the plasma torches, the ERF can successfully convert approximately 81.5 percent of the biogenic biogas CO₂ directly into premium green urea. The remaining unreacted CO₂—representing roughly 8.3 percent of the total biogas volume—is highly concentrated and easily diverted to the permanent BioCCS pathway or local commercial displacement networks, ensuring zero feedstock waste and near-total atomic efficiency.
+With only its own hydrogen, a urea site can therefore bind about 81.5% of the biogas CO₂ in urea. The rest, about 8.3% of the biogas by volume, can go to geological storage or to other users.
 
-Rather than forcing a rigid deployment model, the ERF customizes its carbon and thermal utilization based on local geography through six distinct operational pathways:
+Besides urea and storage, the CO₂ can go several ways, depending on the site:
 
-1. **Urea Maximization:** Converting the full CO₂ stream into urea requires additional hydrogen production via a high-efficiency electrolyzer. This is only viable if electricity costs are low and electrolyzer efficiency is high.
-2. **Commercial Displacement:** In urban industrial zones, the pure CO₂ is liquefied and sold to the beverage industry, displacing fossil fuel byproducts.
-3. **Agricultural Symbiosis:** In rural hubs, the ERF pumps pure CO₂ and low-grade thermal energy directly into commercial greenhouses, accelerating plant growth and eliminating the need for natural gas heaters.
-4. **Permanent Geological Storage:** ERFs zoned within deep water port authorities simply tap into emerging offshore pipelines, permanently burying the carbon to generate carbon removal credits.
-5. **Single-Cell Protein Production:** CO₂ is fed into precision fermentation units to produce protein-rich animal feed, displacing imported soy.
+1. **More urea:** binding all the CO₂ needs extra hydrogen from an electrolyser; this only pays with cheap electricity.
+2. **Drinks and food industry:** in industrial zones the CO₂ can be liquefied and sold, replacing CO₂ that is now mostly a by-product of fossil ammonia plants. It is released again when used, so the ledger counts it as zero.
+3. **Greenhouses:** at rural sites, CO₂ and low-temperature heat can be piped to greenhouses, which now often burn natural gas for both. Also counted as zero.
+4. **Geological storage:** port sites can send CO₂ to North Sea storage once the planned CO₂ networks are in place. Only this route is permanent removal and can earn removal credits.
+5. **Single-cell protein:** CO₂ can feed microbes that make protein for animal feed, which could replace imported soy (Section 9). Not yet proven at this scale.
 6. **Azolla:** the buffer ponds can grow Azolla, a fast-growing aquatic fern that produces 25 to 30 percent protein per dry mass, fixes its own nitrogen, and can be harvested for animal feed or fed into the digesters. Azolla floats and takes its CO₂ from the air, so pumping CO₂ into the ponds does little; this is a protein and feedstock option, not a CO₂ outlet.
 
 ### Hydrogen Offtake Pathways
 
-The ERF does not need to convert its hydrogen into fertilizer. Each standard ERF produces about {{h2}} tonnes of hydrogen a year ({{h2_day}} tonnes a day), and the hydrogen can leave the ERF at three levels of processing. Each additional step adds equipment, capital and value.
+The ERF does not need to convert its hydrogen into fertiliser. Each standard ERF produces about {{h2}} tonnes of hydrogen a year ({{h2_day}} tonnes a day), and the hydrogen can leave the ERF at three levels of processing. Each additional step adds equipment, capital and value.
 
 | Pathway | Extra equipment | Extra capital | Sales per year | Net per year | Value per kg H₂ |
 |---|---|---|---|---|---|
@@ -185,7 +185,7 @@ The ERF does not need to convert its hydrogen into fertilizer. Each standard ERF
 
 <p class="note">Prices: hydrogen €3–5/kg, ammonia €550–750/t, urea €550–700/t (European urea traded at €605–745/t in early November 2026). Net equals sales minus extra electricity at €100/MWh, capital recovery at 10% a year and 3% maintenance; plasma electricity, shared by all pathways, is excluded. Extra capital uses the Section 7 estimates.</p>
 
-Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving {{urea_capex_save}} of capital, roughly a quarter of the ERF budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the ERF's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertilizer.
+Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving {{urea_capex_save}} of capital, roughly a quarter of the ERF budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the ERF's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertiliser.
 
 The ERF is therefore designed modularly: every site shares the same core of digesters, gas cleaning and plasma splitting, and the hydrogen pathway is chosen per location. Port and industrial sites in Antwerp, Ghent, Rotterdam and the Belgian–Dutch border region feed existing hydrogen pipelines and send their CO₂ to permanent storage. Rural sites produce urea for surrounding farms or supply compressed hydrogen to nearby industry. Sites in industrial parks sell hydrogen over the fence to factories replacing natural gas. These pipelines largely exist already: Belgium has about 613 km of hydrogen pipelines around the ports of Antwerp and Ghent, built mainly by Air Liquide since the 1960s and connected to its cross-border network from northern France to Rotterdam. The Netherlands opened the first 32 km of its new national hydrogen network in Rotterdam in May 2026, and Fluxys is developing an open-access network in Belgium. Access terms for third-party producers on private networks must be negotiated per site.
 
@@ -193,7 +193,7 @@ When urea is not produced, the entire biogenic CO₂ stream is available for the
 
 ### The Azolla-Solar Synergy
 
-The buffer ponds already serve as water storage and are covered with floating solar panels. These panels provide the ideal 30 to 50 percent shade that Azolla needs for optimal growth. The water beneath the panels keeps them cool, increasing their electrical efficiency by up to 10 percent. The Azolla thrives in this shaded environment, doubling its biomass every 2 to 5 days. Harvested Azolla is fed directly into the anaerobic digesters, where its carbon is converted into biogas and ultimately into solid carbon black. Azolla is thus extra feedstock grown on the site: its carbon follows the same paths as all other feedstock carbon (part of it into carbon black, part into CO₂ that is stored, used or vented) and is booked in the same ledger, without any separate storage claim.
+Where the buffer ponds carry floating solar panels, the partial shade under them may suit Azolla, which grows fast on warm, still water. Harvested Azolla can go into the digesters; its carbon then follows the same paths as all other feedstock carbon (part into carbon black, part into CO₂ that is stored, used or vented) and is booked in the same ledger, without any separate storage claim. How well Azolla grows under panels in Flanders has not been measured; it is an option, not part of the base design.
 
 ### Compared with Direct Air Capture
 
@@ -203,9 +203,9 @@ Not all carbon is stored. Biogenic carbon leaves the ERF as vitrification exhaus
 
 ## 7. Fully Loaded Capital Economics
 
-To transition from conceptual mass balances to physical infrastructure, the capital expenditure (CAPEX) must reflect a fully loaded, {{feed}}-tonne greenfield facility. This includes the extensive civil engineering baseline, the biological digestion engines, and the modular, skid-mounted chemical synthesis architectures. These capital requirement metrics represent engineered projections based on currently available market information and technology baselines, subject to change upon final site-specific vendor scoping.
+The capital estimate covers a complete {{feed}}-tonne ERF on a new site: civil works, digesters, gas cleaning, the plasma unit and the hydrogen section of each site type. The figures are projections from today's market information, not vendor quotes, and will change once suppliers quote for a specific site.
 
-Unlike legacy petrochemical mega-plants, the chemical upgrading loops are decentralized mini-plants explicitly designed to operate dynamically alongside a renewable microgrid. By incorporating the Battery Energy Storage System (BESS) directly into the ERF's civil works budget, the ERF maintains a continuous, steady-state baseload that maximizes chemical yield and prolongs the lifespan of the synthesis machinery.
+The battery in the civil-works line smooths short power dips and price peaks. The ERF itself runs at a steady load, because digesters and synthesis units work best that way.
 
 ### Estimated Facility Capital Expenditure
 
@@ -253,7 +253,7 @@ The ledger follows every tonne of carbon through the ERF and books it in one of 
 | Carbon Black Generated | ~{{carbon}} tonnes per year |
 | Solid Digestate (soil improver) | ~{{solids_t}} tonnes per year wet, ~28% dry matter |
 | Green Urea (urea sites only) | ~{{urea}} tonnes per year |
-| K-Struvite Produced | ~250 tonnes per year (from the 10,000 t sludge line) |
+| K-struvite (option, only with own ash treatment) | ~250 tonnes per year (from the 10,000 t sludge line) |
 | Vitrified Slag | ~1,500 tonnes per year |
 
 <p class="note">The first edition listed 13,200 tonnes of biochar by applying the 40% pyrolysis yield to wet digestate; the yield applies to dry matter, which at the current size gives about {{bc_t}} tonnes (analysis/economics.py). Since December 2026 pyrolysis is an optional add-on rather than part of the base design. Urea is produced only at sites that choose the urea pathway (Section 6).</p>
@@ -333,19 +333,19 @@ Industrial organic waste streams currently used as animal feed present a complex
 
 However, emerging technologies offer alternatives. Precision fermentation and single-cell proteins provide the potential to produce locally grown, low-impact animal feed with dramatically lower land-use and carbon footprints. Precision fermentation can produce protein with up to 1,700 times less land than US-grown soy and over 50% lower emissions than Brazilian soybean meal. Single-cell protein technologies convert CO₂ directly into feed-grade protein powder, offering a route to turn the ERF's biogenic CO₂ into a valuable agricultural input without requiring hydrogen transport.
 
-Azolla, a fast-growing aquatic fern, fixes its own nitrogen, produces 25 to 30 percent protein per dry mass, and grows on water surfaces, requiring no arable land and minimal water consumption. For this reason, the ERF model prioritizes waste streams that are not currently valorised as feed: agricultural manure, sewage sludge, source-separated organics, green waste, and crop residues. Future iterations may incorporate industrial streams as replacement feed technologies mature and scale. The ideal scenario is not a choice between feed and carbon removal; it is a system where both happen in parallel, reinforcing each other.
+Azolla, a fast-growing aquatic fern, fixes its own nitrogen, produces 25 to 30 percent protein per dry mass, and grows on water surfaces, requiring no arable land and minimal water consumption. For this reason, the ERF model prioritises waste streams that are not currently valorised as feed: agricultural manure, sewage sludge, source-separated organics, green waste, and crop residues. Future iterations may incorporate industrial streams as replacement feed technologies mature and scale. The ideal scenario is not a choice between feed and carbon removal; it is a system where both happen in parallel, reinforcing each other.
 
 ## 10. Commercial Viability and the Nutrient Exchange Model
 
-The economic engine of the ERF is anchored in a diversified revenue model operating as a Public-Private Partnership. Unlike traditional petrochemical fertilizer plants that rely solely on commodity sales, the ERF generates foundational income while restructuring the regional agricultural supply chain.
+An ERF earns money in several ways: product sales, a processing fee for sewage sludge and possibly gate fees for manure. Who owns and finances it is still open.
 
-Municipalities and wastewater utilities currently face intense regulatory costs to dispose of toxic sludge cake. The ERF charges a municipal processing fee to handle these liabilities. The agricultural side operates on a nutrient exchange. The first edition assumed the ERF takes manure at zero cost, sparing farmers their current processing fees, with farmers receiving a discount on the outgoing bio-based fertilizers. The feedstock price is now a setting in the model (see Feedstock Price below), because whether the ERF can take manure for free, needs a gate fee, or could one day pay for it is one of the main economic questions.
+Water utilities pay to have sewage sludge treated, and the ERF charges a processing fee for it. On the farm side, the first edition assumed the ERF takes manure at zero cost, sparing farmers their current processing fees, with farmers getting a discount on the fertilisers that go back out. The feedstock price is now a setting in the model (see Feedstock Price below), because whether the ERF can take manure for free, needs a gate fee, or could one day pay for it is one of the main economic questions.
 
 The product revenue comes from hydrogen or green urea, carbon black, sludge fees and smaller nutrient and aggregate streams. Their prices, above all carbon black and hydrogen, decide whether an ERF is profitable; the operating cost model below shows that at central prices and with all support switched off an ERF falls a little short of an 8% return, and How to Make It Pay shows the levers that close the gap.
 
 ### Why Split Rather Than Burn: The Value of a Tonne of Methane
 
-Conventional biogas plants burn their gas for heat, generate electricity in a combined heat and power unit, or upgrade it to biomethane for the gas grid. In every case the carbon returns to the atmosphere. Splitting the same methane yields 0.25 tonnes of hydrogen and 0.75 tonnes of solid carbon per tonne, keeping 2.75 tonnes of CO₂ out of the air.
+Conventional biogas plants burn their gas for heat, generate electricity in a combined heat and power unit, or upgrade it to biomethane for the gas grid. In every case the carbon returns to the atmosphere. Splitting one tonne of methane yields 0.25 tonnes of hydrogen and 0.75 tonnes of solid carbon, which holds the carbon of 2.75 tonnes of CO₂ in solid form. It stays out of the air where the carbon goes into durable uses (Section 8).
 
 | Value per tonne of methane | Gas €40/MWh | Gas €80/MWh (Dec 2026) | Gas €80, low-grade carbon |
 |---|---|---|---|
@@ -367,10 +367,10 @@ Carbon black is a family of grades. Tyre and rubber grades (about €950 per ton
 
 | Revenue Stream (rural urea site, central prices) | Annual Volume | Estimated Value |
 |---|---|---|
-| Toxic Line Municipal Processing Fees | 10,000 tonnes at €100 | €{{rural_rev_sludge}}M |
+| Sludge line processing fees | 10,000 tonnes at €100 | €{{rural_rev_sludge}}M |
 | Green Urea Sales | {{urea}} tonnes at €620 | €{{rural_rev_urea}}M |
 | Carbon Black Sales | {{carbon_sold}} tonnes at €950 | €{{rural_rev_cb}}M |
-| K-Struvite, Liquid Fertilizer & Aggregate | Variable | €{{rural_rev_minor}}M |
+| Liquid fertiliser and other minor sales | Variable | €{{rural_rev_minor}}M |
 | **Total Estimated Annual Revenue** | | **€{{rural_R}}M** |
 
 <p class="note">Urea at €620/t (European urea traded at €605–745/t in early November 2026); carbon black at €950/t (N550 averaged about €0.93/kg FOB in Europe in Q1 2026), net of the 5% consumed as filtration media inside the ERF. Sites that feed a hydrogen pipeline sell about {{h2}} t of hydrogen (€{{port_rev_h2}}M at €4/kg) instead of urea, for total revenue of about €{{port_R}}M (port) or €{{park_R}}M (industrial park, including CO₂ sold to greenhouses). The first edition listed €18.2M, with urea at €500/t, biochar at €1.0M and 6,000 t of carbon black sold. Battery-grade conductive carbon black is a separate market with different specifications. Carbon credits and subsidies are not included.</p>
@@ -494,18 +494,18 @@ Pyrolysis of the solid digestate remains available as a bolt-on. At the standard
 
 ## 11. Logistical Geography: The Flemish Deployment Model
 
-Scaling to the processing capacity required for Flanders' estimated 8.44 million tonnes of organic waste demands localized sizing and waterway integration. At the {{feed}}-tonne standard size that is about {{facilities}} ERFs, but the network will not consist of identical footprints. Larger ERFs will serve regions with dense feedstock, or the network can be organised as hub-and-spoke around a port hub fed by existing biogas plants (Section 10). Smaller ERFs will serve areas with sparse feedstock. Rural, agriculture-heavy regions will host Ag-skewed ERFs featuring maximum bio-track capacities with minimal toxic sludge infrastructure.
+Processing Flanders' estimated 8.44 million tonnes of organic waste a year takes about {{facilities}} ERFs at the {{feed}}-tonne standard size, but they need not be identical. Larger ERFs can serve regions with dense feedstock, or the network can be organised as hub-and-spoke around a port hub fed by existing biogas plants (Section 10). Smaller ERFs can serve areas with sparse feedstock, and ERFs in farming regions take mostly manure and crop residues and may not need a sludge line.
 
-- **The Canal and Port Imperative:** Road transport is impractical for the export of bulk Green Urea and carbon black and for any import of crushed basalt rock dust. ERFs should therefore be zoned within existing port infrastructure or along the primary inland waterway backbone like the Albert Canal. Where the optional Enhanced Rock Weathering route is used, the ERF can establish long-term bulk procurement contracts with existing European basalt quarries (for example, the Eifel region in Germany), leveraging the extensive Rhine-Meuse-Scheldt canal network to guarantee low-emission, uninterrupted mineral delivery.
-- **Ammonia-Powered Barges:** Because the ERFs inherently produce clean, green ammonia as the immediate precursor to urea, the logistics network can decarbonize its own transport. Inland barges running on the ERF's own green ammonia will reduce the Scope 3 emissions of regional waste and fertilizer transport.
-- **Zero-Empty-Kilometer Agricultural Transport:** While bulk commodity export utilizes the canal network, regional agricultural logistics operate on a highly efficient backhaul system. Trucks delivering liquid manure or crop residues to the ERF do not return to the farming hubs empty. Instead, they are immediately washed and reloaded with concentrated liquid fertilizer, K-Struvite, or soil improver. This reduces empty return trips, but the saving is modest: the outgoing products are roughly a fifth of the incoming tonnage, so most trucks still return empty.
+- **Canals and ports:** bulk urea and carbon black travel more cheaply by barge than by road, so ERFs should sit in ports or along waterways such as the Albert Canal. Where the optional rock-weathering route is used, basalt could come from European quarries (for example in the German Eifel) over the Rhine, Meuse and Scheldt waterways.
+- **Ammonia as barge fuel (option):** urea sites make ammonia on the way to urea. If ammonia-fuelled barges become available, such a site could supply part of its own transport fuel. This is a possibility, not part of the base design.
+- **Return loads:** trucks that bring manure or crop residues can take liquid fertiliser or soil improver back after washing. The saving is modest: the outgoing products are roughly a fifth of the incoming tonnage, so most trucks still return empty.
 
 ## 12. The Experimental Rollout: A Phased Integration Strategy
 
-To derisk the capital investment and prove the chemistry at an industrial scale, the Elementals Recycling blueprint relies on a phased rollout utilizing existing Flemish biogas infrastructure and strategic manufacturer partnerships:
+The rollout is phased so that each step is proven before the next one is paid for. It starts at existing Flemish biogas plants and needs equipment suppliers willing to provide test material and units:
 
 - **Phase 1: Prove the Carbon Black.** The carbon decides the business case: every €100 per tonne on the carbon black price changes an ERF's yearly result by about €{{cb_price_lever}} million (Section 10). Phase 1 therefore answers four questions about plasma carbon black made from methane before any ERF is built, using commercial samples from existing plasma installations. (1) *Grade*: particle size, surface area, structure and purity, measured by an independent tyre or compound laboratory against furnace grades such as N550. (2) *Buyers*: which users (tyres and rubber, concrete and asphalt, batteries) would take it, in what volumes. (3) *Price*: letters of intent at a stated price range. (4) *Filtering*: whether it captures heavy metals, PFAS and pharmaceuticals from a slipstream of real Flemish sludge, tested both as made and after CO₂ activation at 850–900 °C (Section 4), side by side with commercial activated carbon. The sludge filter test is one test within this phase. If the carbon cannot filter, the sludge line buys activated carbon and all the carbon is sold; the plan still works. If no buyer will pay a fair price, the business case is revised before capital is committed. If grade, buyers and price are confirmed, the project proceeds to Phase 2.
-- **Phase 2: The Slipstream Micro-Pilot.** Once Phase 1 has confirmed the carbon black, a continuous, 1-tonne-per-day pilot plant should be bolted onto an existing Flemish biogas plant, ideally one whose green-power support is ending. Operating on a small biogas slipstream with containerized units—a biogas upgrading skid and a plasma torch, plus nitrogen and urea skids only where the site needs them—this phase will measure uptime, electricity use, carbon quality and methane losses before any larger investment. The total capital requirement is estimated at €4.5 million to €7.0 million (Class 5 engineering projection), a size that fits the EU Innovation Fund's call for small-scale projects by SMEs (capital €2.5–20 million; first round December 2026 to March 2027).
+- **Phase 2: The Slipstream Micro-Pilot.** Once Phase 1 has confirmed the carbon black, a continuous pilot splitting one tonne of methane a day should be added to an existing Flemish biogas plant, ideally one whose green-power support is ending. Operating on a small biogas slipstream with containerised units—a biogas upgrading skid and a plasma torch, plus nitrogen and urea skids only where the site needs them—this phase will measure uptime, electricity use, carbon quality and methane losses before any larger investment. The total capital requirement is estimated at €4.5 million to €7.0 million (Class 5 engineering projection), a size that fits the EU Innovation Fund's call for small-scale projects by SMEs (capital €2.5–20 million; first round December 2026 to March 2027).
 - **Phase 3: Retrofits First, Then the First Facility.** Existing biogas plants add upgrading and supply biomethane, the cheapest and fastest step (Section 10). With pilot data, binding vendor quotes and a life-cycle assessment, the first full ERF or a port hub follows; the Innovation Fund's net-zero technologies call for small and medium-scale projects (capital €2.5–100 million) is the natural grant route. Grants go to the operating companies and research partners, not to Elementals Recycling itself.
 
 ## 13. Conclusion
@@ -567,11 +567,11 @@ All calculations: https://github.com/Elementals-Recycling/elementalsrecycling.or
 To systematically derisk the capital investment and transition the ERF architecture from conceptual blueprint to physical infrastructure, the following critical empirical evaluations must be executed:
 
 1. **Prove the carbon black (Phase 1):** establish its grade, buyers and price, and test its adsorption of heavy metals, PFAS and pharmaceuticals from Flemish sludge as made and after CO₂ activation, against commercial activated carbon.
-2. **Demonstrate continuous plasma operation:** operate plasma electrolysis at a steady-state utilizing a synthesized biogas slipstream representative of mixed agricultural and municipal organic waste to evaluate fouling and energy scaling.
-3. **Optimize nutrient recovery efficiencies:** fine-tune the stoichiometry of the chemical separation lines to maximize high-purity Nitrogen (Green Urea) and Phosphorus/Potassium (K-Struvite) yields across the full process chain.
-4. **Perform a Life-Cycle Assessment (LCA):** conduct a peer-reviewed LCA of the fully integrated system that validates each line of the Section 8 carbon ledger against measured pilot data, and adds the flows not yet counted (recovered nutrients replacing mineral fertilizer, nitrous oxide, rock weathering).
-5. **Conduct a Techno-Economic Analysis (TEA):** execute a high-resolution TEA at the pilot scale to validate operational expenditures, municipal processing fee structures, and commercial offtake viability to secure Series A infrastructure financing.
-6. **Evaluate regulatory pathways:** streamline the legal classification parameters for the resulting biobased fertilizers against European RENURE criteria and validate the vitrified aggregate against VLAREMA heavy metal leaching thresholds.
+2. **Run the plasma unit continuously:** on a biogas side stream from mixed farm and municipal waste, measuring fouling and energy use.
+3. **Measure nutrient recovery:** how much nitrogen, phosphorus and potassium each separation step recovers, and whether the liquid concentrate meets the RENURE criteria.
+4. **Perform a Life-Cycle Assessment (LCA):** conduct a peer-reviewed LCA of the fully integrated system that validates each line of the Section 8 carbon ledger against measured pilot data, and adds the flows not yet counted (recovered nutrients replacing mineral fertiliser, nitrous oxide, rock weathering).
+5. **Techno-economic analysis (TEA):** check operating costs, sludge processing fees and offtake contracts against pilot data, as a basis for financing.
+6. **Check the legal status of the products:** test the fertilisers against the RENURE criteria and any vitrified residue against the VLAREMA leaching limits.
 7. **Obtain vendor-specific FEED quotes:** secure preliminary front-end engineering design quotes from plasma, biogas upgrading, ammonia and urea synthesis vendors for the units in Section 7, to replace the scaled CAPEX estimates with binding figures.
 8. **Choose the hydrogen pathway per site:** green urea, pipeline or on-site use, and check for each site that the hydrogen replaces fossil hydrogen (the one assumption that decides splitting against injecting biomethane).
 

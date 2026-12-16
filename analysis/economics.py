@@ -110,7 +110,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         "Carbon black": cb_sold * ((1 - f["cb_durable"]) * e["cb"] + f["cb_durable"] * e["cb_dur"]) / 1e6,
         "Sludge gate fees (10,000 t)": 10_000 * e["sludge_fee"] / 1e6,
         "CO2 to greenhouses": co2_used * e["co2_sale"] / 1e6,
-        "K-struvite, liquid fertiliser, aggregate": e["minor"] * x,
+        "Liquid fertiliser and other minor sales": e["minor"] * x,
         "Feedstock gate fees": max(0, -feed_price) * clean_t / 1e6,
     }
     cost = {
