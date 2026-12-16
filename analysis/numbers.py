@@ -82,7 +82,8 @@ N["biogas_per_t"] = f"{p['biogas_m3']/T:.0f}"
 N["biogas_per_t_lo"] = f"{L['port']['low']['biogas_m3']/T:.0f}"; N["biogas_per_t_hi"] = f"{L['port']['high']['biogas_m3']/T:.0f}"
 N["ch4"] = fmt(p["ch4_t"]); N["ch4_lo"] = fmt(L["port"]["low"]["ch4_t"]); N["ch4_hi"] = fmt(L["port"]["high"]["ch4_t"])
 N["h2"] = fmt(p["h2_t"], 10); N["h2_day"] = f"{p['h2_t']/365:.1f}"
-N["carbon"] = fmt(p["c_t"]); N["carbon_sold"] = fmt(p["c_t"] * 0.95)
+N["carbon"] = fmt(p["c_t"]); N["cb_made"] = fmt(p["c_t"] / LG.CB_CARBON)
+N["carbon_sold"] = fmt(p["c_t"] * (1 - LG.CASES["central"]["cb_internal_loss"]) / LG.CB_CARBON)   # t carbon black sold
 N["carbon_co2"] = fmt(p["c_t"] * 44.01 / 12.011, 1000)
 N["co2"] = fmt(p["co2_t"]); N["urea"] = fmt(L["rural"]["central"]["urea_t"], 100)
 N["nh3"] = fmt(p["h2_t"] * 34.06 / 6.048, 100)

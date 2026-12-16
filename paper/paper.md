@@ -22,7 +22,7 @@ A carbon ledger that keeps permanent removal, avoided emissions and the ERF's ow
 
 The ERF needs an estimated {{capex_all_rng}} of capital (Class 5) and earns €{{port_R}}–{{rural_R}} million a year from its products at central prices. With every form of support switched off, no site type covers an 8% return on capital (port {{port_profit}}, rural {{rural_profit}}, industrial park {{park_profit}} million euros a year). Four ordinary levers (a modest gate fee, a hydrogen price that shares the buyer's saved carbon permits, a renewable power contract and, at port sites, removal credits) turn this into a profit of {{lev_all_rng}} million a year. Per tonne of CO₂ removed, a port ERF still needs about {{per_t_gap}} after product sales ({{fill_per_t_gap}} if the carbon for concrete, asphalt and soil only fetches filler prices), against about $670 for direct air capture.
 
-The decisive unknown is the carbon: its grade, buyers and price. Phase 1 therefore proves the carbon black before any plant is built; Phase 2 is a one-tonne-a-day pilot at an existing biogas plant. All figures are early engineering projections, computed in open code, and require pilot data and a full life-cycle assessment.
+The decisive unknown is the carbon: its grade, buyers and price. Phase 1 therefore proves the carbon black before any plant is built; Phase 2 is a pilot splitting one tonne of methane a day at an existing biogas plant. All figures are early engineering projections, computed in open code, and require pilot data and a full life-cycle assessment.
 
 </div>
 
@@ -92,7 +92,7 @@ Running on electricity, the torches split the methane into hydrogen gas and soli
 
 Crucially, no carbon dioxide is produced in this split. The extracted hydrogen flows forward into an adjacent synthesis loop, while the nanostructured carbon black functions as the primary operational currency for the ERF's internal filtration requirements, soil remediation, and advanced material exports.
 
-By mass, this reaction splits methane into approximately 75% solid carbon and 25% hydrogen, translating to approximately {{carbon}} tonnes per year of carbon black and {{h2}} tonnes per year of green hydrogen from the ERF's {{ch4}} tonnes per year of methane throughput.
+By mass, this reaction splits methane into approximately 75% carbon and 25% hydrogen: about {{carbon}} tonnes of carbon a year and {{h2}} tonnes of green hydrogen from the ERF's {{ch4}} tonnes of methane. Carbon black is not pure carbon; we assume 97% carbon (IPCC default), so the carbon makes about {{cb_made}} tonnes of carbon black. About 5% is used in the ERF's own filters, leaving about {{carbon_sold}} tonnes to sell. The carbon ledger always counts tonnes of carbon (converted to CO₂ at 44/12); prices always apply to tonnes of carbon black.
 
 ### How Much Gas Is in a Tonne of Waste?
 
@@ -280,7 +280,7 @@ A port ERF sends its hydrogen into a pipeline and its biogenic CO₂ to geologic
 | **Total emitted** | | **{{port_emi}}** | **{{port_emi_rng}}** |
 | **Net climate benefit** | | **{{port_net}}** | **{{port_net_rng}}** |
 
-<p class="note">Electricity: plasma torches {{plasma_gwh}} GWh (12 kWh/kg H₂), hydrogen compression {{compress_gwh}} GWh, CO₂ conditioning {{co2cond_gwh}} GWh, other plant loads about {{other_gwh}} GWh (biogas upgrading, UF/RO, pumps, mixers, separation and buildings), heat pump {{heatpump_gwh}} GWh. The solid digestate is not booked as removal. Carbon black is booked either as removal (durable uses) or as avoided furnace black (tyres and rubber, which are usually burned at end of life), never both; the split changes the box but hardly the total of about {{cb_total}} t. No approved removal methodology yet exists for plasma carbon black; stored biogenic CO₂ (BioCCS) and biochar are covered by the EU Carbon Removal Certification Framework methodologies adopted in February 2026 (Delegated Regulation (EU) 2026/285) and by voluntary standards. Vitrification exhaust is biogenic carbon that is simply not stored, and is therefore not booked as removal. Calculation: analysis/ledger.py.</p>
+<p class="note">Totals are calculated before rounding, so they can differ by about 100 t from the sum of the rounded lines. Removal counts only the durable half of the carbon black and the stored biogenic CO₂; the tyre and rubber half is booked as avoided, never as removal. Electricity: plasma torches {{plasma_gwh}} GWh (12 kWh/kg H₂), hydrogen compression {{compress_gwh}} GWh, CO₂ conditioning {{co2cond_gwh}} GWh, other plant loads about {{other_gwh}} GWh (biogas upgrading, UF/RO, pumps, mixers, separation and buildings), heat pump {{heatpump_gwh}} GWh. The solid digestate is not booked as removal. Carbon black is booked either as removal (durable uses) or as avoided furnace black (tyres and rubber, which are usually burned at end of life), never both; the split changes the box but hardly the total of about {{cb_total}} t. No approved removal methodology yet exists for plasma carbon black; stored biogenic CO₂ (BioCCS) and biochar are covered by the EU Carbon Removal Certification Framework methodologies adopted in February 2026 (Delegated Regulation (EU) 2026/285) and by voluntary standards. Vitrification exhaust is biogenic carbon that is simply not stored, and is therefore not booked as removal. Calculation: analysis/ledger.py.</p>
 
 ### Site Types
 

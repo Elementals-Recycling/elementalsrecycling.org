@@ -12,7 +12,7 @@ All figures are Class 5 estimates (+/- 30-50%) for discussion, not for investmen
 """
 import json, math, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from ledger import FLANDERS, CASES, SITES, ledger, region, gas   # noqa: E402
+from ledger import FLANDERS, CASES, SITES, ledger, region, gas, CB_CARBON   # noqa: E402
 
 REG = FLANDERS
 WACC, YEARS = 0.08, 20
@@ -99,7 +99,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
     L = ledger(reg, f, site)
     s = SITES[site]
     cx = capex_override if capex_override is not None else capex(site, k, L, T)[0]
-    cb_sold = L["c_t"] * (1 - f["cb_internal_loss"])
+    cb_sold = L["c_t"] * (1 - f["cb_internal_loss"]) / CB_CARBON   # t of carbon black product (97% carbon), not t of carbon
     co2_stored = L["removal"]["Biogenic CO2 to geological storage"]
     co2_used = L["co2_t"] * 0.9 if s["co2"] == "use" else 0
     rev = {
