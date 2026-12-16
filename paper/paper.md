@@ -223,7 +223,7 @@ The battery in the civil-works line smooths short power dips and price peaks. Th
 | Mechanical Separation & Membrane Array | Decanters, UF, and RO water purification | {{cx_sep}} |
 | Biogas Conditioning & Upgrading Array | {{upgrading_nm3h}} Nm³/h purification & membrane upgrading | {{cx_upg}} |
 | Plasma Methane Splitting Array (reference: HiiROC) | {{ch4}} tonnes per year of methane | {{cx_plasma}} |
-| Grid Connection and Substation | High-voltage connection rated above the ~{{mw}} MW average load, with headroom for peaks and start-up (rating set in design) | {{cx_grid}} |
+| Grid Connection and Substation | ~{{mw}} MW average load; rated higher for peaks | {{cx_grid}} |
 | **Core subtotal** | | **{{cx_core}}** |
 | *Hydrogen pathway, chosen per site* | | |
 | Hydrogen Compressor and Pipeline Connection | ~{{h2_day}} tonnes per day | {{cx_pipe}} |

@@ -19,7 +19,8 @@ strong{color:#04263b}
 .cover .notice{margin-top:60mm;font-size:10pt;color:#9fbccb;border-top:1pt solid #1f6d8f;padding-top:10pt;text-align:left;max-width:150mm}
 .abstract{background:#f2f7f4;border-left:4pt solid #1f9d57;padding:4pt 14pt 6pt;margin-bottom:10pt}
 .abstract h2{border:0;margin-top:10pt}
-table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:9.6pt;page-break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:9.6pt;page-break-inside:auto}
+tr{break-inside:avoid}thead{display:table-header-group}
 th{background:#04263b;color:#fff;text-align:left;padding:5pt 7pt;font-weight:700}
 td{padding:5pt 7pt;border-bottom:.6pt solid #cfdde4;vertical-align:top}
 tr:nth-child(even) td{background:#f4f8fa}
