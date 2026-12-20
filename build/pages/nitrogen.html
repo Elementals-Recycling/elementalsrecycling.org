@@ -17,7 +17,7 @@
 <section class="band tint" id="facility"><div class="wrap two">
 <div>
 <h2>Where one ERF's manure nitrogen goes</h2>
-<p style="margin-top:14px">A standard ERF takes about {{manure_t}} t of manure a year, carrying roughly <b>{{manure_n}} t of nitrogen</b> ({{manure_n_rng}} t, depending on the animals). Digestion does not destroy nitrogen; it turns more of it into ammonium, about {{nh4_n}} t. That nitrogen can leave the ERF in three ways:</p>
+<p style="margin-top:14px">A standard ERF takes about {{manure_t}} t of manure solids a year, plus green waste, carrying roughly <b>{{manure_n}} t of nitrogen</b> ({{manure_n_rng}} t), much of it in the poultry manure. Most of the nitrogen in slurry is dissolved, so it stays with the farmer in the thin fraction; the thick fraction brings mainly phosphorus. A Swedish test of screw press plus centrifuge put only 14% of the nitrogen into the solids, but 74% of the phosphorus. Digestion does not destroy nitrogen; it turns more of it into ammonium, about {{nh4_n}} t. That nitrogen can leave the ERF in three ways:</p>
 <ol class="steps">
 <li><b>Liquid fertiliser concentrate (base design)</b>Membranes (ultrafiltration and reverse osmosis) concentrate the ammonium and potassium. If it meets the RENURE criteria, it can replace mineral fertiliser, and since February 2026 member states may allow it above the old 170 kg manure limit. It is trucked out to arable areas that need nitrogen.</li>
 <li><b>Ammonium sulphate by stripping (proven option)</b>Ammonia is stripped from the digestate and captured in acid. At a full-scale biogas plant studied by Ghent University researchers and partners, this recovered 57% of the ammonium as ammonium sulphate, for about €5.8 per tonne of digestate. For one ERF that would be about {{strip_n}} t of nitrogen, or {{strip_as}} t of ammonium sulphate, a mineral fertiliser that travels well. Climate side: that nitrogen no longer goes onto fields, so about {{strip_n2o}} t CO₂e a year of nitrous oxide is avoided (IPCC default of 1% of applied nitrogen; nothing, if farmers make up the nitrogen with other fertiliser). At about €{{strip_cost}} million a year that is roughly {{strip_eur_t}} per tonne: stripping is worth it for the nitrogen surplus and the ammonia rules, not as a climate measure on its own. It is therefore not in the base design or the carbon ledger.</li>
@@ -26,7 +26,7 @@
 </div>
 <div>
 <div class="facts" style="margin-top:0">
-<div class="fact g"><strong>~{{manure_n}} t</strong><p>of manure nitrogen a year through one ERF; about {{fl_manure_n}},000 t for a network of {{facilities}}.</p><small>VLM standard values; <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a></small></div>
+<div class="fact g"><strong>~{{manure_n}} t</strong><p>of nitrogen a year in one ERF's feed; about {{fl_manure_n}} million kg for a network of {{facilities}}.</p><small>VLM standard values; <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a></small></div>
 <div class="fact b"><strong>57%</strong><p>of ammonium recovered as ammonium sulphate at full scale, at €5.8 per tonne of digestate.</p><small><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8216695/" rel="noopener">Brienza et al., 2021</a></small></div>
 </div>
 <div class="honest" style="margin-top:20px"><h3>The rule for air-nitrogen urea</h3><ul>
@@ -45,7 +45,7 @@
 <div class="honest"><h3>Still to do</h3><ul>
 <li>Measure the ammonium share of our digestate in the pilot; the model assumes 65%.</li>
 <li>Add nitrous oxide (N₂O) from storage and spreading, and the mineral fertiliser that recovered nitrogen replaces, to the <a href="/ledger">carbon ledger</a>.</li>
-<li>Check with the VLM (Mestbank) how an ERF's products count in the Flemish manure accounts, and whether they can be sold in the Netherlands.</li>
+<li>Confirm with the VLM (Mestbank) how an ERF's products count in the Flemish manure accounts. The VLM's own definition is promising: manure counts as processed when its nutrients no longer end up on Flemish farmland, because they are exported or turned into nitrogen gas or mineral fertiliser. Exported solids, ammonium sulphate and struvite would fit; digestate spread in Flanders would not. Also check whether the products can be sold in the Netherlands.</li>
 <li>Ask nitrogen specialists, such as Ghent University's Biorefine group, which of the three exits fits Flemish rules best.</li>
 </ul></div>
 </div></section>
@@ -79,7 +79,8 @@
 <li>Flemish government, <a href="https://www.vlaanderen.be/stikstof-in-vlaanderen/maatregelen-om-stikstof-terug-te-dringen" rel="noopener">measures to reduce nitrogen</a> (Nitrogen Decree of 24 January 2024; −40% ammonia by end of 2030).</li>
 <li>Flemish government, <a href="https://publicaties.vlaanderen.be/view-file/84713" rel="noopener">Programmatic Approach to Nitrogen (PAS) progress report</a>: agriculture 96% of ammonia emissions.</li>
 <li>Statistiek Vlaanderen, <a href="https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/verwerking-en-export-van-dierlijke-mest" rel="noopener">processing and export of animal manure</a> (39.3 million kg N in 2025). VLM, <a href="https://www.vlaanderen.be/publicaties/mestrapport" rel="noopener">Mestrapport 2026</a>.</li>
-<li>VLM, <a href="https://www.vlm.be/nl/SiteCollectionDocuments/Publicaties/mestbank/Bemestingsnormen_2026.pdf" rel="noopener">standard values 2026</a> (nitrogen per tonne of manure).</li>
+<li>VLM, <a href="https://www.vlm.be/nl/SiteCollectionDocuments/Publicaties/mestbank/Bemestingsnormen_2026.pdf" rel="noopener">standard values 2026</a> (nitrogen per tonne of manure). VLM, <a href="https://www.vlm.be/nl/SiteCollectionDocuments/Mestbank/Formulieren/aangifte%20VLM/2024/Toelichting_aangifte_be(ver)werkingseenheid.pdf" rel="noopener">explanatory note on processing units</a> (what counts as processing).</li>
+<li>Pantelopoulos and Aronsson, <a href="https://pub.epsilon.slu.se/id/document/20364002" rel="noopener">two-step separation of pig slurry</a> (SLU): 14.4% of N and 73.8% of P to the solid fraction.</li>
 <li>CBS, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/27/stikstof-in-dierlijke-mest-op-plafond-2025-fosfaat-nog-erboven" rel="noopener">manure nitrogen at the 2025 ceiling</a>.</li>
 <li>Brienza et al., <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8216695/" rel="noopener">techno-economic assessment at full scale of a biogas refinery producing biobased fertilisers</a>, 2021 (57% recovery, €5.8/t digestate). Vingerhoets et al., <a href="https://repository.uantwerpen.be/docstore/d:irua:20305" rel="noopener">ammonia stripping and scrubbing for manure treatment</a>.</li>
 <li><a href="https://eur-lex.europa.eu/eli/dir/2026/288/oj" rel="noopener">Commission Directive (EU) 2026/288</a> (RENURE). <a href="https://eur-lex.europa.eu/eli/reg/2024/1252/oj" rel="noopener">Regulation (EU) 2024/1252</a>, Critical Raw Materials Act.</li>

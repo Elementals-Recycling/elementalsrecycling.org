@@ -10,11 +10,11 @@ THEMES = [
     ("methane", "CH₄", "Route 1", "Methane capture", "g", "Stop manure and waste from leaking a gas 80× stronger than CO₂."),
     ("hydrogen", "H₂", "Route 2", "Clean hydrogen", "b", "Split biomethane with plasma. Hydrogen out, no CO₂ from the split."),
     ("carbon", "C", "Route 3", "Carbon black", "b", "Solid carbon from biomethane: tyres, concrete, asphalt, batteries and filters."),
-    ("digestate", "SD", "Route 4", "Solid digestate", "g", "The pressed solids leave as soil improver; phosphorus recovery and biochar are options."),
+    ("digestate", "SD", "Route 4", "Solid digestate", "g", "The phosphorus-rich solids are exported or composted as soil improver; biochar is an option."),
     ("rock", "Ca", "Route 5", "Rock weathering", "g", "Optional add-on: basalt dust that slowly turns CO₂ into bicarbonate."),
     ("nutrients", "NPK", "Route 6", "Fossil-free fertiliser", "g", "Green urea and liquid fertiliser replace fossil inputs; struvite where a site has the sludge line."),
     ("sludge", "F", "Route 7", "Clean sludge", "b", "Optional module: keep PFAS and heavy metals off food soils, recover the nutrients."),
-    ("water", "H₂O", "Route 8", "Water and Azolla", "g", "A regional drought buffer of clean water under floating solar, with a protein fern on top."),
+    ("water", "H₂O", "Route 8", "Water and Azolla", "g", "Clean water from the digestate for the site and its neighbours, with a protein fern on top."),
     ("co2", "CO₂", "Route 9", "Every CO₂ molecule", "b", "Pure biogenic CO₂ to urea, storage, greenhouses or protein."),
 ]
 EXTRA = [("plan", "The plan")]
@@ -83,7 +83,7 @@ def grouped_table():
 FOOT_T = '''<footer class="band"><div class="wrap">
 <div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
-<div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.6)</a></div>
+<div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.7)</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment. <a href="/risks">Risks and unknowns</a></div>
 <div><b>About</b><a href="/about">Who we are</a><br>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Code: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org" rel="noopener">GitHub</a>.<br>Last updated: {UPDATED}</div>
 </div></footer>'''

@@ -1,11 +1,11 @@
-The pressed solids of the digestate leave as soil improver. Biochar is an option, not the plan.
+The phosphorus-rich solids of the digestate are exported or composted as soil improver. Biochar is an option, not the plan.
 <section class="band"><div class="wrap two">
 <div>
 <h2>What is left after digestion</h2>
-<p style="margin-top:14px">After 30 to 40 days in the digesters, a screw press or decanter splits the digestate. The liquid fraction goes to membrane filtration and becomes liquid fertiliser and clean water. The solid fraction is about 15% of the mass: some {{solids_t}} tonnes a year in a {{feed}}-tonne ERF, still about 70% water, rich in organic matter and phosphorus.</p>
+<p style="margin-top:14px">After 30 to 40 days in the digesters, a screw press or decanter splits the digestate. The liquid fraction goes to membrane filtration and becomes liquid fertiliser and clean water. Because the ERF takes dry feed, most of the mass comes back out as solids: some {{solids_t}} tonnes a year in a {{feed}}-tonne ERF, about {{solids_out_pct}} of what came in, still about 72% water, rich in organic matter and phosphorus (about {{feed_p2o5}} t of P₂O₅ a year enters with the feed).</p>
 <p>Flanders already has more manure phosphorus than its fields may take, so these solids cannot simply go back onto local land. They have to leave the region in a useful form, or the phosphorus has to be taken out.</p>
 <h3 style="margin-top:22px">The base design: soil improver for export</h3>
-<p style="margin-top:8px">The solids are hygienised and composted, then sold or given to regions that are short of organic matter. Flemish manure processors already treat and export separated manure solids, so the route and the rules exist. The economics count it as a cost of about €10 per tonne (range €0 to €25), roughly €{{dig_cost}} million a year.</p>
+<p style="margin-top:8px">The solids are hygienised and composted, then sold or given to regions that are short of organic matter. Flemish manure processors already treat and export separated manure solids, so the route and the rules exist. The economics count it as a cost of about {{dig_price}} a tonne (range €5 to €25), roughly €{{dig_cost}} million a year, in line with the €17 a tonne a Dutch pig farmer pays to export hygienised thick fraction. The digested solids of green waste go to composters, so compost is still made. This is the price of taking the farmers' problem off their hands, and one of the largest running costs.</p>
 </div>
 <div>
 <div class="facts" style="margin-top:0">
@@ -50,14 +50,14 @@ The pressed solids of the digestate leave as soil improver. Biochar is an option
 <tr><th>Balance over the year</th><th class="n">{{heat_fav_bal}}</th><th class="n">{{heat_cen_bal}}</th><th class="n">{{heat_tough_bal}}</th></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:8px">{{feed}}-tonne ERF. Favourable: 15 kWh/kg plasma, mesophilic. Central: 12 kWh/kg, mesophilic. Tough: 10 kWh/kg, thermophilic (55 °C). Plasma heat = 60% of the electricity not stored in the products. Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a>.</p>
-<p style="margin-top:14px">Since the corrected biogas yield (about {{biogas_per_t}} m³ per tonne instead of 100), the torches make less heat per tonne of feed. In the central case they cover about {{heat_cover}} of the digester heat. A heat pump on the torch cooling water closes the rest with about {{heatpump_gwh}} GWh of electricity a year, already in the ledger and the costs. The tough case shows why the digesters should stay mesophilic (37 °C).</p>
+<p style="margin-top:14px">With dry feed (about {{biogas_per_t}} m³ of biogas per tonne) there is more methane, and so more torch heat, per tonne to warm. In the central case the torches cover about {{heat_cover}} of the digester heat. A heat pump on the torch cooling water closes the rest with about {{heatpump_gwh}} GWh of electricity a year, already in the ledger and the costs. The tough case shows why the digesters should stay mesophilic (37 °C).</p>
 <p>With pyrolysis added, the heat gap would grow to about {{bc_gap}} GWh, which is why the first blueprint's claim that waste heat removes all drying energy was withdrawn.</p>
 </div>
 </div></section>
 
 <section class="band tint"><div class="wrap">
 <div class="honest"><h3>What still needs proving</h3><ul>
-<li>How much solid fraction there really is, and how dry the press gets it. Both depend on the feedstock mix.</li>
+<li>How much solid fraction there really is, and how dry the press gets it. Both depend on the feed. Drying part of it with spare heat would cut the tonnes to ship.</li>
 <li>The price of the export outlet. Separated manure solids are a traded product, but the price swings with nutrient rules in the receiving regions.</li>
 <li>Which phosphorus recovery route fits, and at what cost: this belongs with the nitrogen and nutrient work.</li>
 <li>If the pyrolysis add-on is used: the carbon content and stability of high-ash digestate biochar must be tested and certified before it earns credits.</li>

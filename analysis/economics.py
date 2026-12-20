@@ -12,21 +12,19 @@ All figures are Class 5 estimates (+/- 30-50%) for discussion, not for investmen
 """
 import json, math, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from ledger import FLANDERS, CASES, SITES, ledger, region, gas, CB_CARBON   # noqa: E402
+from ledger import FLANDERS, CASES, SITES, STREAMS, ledger, region, gas, available_t, CB_CARBON   # noqa: E402
 
 REG = FLANDERS
 WACC, YEARS = 0.08, 20
 CRF = WACC / (1 - (1 + WACC) ** -YEARS)          # capital recovery factor, ~0.102
 SLUDGE_T = 0                                      # optional sludge line (10,000 t when installed); not in the standard ERF since Dec 2026
-CLEAN_FEED_T = 190_000                            # clean-line feedstock that a feedstock price applies to
-SOLID_DIGESTATE_T = 30_000                        # pressed solid fraction, ~28% dry matter
 
 # ---------------------------------------------------------------- capital (EUR million, low-high, Class 5)
 # Reference costs are for the blueprint plant: 200,000 t feed, 20 million m3 biogas, 8,000 t CH4, ~6 MW.
 # Each module scales with its own driver to the power given (economies of scale).
 CAPEX = {
     "core": {   # every site: (low, high, driver, exponent)
-        "Anaerobic digesters (x4)": (18.0, 24.0, "feed", 0.75),
+        "Anaerobic digesters (x4)": (18.0, 24.0, "biogas", 0.75),   # sized by gas (organic load); x dry-feed factor below
         "Civil works, buffer ponds, battery": (6.0, 10.0, "feed", 0.75),
         "Mechanical separation and membranes (UF/RO)": (4.5, 7.0, "feed", 0.75),
         "Biogas cleaning and upgrading": (2.5, 4.5, "biogas", 0.70),
@@ -40,7 +38,7 @@ CAPEX = {
     "use": {"CO2 compression and line to greenhouses": (1.0, 2.0, "co2", 0.60)},
 }
 REF = dict(feed=200_000, biogas=20e6, ch4=8_000, power=41.0, co2=17_800)
-def capex_modules(site, L=None, feed_t=None):
+def capex_modules(site, L=None, feed_t=None, dry_factor=1.0):
     s = SITES[site]
     mods = dict(CAPEX["core"])
     mods.update(CAPEX["pipeline"] if s["h2"] == "pipeline" else CAPEX["urea"])
@@ -50,23 +48,25 @@ def capex_modules(site, L=None, feed_t=None):
         return {k: (v[0], v[1]) for k, v in mods.items()}
     drv = dict(feed=feed_t / REF["feed"], biogas=L["biogas_m3"] / REF["biogas"], ch4=L["ch4_t"] / REF["ch4"],
                power=L["gwh"] / REF["power"], co2=L["co2_t"] / REF["co2"])
-    return {k: (v[0] * drv[v[2]] ** v[3], v[1] * drv[v[2]] ** v[3]) for k, v in mods.items()}
+    out = {k: (v[0] * drv[v[2]] ** v[3], v[1] * drv[v[2]] ** v[3]) for k, v in mods.items()}
+    d = "Anaerobic digesters (x4)"; out[d] = (out[d][0] * dry_factor, out[d][1] * dry_factor)   # dry/plug-flow premium (ASSUMPTION)
+    return out
 def capex(site, k, L=None, feed_t=None):
     if L is None:
         reg = REG if feed_t is None else region(REG, feed_t)
         L = ledger(reg, CASES[k], site); feed_t = reg["facility_t"]
-    m = capex_modules(site, L, feed_t)
+    m = capex_modules(site, L, feed_t, CASES[k]["dry_factor"])
     lo = sum(v[0] for v in m.values()); hi = sum(v[1] for v in m.values())
     return {"low": hi, "central": (lo + hi) / 2, "high": lo}[k], lo, hi   # "low" case = expensive plant
 
 # ---------------------------------------------------------------- prices and running costs
 ECON = {
     "low": dict(h2=3.0, cb=400, cb_dur=400, urea=550, power=130, co2_ts=150, co2_sale=0, sludge_fee=70, sludge_out=0.7,
-                urea_premium=0, minor=0.2, digestate=-25, fte=45, maint=0.04, consumables=1.2),
+                urea_premium=0, minor=0.2, digestate=-25, grid_gas=110, fte=45, maint=0.04, consumables=1.2),
     "central": dict(h2=4.0, cb=950, cb_dur=950, urea=620, power=100, co2_ts=125, co2_sale=20, sludge_fee=100, sludge_out=0.5,
-                    urea_premium=0, minor=0.5, digestate=-10, fte=35, maint=0.03, consumables=0.8),
+                    urea_premium=0, minor=0.5, digestate=-15, grid_gas=100, fte=35, maint=0.03, consumables=0.8),
     "high": dict(h2=5.5, cb=1200, cb_dur=1200, urea=700, power=75, co2_ts=100, co2_sale=40, sludge_fee=120, sludge_out=0.3,
-                 urea_premium=0, minor=0.8, digestate=0, fte=28, maint=0.025, consumables=0.5),
+                 urea_premium=0, minor=0.8, digestate=-5, grid_gas=90, fte=28, maint=0.025, consumables=0.5),
 }
 SOURCES = {
     "h2": "Grey hydrogen costs about EUR 4.5-5/kg with gas near EUR 80/MWh (early Dec 2026) and a little over EUR 2/kg at EUR 30-40 gas (ACER). A 20-year plant should not bank on today's gas spike: central EUR 4/kg. A refinery replacing grey hydrogen also avoids ~9 kg CO2/kg under the EU ETS (~EUR 0.7/kg at EUR 80/t).",
@@ -75,8 +75,11 @@ SOURCES = {
     "power": "Belgian day-ahead averaged EUR 82.6/MWh in 2025 (Electricity Maps); central all-in EUR 100/MWh incl. grid fees for a ~6 MW high-voltage connection; high case = a renewable PPA at ~EUR 75.",
     "co2_ts": "North Sea CO2 transport and storage could cost EUR 100-150/t (Table.Media, Feb 2026, on new forecasts).",
     "fte": "24/7 operation in shifts: 28-45 people at EUR 80,000 all-in.",
+    "digestate": "EUR per tonne of pressed solid digestate (negative = the ERF pays). A Dutch pig farmer pays ~EUR 17/t to export hygienised thick fraction (Varkensbedrijf); the ERF's P-rich solids face the same market.",
+    "grid_gas": "Certified manure biomethane drawn from the grid, EUR/MWh: ACER put TTF + manure GO at EUR 103/MWh in 2025; Dutch unsubsidised manure GOs alone reached EUR 124/MWh in March 2026 (Platts).",
 }
 STAFF_COST = 0.08    # EUR M per FTE
+HHV = 15.4           # MWh per t CH4
 
 FILLER = dict(low=150, central=400, high=600)   # EUR/t: low-grade filler price for carbon in concrete/asphalt/soil (paper: ~EUR 400)
 
@@ -90,11 +93,14 @@ class filler_prices:
         for k, v in self.old.items(): ECON[k]["cb_dur"] = v
 
 
-def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t=None):
+def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t=None, reg=None):
     """One facility, one year, EUR million. credits: dict of EUR/t per credit type, or None for the base case.
-    feed_t: facility size in tonnes of wet feed per year (default: REG facility_t)."""
+    feed_t: facility size in tonnes of wet feed per year (default: REG facility_t).
+    feed_price: EXTRA EUR per tonne on top of each stream's own price (negative = extra gate fee).
+    reg: a region dict (e.g. with a gas_feed) instead of REG."""
     e, f = ECON[k], CASES[k]
-    reg = REG if feed_t is None else region(REG, feed_t)
+    reg = reg or REG
+    if feed_t is not None: reg = region(reg, feed_t)
     T = reg["facility_t"]; x = T / 200_000
     clean_t = T - SLUDGE_T
     L = ledger(reg, f, site)
@@ -112,7 +118,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         "Sludge gate fees": SLUDGE_T * e["sludge_fee"] / 1e6,
         "CO2 to greenhouses": co2_used * e["co2_sale"] / 1e6,
         "Liquid fertiliser and other minor sales": e["minor"] * x,
-        "Feedstock gate fees": max(0, -feed_price) * clean_t / 1e6,
+        "Feedstock gate fees": max(0, -(L["feed"]["price"] + feed_price)) * clean_t / 1e6,
     }
     cost = {
         f"Electricity ({L['gwh']:.0f} GWh)": L["gwh"] * e["power"] / 1000,
@@ -120,9 +126,10 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         "Maintenance, insurance, overheads": cx * (e["maint"] + 0.01),
         "Membranes, chemicals, plasma consumables, lab": e["consumables"] * x ** 0.7,
         "CO2 transport and storage": co2_stored / 0.9 * e["co2_ts"] / 1e6 if s["co2"] == "storage" else 0,  # pay per tonne shipped
-        "Solid digestate out as soil improver": -T * 0.15 * e["digestate"] / 1e6,
+        "Solid digestate out (export or composting)": -L["solids_t"] * e["digestate"] / 1e6,
         "Off-site incineration of sludge solids": e["sludge_out"] * SLUDGE_T / 10_000,
-        "Feedstock bought from farmers": max(0, feed_price) * clean_t / 1e6,
+        "Feedstock bought from farmers": max(0, L["feed"]["price"] + feed_price) * clean_t / 1e6,
+        "Gas drawn from the grid": L["grid_ch4"] * HHV * e["grid_gas"] / 1e6,
     }
     cred = {}
     if credits:
@@ -165,15 +172,15 @@ def biochar_addon(k, feed_t=None):
     pyro_heat = {"low": 6.3, "central": 7.6, "high": 9.0}[k] * x
     spare = L["plasma_heat_gwh"] - L["digester_gwh"]               # negative = the digesters already need a top-up
     heat_gap = max(0, drying - pyro_heat - max(0, spare))
-    yearly = (biochar_t * price + removal * credit) / 1e6 + T * 0.15 * (-e["digestate"]) / 1e6 \
+    yearly = (biochar_t * price + removal * credit) / 1e6 + L["solids_t"] * (-e["digestate"]) / 1e6 \
         - heat_gap / 2.5 * e["power"] / 1000 - cx * (e["maint"] + 0.02) - 4 * STAFF_COST
     return dict(capex=cx, yearly=yearly, net=yearly - cx * CRF, removal=removal, biochar_t=biochar_t,
                 drying=drying, heat_gap=heat_gap, sales=biochar_t * price / 1e6, credits=removal * credit / 1e6)
 
 # ---------------------------------------------------------------- facility size (per region)
-SIZE = dict(density_t_km2=250,   # collectable feedstock per km2 per year for one plant (Flanders 8.44 Mt / 13,625 km2 = 620; ~40% available)
+SIZE = dict(density_t_km2=available_t() / FLANDERS["area_km2"],   # ERF feed per km2 per year (Flanders ~2.5 Mt / 13,625 km2)
             road_factor=1.3, eur_tkm=0.15, eur_t_fixed=2.5, scale_exp_core=0.75, scale_exp_plasma=0.90, staff_exp=0.5,
-            return_share=0.2)   # liquid-fertiliser concentrate and solids trucked back out, per tonne in
+            return_share=0.7)   # solid digestate and liquid fertiliser trucked back out, per tonne in (dry feed: ~70% of the mass returns)
 def haul(size_t, s=SIZE, density=None):
     radius = math.sqrt(size_t / (math.pi * (density or s["density_t_km2"])))
     km = 2 / 3 * radius * s["road_factor"]
@@ -197,7 +204,6 @@ HUB = dict(spoke_t=60_000,             # typical large Flemish farm digester sca
            biomethane_cost=(61, 80),    # EUR/MWh production cost: ACER 2025 average 61; Ifri June 2026: 75-80 average
            go_manure_2025=103 - 37.7,   # ACER: TTF + manure GO 103 vs TTF 37.7 EUR/MWh in 2025 (DK/NL/DE markets)
            hub_ch4_t=100_000)           # one Antwerp hub = 12.5 standard facilities' methane
-HHV = 15.4   # MWh per t CH4
 def split_value_per_mwh(k):
     e = ECON[k]
     v = 250 * e["h2"] + 0.75 * 0.95 * (e["cb"] + e["cb_dur"]) / 2 - 250 * (12 + 3) / 1000 * e["power"]   # per t CH4; plasma + compression
@@ -222,7 +228,8 @@ def hub_and_spoke(k="central"):
     out["spoke_haul_km"] = haul(HUB["spoke_t"])["km"]
     return out
 
-def giant_antwerp(total_t=8.44e6, avg_road_km=75):
+def giant_antwerp(total_t=None, avg_road_km=75):
+    total_t = total_t or available_t()
     trucks = total_t / 27
     return dict(t=total_t, truckloads_per_workday=trucks / 250, transport_meur=total_t * (avg_road_km * SIZE["eur_tkm"] + SIZE["eur_t_fixed"]) / 1e6,
                 truck_co2_t=total_t * avg_road_km * 0.09 / 1000)
@@ -243,7 +250,7 @@ def r(x, n=0.1):
 
 # ---------------------------------------------------------------- levers: what makes a facility pay (central case)
 LEVERS = [
-    ("Gate fee EUR 15/t from farmers", dict(feed=-15)),
+    ("Gate fee EUR 15/t more on all feed", dict(feed=-15)),
     ("Hydrogen EUR 4.70/kg (buyer saves EU carbon permits)", dict(h2=4.7)),
     ("Power EUR 80/MWh via a wind/solar contract", dict(power=80)),
     ("BioCCS removal credits EUR 200/t (port)", dict(credits=dict(bioccs=200, solid_c=0))),
