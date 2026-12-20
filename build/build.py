@@ -23,7 +23,25 @@ EXTRA = [("plan", "The plan")]
 REGIONS = [("flanders", "Flanders", "Full blueprint: new ERFs on dry farm waste"),
            ("denmark", "Denmark", "First model: a split module at an existing biogas plant")]
 # pages whose numbers are still Flanders-only (they get a note under the header)
-FLANDERS_PAGES = {t[0] for t in THEMES} | {"ledger", "economics", "plan", "nitrogen", "risks", "value", "faq"}
+FLANDERS_PAGES = {"risks", "value", "faq"}   # general pages whose worked examples are Flemish
+# route pages: a short "in your region" box under the page head. None = not researched yet for that region.
+FL_ROUTE = "The numbers on this page are for a standard Flemish ERF of {{feed}} t of dry farm waste a year."
+ROUTE_NOTES = {
+    "methane": dict(denmark="Denmark already digests about a third of its slurry and manure, in about 60 plants on the gas grid, so an ERF there adds no digesters. Danish plants lose 2.8% of their methane on average (Danish Energy Agency, 80 plants)."),
+    "hydrogen": dict(denmark="In Denmark the hydrogen goes to green urea until the pipeline to Germany opens (end of 2031 at the earliest): about {{dk_h2}} t of hydrogen a year per module."),
+    "carbon": dict(denmark="A Danish module makes about {{dk_cb}} t of carbon black a year. Danish and nearby buyers are not researched yet."),
+    "digestate": dict(denmark="Unchanged in Denmark: the split module takes only the cleaned gas, and the digestate goes back to the farmers' fields as it does today."),
+    "rock": dict(denmark=None),
+    "nutrients": dict(denmark="A Danish module makes about {{dk_urea}} t of green urea a year. The manure nutrients stay in the digestate and go back to the farmers, as today."),
+    "sludge": dict(denmark=None),
+    "water": dict(denmark="Unchanged in Denmark: the water stays in the digestate, which the existing plant returns to the fields."),
+    "co2": dict(denmark="In Denmark the urea takes about {{dk_urea_co2}} t a year of the plant's own CO₂. Danish plants can ship CO₂ to Greensand storage since September 2026; plants that do should keep doing that."),
+}
+def route_box(tid):
+    n = ROUTE_NOTES.get(tid, {})
+    dk = f'<div data-region="denmark" hidden><p>{n["denmark"]} <a href="/denmark">Denmark</a></p></div>' if n.get("denmark") else ""
+    return ('<section class="band regionbox"><div class="wrap"><div class="regional"><div data-region="flanders"><p>'
+            + FL_ROUTE + ' <a href="/flanders">Flanders</a></p></div>' + dk + '</div></div></section>')
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">'
 
@@ -124,12 +142,12 @@ RJS = ("<script>{const D='" + REGIONS[0][0] + "',N=" + json.dumps({r[0]: r[1] fo
        "const m=b.querySelector(':scope>.rmiss');if(m){m.hidden=hit;m.querySelector('b').textContent=N[v]}"
        "})};"
        "document.querySelectorAll('select.region').forEach(s=>s.addEventListener('change',e=>apply(e.target.value)));apply(r)}</script>")
-NOTE = ('<div class="regionnote"><div class="wrap">The numbers on this page are for <b>Flanders</b>, the first region. '
+NOTE = ('<div class="regionnote"><div class="wrap">The worked examples on this page use <b>Flanders</b>, the first region. '
         '<a href="/regions">Other regions</a> · <a href="/denmark">Denmark (first model)</a></div></div>')
 
 
 def page(pid, title, body, desc):
-    body = fill(body).replace('<div class="regional">', '<div class="regional">' + RSWITCH)
+    body = re.sub(r'(<div class="regional"[^>]*>)', lambda mo: mo.group(1) + RSWITCH, fill(body))
     if pid in FLANDERS_PAGES:
         body = NOTE + body
     return f'''<!DOCTYPE html>
@@ -151,7 +169,7 @@ def theme_page(i, t):
     nxt += f'<a href="/{next_t[0]}">{next_t[3]} →</a>' if next_t else '<a href="/plan">The plan →</a>'
     nxt += "</div></section>"
     headband = f'''<section class="band pagehead"><div class="wrap">{tile(t, link=False)}<div><h1>{head_title}</h1><p>{desc}</p></div></div></section>'''
-    return page(tid, f"{name} | Elementals", headband + rest + nxt, desc)
+    return page(tid, f"{name} | Elementals", headband + route_box(tid) + rest + nxt, desc)
 
 
 def main():

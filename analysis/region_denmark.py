@@ -116,4 +116,16 @@ def tokens():
     c = country(0.25)
     T["dk_cty_mod"] = f"{c['modules']:.0f}"; T["dk_cty_rem"] = f"{c['removal'] / 1e6:.2f}"; T["dk_cty_vs"] = f"{c['vs_inject_now'] / 1e6:.2f}"
     T["dk_grid"] = str(DENMARK["grid_g"]["central"]); T["dk_power"] = f"€{DENMARK['power']['central']}"
+    # ledger lines for one module, split minus inject, t CO2e/yr (fossil gas fills the gap today)
+    x = split_minus_inject(k, f=1.0, leak=0.01, grid_g=DENMARK["grid_g"][k], h2_use="urea"); q = DENMARK["plant_ch4_t"]
+    lines = dict(l_rem="carbon in durable uses", l_cbprod="furnace black: production", l_cbeol="furnace black: end-of-life CO2",
+                 l_urea="fossil urea replaced", l_fill="fossil gas filling the gap", l_leak="its upstream methane leak")
+    for t, name in lines.items():
+        for box in ("removed", "avoided", "emitted"):
+            if name in x[box]: T["dk_" + t] = fmt(x[box][name] * q, 100)
+    T["dk_l_power"] = fmt(next(v for kk, v in x["emitted"].items() if kk.startswith("electricity")) * q, 100)
+    T["dk_l_R"] = fmt(x["R"] * q, 100); T["dk_l_A"] = fmt(x["A"] * q, 100); T["dk_l_E"] = fmt(x["E"] * q, 100); T["dk_l_net"] = fmt(x["diff"] * q, 100)
+    T["dk_plant_loss"] = fmt(q / (1 - 0.028) * 0.028 * 28, 100)   # 2.8% loss at the plant, t CO2e/yr, happens either way
+    T["dk_urea_co2"] = fmt(m["urea"] * 44.01 / 60.06, 100)   # CO2 bound in the urea, taken from the plant's biogas
+    c = country(0.25); T["dk_cty_ch4"] = fmt(c["ch4"] / 1000, 1)
     return T

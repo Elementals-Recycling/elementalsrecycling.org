@@ -1,5 +1,6 @@
-<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>Economics: does an ERF pay?</h1><p>Running costs, profit and pay-back for one standard {{feed}}-tonne ERF in Flanders, with carbon credits kept as a separate layer on top. The short answer: with no support at all only a rural (urea) site pays, and only just; with four ordinary levers every site type earns {{lev_all_rng}} million a year on top of an 8% return.</p></div></div></section>
+<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>Economics: does an ERF pay?</h1><p>Running costs, profit and pay-back of an ERF, per region, with carbon credits kept as a separate layer on top. Every figure assumes the capital is paid back at 8% a year over 20 years.</p></div></div></section>
 
+<div class="regional sections"><div data-region="flanders">
 <section class="band"><div class="wrap two">
 <div>
 <h2>The short version</h2>
@@ -344,6 +345,32 @@
 <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">More detail: machine prices</summary><p style="font-size:15px;margin-top:8px">Each machine group in million euros, starting at the price we use now for the chosen site type and size. If you know a real price, set it here. Changing the site type or size, or pressing a preset, resets them. The "Capital cost" slider above then moves the total up or down for general uncertainty.</p><div id="ecosl2"></div></details>
 </div>
 </div></section>
+</div><div data-region="denmark" hidden>
+<section class="band"><div class="wrap two">
+<div>
+<h2>The short version: Denmark</h2>
+<ol class="steps b" style="margin-top:16px">
+<li><b>No digesters to pay for</b>A Danish split module sits beside a biogas plant that already exists. It pays for plasma torches, a urea unit and a grid connection: about €{{dk_capex}} million, or €{{dk_capex_pipe}} million once hydrogen can go by pipeline (end of 2031 at the earliest).</li>
+<li><b>It pays for the gas instead</b>The plant gives up the biomethane it would have injected: the gas price, its guarantee of origin and, for subsidised plants, the state premium. That is the module's biggest cost.</li>
+<li><b>Break-even at about {{dk_be}} per MWh</b>Urea and carbon black bring in about €{{dk_rev}} million a year; running costs are about €{{dk_opex}} million and capital at 8% about €{{dk_capch}} million. What is left can pay up to {{dk_be}} per MWh for the gas (range {{dk_be_rng}} between the bad and the good market).</li>
+<li><b>So start with plants that earn less per MWh</b>Plants without subsidy, or whose 20-year premium is ending, are the first targets. The newest subsidised plants earn too much from injecting.</li>
+<li><b>Removal is a by-product</b>Each €10/MWh more for the gas costs about {{dk_per10}} per tonne of CO₂ removed. Removal credits for carbon in concrete and asphalt do not exist yet.</li>
+</ol>
+</div>
+<div>
+<div class="scroll"><table>
+<tbody>
+<tr><td>Investment</td><td class="n">€{{dk_capex}}M</td></tr>
+<tr><td>Sales: {{dk_urea}} t urea, {{dk_cb}} t carbon black</td><td class="n">€{{dk_rev}}M a year</td></tr>
+<tr><td>Running costs ({{dk_gwh}} GWh at {{dk_power}}/MWh, staff, upkeep)</td><td class="n">€{{dk_opex}}M a year</td></tr>
+<tr><td>Capital, 8% over 20 years</td><td class="n">€{{dk_capch}}M a year</td></tr>
+<tr><td><b>Gas worth €50 / €70 / €90 per MWh</b></td><td class="n"><b>{{dk_profit50}}M / {{dk_profit70}}M / {{dk_profit90}}M</b></td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:12px">Central case, one module beside a plant the size of Korskro ({{dk_ch4}} t methane a year). Machine prices are scaled from the Flemish ERF plus 15% for tie-in, so the machine-price section of the Flemish version applies here too. Class 5 estimates.</p>
+<p>Not yet worked out for Denmark: the levers, carbon credits, the what-ifs and the calculator. <a href="/denmark">The Denmark page</a> lists the open questions.</p>
+</div>
+</div></section>
+</div></div>
 
 <section class="band"><div class="wrap src">
 <b>Sources and assumptions</b>

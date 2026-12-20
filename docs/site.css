@@ -223,3 +223,9 @@ html.menu-open .nav{z-index:40}
 .regtab td,.regtab th{vertical-align:top}
 html:not(.js) .regsel{display:none}
 .regsel.inmenu span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8fc3dc;font-weight:700}
+.regional.sections>.rswitch{max-width:1240px;margin:18px auto 0;padding:0 max(5vw,16px)}
+.regional.sections>.rmiss{max-width:1240px;margin:18px max(5vw,16px)}
+@media(min-width:1340px){.regional.sections>.rmiss{margin:18px auto}}
+.regionbox{padding-block:14px 0}
+.regionbox .regional{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px}
+.regionbox p{margin:6px 0}
