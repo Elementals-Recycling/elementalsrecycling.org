@@ -19,6 +19,12 @@
 <div class="fact b"><strong>{{dk_l_A}} t</strong><p>CO₂e of fossil emissions avoided: green urea replacing fossil urea, carbon black replacing oil-based black.</p><small><a href="/denmark">Denmark, central case</a></small></div>
 <div class="fact"><strong>{{dk_l_E}} t</strong><p>CO₂e emitted because of the split: fossil gas that fills the gap in the grid, its upstream leak, and electricity.</p><small><a href="/denmark">Denmark, central case</a></small></div>
 </div>
+</div><div data-region="california" hidden>
+<div class="facts" style="margin-top:0">
+<div class="fact g"><strong>{{ca_l_R}} t</strong><p>CO₂ booked as removal per year by a California split module: carbon in concrete, asphalt and soil (no certification route yet).</p><small><a href="/california">California, central case</a></small></div>
+<div class="fact b"><strong>{{ca_l_A}} t</strong><p>CO₂e of fossil emissions avoided: green urea and carbon black replacing fossil ones.</p><small><a href="/california">California, central case</a></small></div>
+<div class="fact"><strong>{{ca_l_E}} t</strong><p>CO₂e emitted because of the split: fossil gas filling the gap and its leak, and electricity at {{ca_grid}} g/kWh.</p><small><a href="/california">California, central case</a></small></div>
+</div>
 </div></div>
 </div></section>
 
@@ -62,6 +68,15 @@
 <tr><th colspan="2">Net, compared with injecting</th><th class="n">+{{dk_l_net}}</th></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px">Not in the table because they happen either way: the digesters, the plant's methane loss (2.8% on average in Denmark, about {{dk_plant_loss}} t CO₂e a year at this plant) and the plant's other CO₂. The model assumes a plant that does not store its CO₂; at a plant that does, the {{dk_urea_co2}} t the urea takes would be storage lost. Once Danish gas is all biogas, no fossil gas fills the gap and the net rises to about +{{dk_vs_2034}} t. <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/region_denmark.py" rel="noopener">analysis/region_denmark.py</a></p>
+</div><div data-region="california" hidden>
+<p style="margin-top:14px;color:var(--soft)">A split module at a California dairy biogas hub, {{ca_ch4}} t of biomethane a year that would otherwise be injected into the grid. Hydrogen goes to urea. Tonnes of CO₂-equivalent a year, compared with injecting the same gas.</p>
+<div class="scroll"><table style="margin-top:16px"><tbody>
+<tr><th colspan="2">Removal</th></tr><tr><td>Solid carbon in durable uses</td><td class="n">{{ca_l_R}}</td></tr>
+<tr><th colspan="2">Avoided</th></tr><tr><td>Green urea replacing fossil urea ({{ca_urea}} t)</td><td class="n">{{ca_l_urea}}</td></tr><tr><td>Carbon black replacing furnace black, making it and end of life</td><td class="n">{{ca_l_cb}}</td></tr>
+<tr><th colspan="2">Emitted because of the split</th></tr><tr><td>Fossil gas filling the gap, and its upstream leak</td><td class="n">−{{ca_l_fill}}</td></tr><tr><td>Electricity: {{ca_gwh}} GWh at {{ca_grid}} g CO₂e/kWh</td><td class="n">−{{ca_l_power}}</td></tr>
+<tr><th>Net, compared with injecting</th><th class="n">+{{ca_l_net}}</th></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">The dairy digesters and their methane savings happen either way and are left out. The urea takes about {{ca_urea_co2}} t of the hub's CO₂, which most upgrading plants release to the air today. <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/region_california.py" rel="noopener">analysis/region_california.py</a></p>
 </div></div>
 </div></section>
 
@@ -97,6 +112,11 @@
 </div>
 <p style="margin-top:18px">There is one site type so far: a module beside an existing plant, with urea. Port modules with a hydrogen pipeline come after 2031.</p>
 </div>
+</div><div data-region="california" hidden>
+<div>
+<h2>California as a whole</h2>
+<p style="margin-top:14px">Not worked out yet. Dairy and livestock make more than half of California's methane, and digesters are spreading fast, so the gas supply is large. How much of it could be split depends on the fuel-credit question on the <a href="/california">California page</a>.</p>
+</div>
 </div></div>
 </div></section>
 
@@ -117,6 +137,12 @@
 <h2>Inject or split: the climate side</h2>
 <p style="margin-top:14px">In Denmark the gas is not burned on site but injected into the grid, so the fair comparison is injecting against splitting. Splitting {{dk_ch4}} t of biomethane comes out about {{dk_vs_now}} t CO₂e a year ahead while fossil gas still fills the gap in the grid, and about {{dk_vs_2034}} t ahead once Danish gas is all biogas. The line-by-line table above shows how.</p>
 <div class="cta"><a class="btn b" href="/denmark">The Denmark model</a></div>
+</div>
+</div><div data-region="california" hidden>
+<div>
+<h2>Inject or split: the climate side</h2>
+<p style="margin-top:14px">As in Denmark, California's dairy gas goes into the grid, so the comparison is injecting against splitting. A module comes out about {{ca_l_net}} t CO₂e a year ahead, less than in Denmark because the power grid is dirtier ({{ca_grid}} g/kWh). A solar contract would raise it.</p>
+<div class="cta"><a class="btn b" href="/california">The California model</a></div>
 </div>
 </div></div></div></section>
 

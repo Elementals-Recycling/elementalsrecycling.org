@@ -21,7 +21,8 @@ EXTRA = [("plan", "The plan")]
 
 # id, name, one-line status. The first is the default region.
 REGIONS = [("flanders", "Flanders", "Full blueprint: new ERFs on dry farm waste"),
-           ("denmark", "Denmark", "First model: a split module at an existing biogas plant")]
+           ("denmark", "Denmark", "First model: a split module at an existing biogas plant"),
+           ("california", "California", "First model: a split module at a dairy biogas hub")]
 # pages whose numbers are still Flanders-only (they get a note under the header)
 FLANDERS_PAGES = {"risks", "value", "faq"}   # general pages whose worked examples are Flemish
 # route pages: a short "in your region" box under the page head. None = not researched yet for that region.
@@ -37,9 +38,20 @@ ROUTE_NOTES = {
     "water": dict(denmark="Unchanged in Denmark: the water stays in the digestate, which the existing plant returns to the fields."),
     "co2": dict(denmark="In Denmark the urea takes about {{dk_urea_co2}} t a year of the plant's own CO₂. Danish plants can ship CO₂ to Greensand storage since September 2026; plants that do should keep doing that."),
 }
+CA_NOTES = {
+    "methane": "California pipes raw biogas from groups of dairy digesters to one upgrading hub; dairy and livestock make more than half of the state's methane. An ERF there adds no digesters.",
+    "hydrogen": "In California the hydrogen goes to green urea for Central Valley farms. Whether plasma hydrogen from dairy gas can keep the state's avoided-methane fuel credit is the open question.",
+    "carbon": "A California module makes about {{ca_cb}} t of carbon black a year. Buyers not researched yet.",
+    "digestate": "Unchanged in California: the digestate stays on the dairies.",
+    "nutrients": "A California module makes about {{ca_urea}} t of green urea a year; the manure nutrients stay on the dairies.",
+    "water": "Unchanged in California: the water stays with the dairies' digestate.",
+    "co2": "In California the urea takes about {{ca_urea_co2}} t a year of the hub's CO₂. The state's first CO₂ store opened at Elk Hills, Kern County, in May 2026.",
+}
 def route_box(tid):
     n = ROUTE_NOTES.get(tid, {})
     dk = f'<div data-region="denmark" hidden><p>{n["denmark"]} <a href="/denmark">Denmark</a></p></div>' if n.get("denmark") else ""
+    if tid in CA_NOTES:
+        dk += f'<div data-region="california" hidden><p>{CA_NOTES[tid]} <a href="/california">California</a></p></div>'
     return ('<section class="band regionbox"><div class="wrap"><div class="regional"><div data-region="flanders"><p>'
             + FL_ROUTE + ' <a href="/flanders">Flanders</a></p></div>' + dk + '</div></div></section>')
 
@@ -143,7 +155,7 @@ RJS = ("<script>{const D='" + REGIONS[0][0] + "',N=" + json.dumps({r[0]: r[1] fo
        "})};"
        "document.querySelectorAll('select.region').forEach(s=>s.addEventListener('change',e=>apply(e.target.value)));apply(r)}</script>")
 NOTE = ('<div class="regionnote"><div class="wrap">The worked examples on this page use <b>Flanders</b>, the first region. '
-        '<a href="/regions">Other regions</a> · <a href="/denmark">Denmark (first model)</a></div></div>')
+        '<a href="/regions">Other regions</a></div></div>')
 
 
 def page(pid, title, body, desc):
@@ -195,6 +207,7 @@ def main():
                              ("nitrogen", "Nitrogen | Elementals", "What an Elementals Recycling facility does with manure nitrogen in Flanders: liquid concentrate, ammonium sulphate, the urea idea, ammonia emissions, and why struvite comes from the sludge line."),
                              ("regions", "Regions | Elementals", "One idea, different regions: where Elementals Recycling has numbers, what kind of ERF fits each region, and which regions come next."),
                              ("flanders", "Flanders | Elementals", "Flanders, the first region of Elementals Recycling: new ERFs on dry farm waste. The full blueprint, ledger, economics and plan."),
+                             ("california", "California | Elementals", "California: dairy digesters piped to biogas hubs. A first model of an ERF split module at a hub, and why fuel credits decide whether splitting can pay there."),
                              ("denmark", "Denmark | Elementals", "Denmark: biogas already covers over 40% of Danish gas use. A first model of an ERF split module at an existing Danish biogas plant."),
                              ("faq", "Questions and criticism | Elementals", "Honest answers to the hardest questions about Elementals Recycling: biogas, methane leaks, plasma hydrogen, carbon credits, nitrogen and biochar.")):
         (OUT / f"{pid}.html").write_text(page(pid, title, (FRAG / f"{pid}.html").read_text(), desc))

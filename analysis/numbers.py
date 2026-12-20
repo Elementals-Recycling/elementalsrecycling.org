@@ -434,6 +434,8 @@ N["split_eur_mwh"] = f"€{EC.split_value_per_mwh('central'):.0f}"
 
 import region_denmark as _DK
 N.update(_DK.tokens())
+import region_california as _CA
+N.update(_CA.tokens())
 out = pathlib.Path(__file__).resolve().parent / "numbers.json"
 # absolute shortfalls for prose
 for _s in ("rural","park"):
