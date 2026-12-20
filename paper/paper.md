@@ -34,7 +34,7 @@ The nutrient side builds on years of work by Ghent University and the Biorefine 
 
 Nothing here is a new invention. What the blueprint adds is the combination, digestion, gas cleaning, methane splitting, nutrient recovery and CO₂ handling in one ERF, and an honest account of what it does for the climate and what it costs. That account keeps three boxes apart: carbon removed from the air for a century or more, fossil emissions avoided, and the ERF's own emissions. Only the first can ever earn a removal credit.
 
-Flanders is the first region worked out. It has a large manure nitrogen surplus, a dense gas and hydrogen network, a port with CO₂ storage plans and industrial hydrogen users, and a great deal of manure, most of it water. The network is built from what Flanders really has: about {{avail_t}} million tonnes a year of dry manure solids and green waste at the ERFs, and later gas from farm digesters (Section 8). Section 2 describes the ERF, Sections 3–6 the processes, Section 7 the capital costs, Section 8 the carbon ledger and the comparison with injecting biomethane, Section 10 the economics, and Section 12 the phased rollout. Every number in this paper is produced by code that anyone can read and run.
+Flanders is the first region worked out, and the body of this paper is written for it. Other regions follow as short annexes (Annex A: Denmark); the core, the chemistry and the carbon ledger method are the same everywhere. It has a large manure nitrogen surplus, a dense gas and hydrogen network, a port with CO₂ storage plans and industrial hydrogen users, and a great deal of manure, most of it water. The network is built from what Flanders really has: about {{avail_t}} million tonnes a year of dry manure solids and green waste at the ERFs, and later gas from farm digesters (Section 8). Section 2 describes the ERF, Sections 3–6 the processes, Section 7 the capital costs, Section 8 the carbon ledger and the comparison with injecting biomethane, Section 10 the economics, and Section 12 the phased rollout. Every number in this paper is produced by code that anyone can read and run.
 
 ## 2. Inside an ERF
 
@@ -619,3 +619,29 @@ To systematically derisk the capital investment and transition the ERF architect
 9. **Measure the feed:** the gas yield of Flemish thick fractions (fresh and stored), how much thick fraction, solid cattle manure and poultry manure farmers will actually deliver and at what price, whether ERF products count for the Flemish manure-processing obligation (VLM), and the real cost of dry digestion and of moving the solid digestate on.
 
 These priorities form the empirical basis for Phase 1 (proving the carbon black) and the Phase 2 slipstream micro-pilot outlined in Section 12.
+
+## Annex A. Region 2: Denmark (first model, December 2026)
+
+**What Denmark already has.** Denmark is the opposite case to Flanders. Biogas covered more than 40% of Danish gas use in 2025, and about 60 biogas plants feed the gas grid [A1, A2]. About {{dk_bm_twh}} TWh of biomethane was injected in the gas year to September 2025, roughly {{dk_bm_kt}},000 t of methane [A3]. Digesters take about a third of Danish slurry and manure, and the sector aims for 70% [A4]. Since September 2026, CO₂ from Danish biomethane plants can be shipped to Greensand, the first commercial CO₂ store in the EU (up to 400,000 t a year in phase 1) [A5]. The hydrogen pipeline to Germany is planned for the end of 2031 at the earliest [A6]. A nationwide measurement of 80 plants found an average methane loss of 2.8% of production [A7]. New plants receive a price premium per GJ injected for 20 years, and subsidised biomethane gets no guarantees of origin for export [A8].
+
+**The Danish ERF: a split module.** Denmark does not need new digesters to start; it needs a reason to split the gas instead of injecting it. The Danish ERF is a split module beside a large existing plant: plasma torches, a urea unit and a grid connection. It takes the cleaned biomethane, splits it, and turns the hydrogen into green urea until the pipeline opens. The urea takes about {{dk_urea_co2}} t a year of the plant's own CO₂. At a plant that already ships its CO₂ to storage, that would be storage lost, so the first modules belong at plants that do not store their CO₂ yet.
+
+**One module, central case.** For a plant the size of Korskro, about {{dk_ch4}} t of methane a year [A9]:
+
+| Item | Central case |
+|---|---|
+| Investment (urea unit included) | about €{{dk_capex}}M (€{{dk_capex_pipe}}M once hydrogen can go by pipeline) |
+| Sales: {{dk_urea}} t urea, {{dk_cb}} t carbon black | about €{{dk_rev}}M a year |
+| Running costs ({{dk_gwh}} GWh at {{dk_power}}/MWh, staff, upkeep) | about €{{dk_opex}}M a year |
+| Capital, 8% over 20 years | about €{{dk_capch}}M a year |
+| Most it can pay for the biomethane | {{dk_be}}/MWh (range {{dk_be_rng}}) |
+| Profit if the gas is worth €50 / €70 / €90 per MWh | {{dk_profit50}}M / {{dk_profit70}}M / {{dk_profit90}}M a year |
+
+Machine prices are scaled from the Flemish ERF (Section 7) plus 15% for tie-in; Class 5 estimates. Plants without subsidy, or whose premium is ending, are the first targets, because the newest subsidised plants earn more from injecting than a module can pay.
+
+**The ledger, compared with injecting the same gas** (t CO₂e a year, GWP100). Removal: carbon in durable uses {{dk_l_rem}}. Avoided: fossil urea replaced {{dk_l_urea}}; furnace black, production {{dk_l_cbprod}} and end of life {{dk_l_cbeol}}. Emitted because of the split: fossil gas filling the gap in the grid {{dk_l_fill}}, its upstream leak {{dk_l_leak}}, electricity at {{dk_grid}} g/kWh {{dk_l_power}}. Net: about +{{dk_l_net}} t a year while fossil gas fills the gap, and about +{{dk_vs_2034}} t once Danish gas is all biogas. The digesters, the plant's methane loss and its other CO₂ happen either way and are left out. Splitting a quarter of Danish biomethane would take about {{dk_cty_mod}} modules and remove about {{dk_cty_rem}} Mt of CO₂ a year.
+
+**Open questions.** What Danish plants really earn per MWh (gas, guarantee of origin and premium differ per plant); whether a plant could keep its premium when it splits instead of injects; Danish buyers for urea and carbon black. No Danish company or body has been asked or has agreed to anything.
+
+**Annex A sources.** [A1] Biogas Danmark / Energinet, January 2026. [A2] DK Havenergi, "60 biogas plants now deliver gas to the grid", April 2026. [A3] Mordor Intelligence, Denmark renewable gas from waste market, citing Energinet. [A4] Irish Farmers Journal, "Danish AD plants buy manure from livestock farms". [A5] World Oil, "INEOS launches EU's first full-scale offshore CO₂ storage operation", 18 September 2026. [A6] Clean Energy Wire, "Danish-German hydrogen pipeline delayed by three years". [A7] Danish Energy Agency, methane emissions from Danish biogas plants, version 1.1, November 2025. [A8] Enerdata, EC approval of the Danish biomethane aid scheme; Danish Energy Agency, consultation note on GOs for subsidised biomethane. [A9] Landbrugsavisen, Korskro plant. Model: analysis/region_denmark.py.
+
