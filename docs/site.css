@@ -205,3 +205,21 @@ html.menu-open .nav{z-index:40}
 @media(max-width:600px){.devtbl tr:first-child{display:none}.devtbl tr,.devtbl td{display:block;border:0}.devtbl tr{border-top:1px solid var(--line,#ddd);padding:8px 0}.devtbl td{padding:2px 0}.devtbl td.m{text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--soft);padding-top:10px}}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:11px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.fab:hover,.fab:focus-visible{background:#178a4b}.fab[hidden]{display:none}@media print{.fab{display:none}}
+/* regions: header select, inline number switch, Flanders note */
+.regsel{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#cfe4ee}
+.regsel select{font:600 15px "Source Sans 3",system-ui,sans-serif;color:#fff;background:#0d4a6c;border:1px solid #2a7aa5;border-radius:8px;padding:6px 8px;min-height:38px}
+.regsel.inmenu{display:flex;margin:0 0 14px;color:inherit}
+.regsel.inmenu select{flex:1}
+.js .regsel.inmenu{display:none}
+@media(max-width:700px){.regsel.top{display:none}.js .regsel.inmenu{display:flex}}
+.rswitch{display:none}
+.js .rswitch{display:flex;align-items:center;gap:8px;margin:10px 0 12px;font-size:14px}
+.rswitch span{opacity:.85}
+.rswitch select{font:600 14px "Source Sans 3",system-ui,sans-serif;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 8px;min-height:34px}
+.rswitch option{color:#0b1d28;background:#fff}
+.rmiss{padding:14px 16px;border:1px dashed currentColor;border-radius:8px;opacity:.85}
+.regionnote{background:var(--panel);border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.regionnote .wrap{padding-top:8px;padding-bottom:8px}
+.regtab td,.regtab th{vertical-align:top}
+html:not(.js) .regsel{display:none}
+.regsel.inmenu span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8fc3dc;font-weight:700}

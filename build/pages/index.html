@@ -1,10 +1,11 @@
 <section class="band hero"><div class="wrap">
 <h1>Organic waste: from carbon source to carbon sink.</h1>
 <p class="thesis">Biogenic methane is too valuable to burn. Split it: keep the carbon solid, turn the hydrogen into fertiliser or sell it to industry, and return the nutrients to the land.</p>
-<p class="lead" style="margin-top:14px">An Elementals Recycling Facility (<button type="button" class="term" aria-expanded="false" aria-controls="erf-tip">ERF</button>)<span class="tipbox" id="erf-tip" role="note" hidden>In Flemish, an <i>erf</i> is the yard around a farmhouse: where the manure, the harvest and the machines come together. An ERF is that yard for a whole region. <a href="/about">More about the name</a></span> digests the dry, gas-rich part of farm waste (the thick fraction of separated slurry, solid and poultry manure) together with green waste, and splits the methane they make (CH₄ → C + 2 H₂) instead of burning it. One standard ERF takes in {{feed}} t of this feed a year, keeps {{port_rem_k}} t of CO₂ out of the air (booked as removal; the carbon-black part cannot be certified yet), and avoids another {{port_avo_k}} t. Along the way it makes {{h2}} t of hydrogen for industry, {{carbon_sold}} t of solid carbon, fertiliser and clean water.</p>
+<p class="lead" style="margin-top:14px">An Elementals Recycling Facility (<button type="button" class="term" aria-expanded="false" aria-controls="erf-tip">ERF</button>)<span class="tipbox" id="erf-tip" role="note" hidden>In Flemish, an <i>erf</i> is the yard around a farmhouse: where the manure, the harvest and the machines come together. An ERF is that yard for a whole region. <a href="/about">More about the name</a></span> splits the methane from farm and food waste (CH₄ → C + 2 H₂) instead of burning it. Where few digesters exist, as in Flanders, it is a new plant that digests the dry, gas-rich part of farm waste. Where biogas is already big, as in Denmark, it is a split module added to a plant that is already running. <a href="/regions" style="color:#9ed6ff">Choose your region</a> to see the numbers that fit it.</p>
 <figure style="margin:0"><div id="machine" class="machine" role="group" aria-label="Interactive diagram: manure solids and green waste feed three clean digesters, and as an option gas from farm digesters arrives through the grid at the cleaning unit; as an option, sewage sludge feeds one isolated digester. The digesters make biogas; the cleaning unit separates it into biogenic CO₂ and methane. Plasma torches split the methane into solid carbon and hydrogen. Each site chooses where the hydrogen goes: a pipeline, or on to ammonia and urea. Urea also takes the CO₂; otherwise the CO₂ goes to storage or other uses. Digestate becomes clean water and a solid fraction used as soil improver; the optional sludge line yields struvite. Each part of the diagram is a button that opens a short explanation below it."></div>
 <div id="nodeinfo" class="nodeinfo" aria-live="polite" hidden></div>
 <figcaption style="font-size:15px;color:#b4cfdc;margin-top:6px">The digesters make biogas, about 55% methane and 45% CO₂, and the cleaning unit separates the two. Dashed lines are options and choices made per site: gas from farm digesters through the grid, hydrogen into a pipeline or on to ammonia and urea. Only urea needs the CO₂; otherwise it is stored or sold. <b style="color:#e3f2f9">Tap or click any part of the diagram</b> for a short explanation and its key numbers.</figcaption></figure>
+<div class="regional"><div data-region="flanders">
 <div class="figs">
 <div class="g"><strong>{{feed}} t</strong><span>of manure solids and green waste go into one standard ERF each year</span></div>
 <div class="g"><strong>{{port_rem_k}} t</strong><span>CO₂ booked as removal per ERF each year: stored CO₂, plus carbon in concrete, asphalt and soil (not yet certifiable)</span></div>
@@ -15,6 +16,17 @@
 </div>
 <p style="margin-top:14px;font-size:17px;color:#e3f2f9"><b>Cost:</b> about {{per_t_gap}} per tonne of CO₂ removed after product sales ({{fill_per_t_gap}} if the carbon for concrete and asphalt only fetches filler prices), against ~$670 for direct air capture. <a href="#cost" style="color:#9ed6ff">What it costs and what has to change</a></p>
 <p style="font-size:14px;color:#9fbccb;margin-top:12px">Figures are for one standard ERF treating {{feed}} tonnes of wet organic waste a year, Flanders has about {{avail_t}} million tonnes of this dry feed a year (range {{avail_rng}}), enough for about {{facilities}} of them. Farm digesters that send their gas through the grid could later add the equivalent of about {{t1_erfs}} more (<a href="/plan#network" style="color:#cfeaff">the plan</a>). That size came out of the <a href="/economics#size" style="color:#cfeaff">size analysis</a> as the most economical practical size. Carbon figures are central estimates for a port site that sends its hydrogen into a pipeline and its CO₂ to storage; every line, with its range, is in the <a href="/ledger" style="color:#cfeaff">carbon ledger</a>. All are Class 5 engineering projections from the Elementals Recycling Blueprint, pending pilot validation and a full life-cycle assessment.</p>
+</div><div data-region="denmark" hidden>
+<div class="figs">
+<div class="g"><strong>{{dk_ch4}} t</strong><span>of methane a year from one large Danish biogas plant, split instead of injected into the gas grid</span></div>
+<div class="g"><strong>{{dk_rem}} t</strong><span>CO₂ booked as removal per module each year: carbon in concrete, asphalt and soil (not yet certifiable). The plant's CO₂ is already stored.</span></div>
+<div class="b"><strong>+{{dk_vs_now}} t</strong><span>CO₂e a year better than injecting the same gas, while fossil gas still fills the gap</span></div>
+<div class="b"><strong>{{dk_urea}} t</strong><span>of green urea a year from the hydrogen, until Denmark's hydrogen pipeline opens</span></div>
+<div class="g"><strong>{{dk_be}}</strong><span>per MWh: the most a module can pay for the biomethane and still break even</span></div>
+<div class="b"><strong>{{dk_cty_rem}} Mt</strong><span>CO₂ removal a year if a quarter of Danish biomethane were split, in about {{dk_cty_mod}} modules</span></div>
+</div>
+<p style="font-size:14px;color:#9fbccb;margin-top:12px">A first model, December 2026. Figures are for one split module beside a biogas plant the size of Korskro, central case. Digesters, upgrading and CO₂ capture already exist there and are neither costed nor credited. All are Class 5 estimates. <a href="/denmark" style="color:#cfeaff">The Denmark page</a> has the sources and the open questions.</p>
+</div></div>
 </div></section>
 <script>{const b=document.querySelector('.term'),t=document.getElementById('erf-tip');if(b&&t){
 const place=()=>{const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);t.style.width=w+'px';t.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';t.style.top=(r.bottom+8)+'px'};
@@ -46,7 +58,7 @@ addEventListener('scroll',()=>{if(!t.hidden)set(false)},{passive:true});addEvent
 </div></section>
 
 
-<section class="band tint" id="cost"><div class="wrap two">
+<section class="band tint" id="cost"><div class="wrap"><div class="regional"><div data-region="flanders"><div class="two">
 <div>
 <p class="kicker" style="margin:0;font-weight:700;color:var(--blueink)">Carbon removal the products mostly pay for</p>
 <h2 style="margin-top:6px">{{per_t_gap}} per tonne of CO₂ removed</h2>
@@ -65,7 +77,24 @@ addEventListener('scroll',()=>{if(!t.hidden)set(false)},{passive:true});addEvent
 </div>
 <p class="src" style="margin-top:14px">About {{cb_dur}} of the {{port_rem}} t removed per year is carbon locked in concrete and asphalt, which cannot yet earn removal credits. All figures are Class 5 estimates.</p>
 </div>
-</div></section>
+</div></div><div data-region="denmark" hidden><div class="two">
+<div>
+<p class="kicker" style="margin:0;font-weight:700;color:var(--blueink)">Denmark: the gas already exists</p>
+<h2 style="margin-top:6px">The question is the gas price</h2>
+<p style="margin-top:14px;font-size:19px">A Danish module does not pay for digesters. It pays for the biomethane it splits instead of injecting it: the gas price, its guarantee of origin and, for subsidised plants, the state premium.</p>
+<p>In the central case a module earns about €{{dk_rev}} million a year from urea and carbon black, and costs about €{{dk_opex}} million to run and €{{dk_capch}} million a year in capital at 8%. That leaves room to pay up to <b>{{dk_be}} per MWh</b> for the gas (range {{dk_be_rng}}). Each €10/MWh more costs about {{dk_per10}} per tonne removed.</p>
+<p>So the first targets are plants without subsidy, or whose 20-year premium is ending, and not the newest subsidised plants.</p>
+<div class="cta"><a class="btn b" href="/denmark">The Denmark model</a></div>
+</div>
+<div>
+<div class="facts" style="margin-top:0">
+<div class="fact g"><strong>{{dk_profit50}}M</strong><p>a year per module if the gas is worth €50/MWh.</p></div>
+<div class="fact"><strong>{{dk_profit70}}M</strong><p>a year at €70/MWh.</p></div>
+<div class="fact b"><strong>{{dk_profit90}}M</strong><p>a year at €90/MWh.</p></div>
+</div>
+<p class="src" style="margin-top:14px">Central case, after capital at 8% over 20 years. Class 5 estimates; machine prices scaled from the Flemish ERF.</p>
+</div>
+</div></div></div></section>
 
 <section class="band tint"><div class="wrap">
 <h2>The numbers that make this urgent</h2>

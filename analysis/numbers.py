@@ -432,6 +432,8 @@ for _site in ("port", "rural"):
 N["gg_price"] = f"€{_gg0}"; N["gg_ch4"] = fmt(0.5 * _own, 100)
 N["split_eur_mwh"] = f"€{EC.split_value_per_mwh('central'):.0f}"
 
+import region_denmark as _DK
+N.update(_DK.tokens())
 out = pathlib.Path(__file__).resolve().parent / "numbers.json"
 # absolute shortfalls for prose
 for _s in ("rural","park"):

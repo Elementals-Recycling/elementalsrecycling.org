@@ -19,6 +19,12 @@ THEMES = [
 ]
 EXTRA = [("plan", "The plan")]
 
+# id, name, one-line status. The first is the default region.
+REGIONS = [("flanders", "Flanders", "Full blueprint: new ERFs on dry farm waste"),
+           ("denmark", "Denmark", "First model: a split module at an existing biogas plant")]
+# pages whose numbers are still Flanders-only (they get a note under the header)
+FLANDERS_PAGES = {t[0] for t in THEMES} | {"ledger", "economics", "plan", "nitrogen", "risks", "value", "faq"}
+
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">'
 
 
@@ -37,9 +43,12 @@ def nav(cur):
               ("The nine routes", [(r[0], r[3] + (" (option)" if r[0] in ("rock", "sludge") else "")) for r in THEMES]),
               ("Money", [("economics", "Economics"), ("economics#calculator", "Calculator")]),
               ("The plan", [("plan", "The plan"), ("plan#changes", "What changed since July"), ("about", "About us"), ("Elementals-Recycling-Blueprint.pdf", "The paper (PDF)")]),
+              ("Regions", [("regions", "All regions")] + [(r[0], r[1]) for r in REGIONS]),
               ("Questions", [("faq", "FAQ"), ("risks", "Risks and unknowns"), ("faq#words", "Glossary")])]
     q = "".join(link(h, l) for h, l in quick)
     g = "".join(f'<div class="grp"><p>{t}</p>{"".join(link(h, l) for h, l in items)}</div>' for t, items in groups)
+    opts = "".join(f'<option value="{r[0]}">{r[1]}</option>' for r in REGIONS)
+    sel = lambda i, c: f'<label class="regsel {c}"><span>Region</span><select class="region" id="{i}">{opts}</select></label>'
     js = ("<script>{const b=document.querySelector('.menubtn'),m=document.getElementById('menu'),sc=document.querySelector('.scrim'),l=b.querySelector('.lbl');"
           "const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o);sc.hidden=!o;l.textContent=o?'Close':'Menu';"
           "document.documentElement.classList.toggle('menu-open',o);if(o){const f=m.querySelector('a');f&&f.focus()}};"
@@ -47,9 +56,9 @@ def nav(cur):
           "m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});"
           "document.addEventListener('keydown',e=>{if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}})}</script>")
     return ('<header class="nav"><div class="wrap"><a class="brand" href="/"><b>ER</b>Elementals Recycling</a>'
-            f'<nav class="quick" aria-label="Main topics">{q}</nav>'
+            f'<nav class="quick" aria-label="Main topics">{q}</nav>' + sel("region-top", "top") +
             '<button type="button" class="menubtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button></div></header>'
-            f'<nav class="sidepanel" id="menu" aria-label="Site menu"><div class="grps">{g}</div><a class="cta" href="/#join">Get involved</a></nav><div class="scrim" hidden></div>'
+            f'<nav class="sidepanel" id="menu" aria-label="Site menu">{sel("region-menu", "inmenu")}<div class="grps">{g}</div><a class="cta" href="/#join">Get involved</a></nav><div class="scrim" hidden></div>'
             + js)
 
 
@@ -81,7 +90,7 @@ def grouped_table():
 
 
 FOOT_T = '''<footer class="band"><div class="wrap">
-<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery in Flanders.</div>
+<div><b>Elementals Recycling</b>Returning waste to its elemental form. A blueprint for permanent carbon storage and nutrient recovery, starting in Flanders.</div>
 <div><b>Contact</b><a href="mailto:danny@elementalsrecycling.org">danny@elementalsrecycling.org</a></div>
 <div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.7)</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment. <a href="/risks">Risks and unknowns</a></div>
@@ -106,13 +115,28 @@ def fill(text):
     return re.sub(r"\{\{([A-Za-z0-9_]+)\}\}", sub, text)
 
 
+RSWITCH = ('<label class="rswitch"><span>Numbers for</span><select class="region">'
+           + "".join(f'<option value="{r[0]}">{r[1]}</option>' for r in REGIONS)
+           + '</select></label><p class="rmiss" hidden>Not researched yet for <b></b>. <a href="/regions">What we know per region</a></p>')
+RJS = ("<script>{const D='" + REGIONS[0][0] + "',N=" + json.dumps({r[0]: r[1] for r in REGIONS}) + ";let r=D;try{r=localStorage.getItem('er-region')||D}catch(e){}if(!(r in N))r=D;"
+       "const apply=v=>{r=v;try{localStorage.setItem('er-region',v)}catch(e){}document.querySelectorAll('select.region').forEach(s=>s.value=v);"
+       "document.querySelectorAll('.regional').forEach(b=>{let hit=false;b.querySelectorAll(':scope>[data-region]').forEach(c=>{const on=c.dataset.region===v;c.hidden=!on;hit=hit||on});"
+       "const m=b.querySelector(':scope>.rmiss');if(m){m.hidden=hit;m.querySelector('b').textContent=N[v]}"
+       "})};"
+       "document.querySelectorAll('select.region').forEach(s=>s.addEventListener('change',e=>apply(e.target.value)));apply(r)}</script>")
+NOTE = ('<div class="regionnote"><div class="wrap">The numbers on this page are for <b>Flanders</b>, the first region. '
+        '<a href="/regions">Other regions</a> · <a href="/denmark">Denmark (first model)</a></div></div>')
+
+
 def page(pid, title, body, desc):
-    body = fill(body)
+    body = fill(body).replace('<div class="regional">', '<div class="regional">' + RSWITCH)
+    if pid in FLANDERS_PAGES:
+        body = NOTE + body
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Elementals Recycling"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://elementalsrecycling.org/{"" if pid == "index" else pid}"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://elementalsrecycling.org/{"" if pid == "index" else pid}">
-{FONTS}<link rel="stylesheet" href="/site.css"></head>
-<body>{nav(pid)}<main>{body}</main>{FOOT}</body></html>
+{FONTS}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"></head>
+<body>{nav(pid)}<main>{body}</main>{FOOT}{RJS}</body></html>
 '''
 
 
@@ -133,6 +157,8 @@ def theme_page(i, t):
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copy(FRAG.parent / "site.css", OUT / "site.css")
+    for f in ("favicon.svg", "favicon.png", "apple-touch-icon.png"):
+        shutil.copy(FRAG.parent / f, OUT / f)
     pdf = FRAG.parent.parent / "paper" / "Elementals_Recycling_Blueprint.pdf"   # run paper/build_paper.py first
     if pdf.exists():
         shutil.copy(pdf, OUT / "Elementals-Recycling-Blueprint.pdf")
@@ -149,6 +175,9 @@ def main():
                              ("risks", "Risks and unknowns | Elementals", "The weak points of the Elementals Recycling blueprint: carbon black grade, plasma at scale, hydrogen, machine prices, certification, methane slip, permits."),
                              ("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders."),
                              ("nitrogen", "Nitrogen | Elementals", "What an Elementals Recycling facility does with manure nitrogen in Flanders: liquid concentrate, ammonium sulphate, the urea idea, ammonia emissions, and why struvite comes from the sludge line."),
+                             ("regions", "Regions | Elementals", "One idea, different regions: where Elementals Recycling has numbers, what kind of ERF fits each region, and which regions come next."),
+                             ("flanders", "Flanders | Elementals", "Flanders, the first region of Elementals Recycling: new ERFs on dry farm waste. The full blueprint, ledger, economics and plan."),
+                             ("denmark", "Denmark | Elementals", "Denmark: biogas already covers over 40% of Danish gas use. A first model of an ERF split module at an existing Danish biogas plant."),
                              ("faq", "Questions and criticism | Elementals", "Honest answers to the hardest questions about Elementals Recycling: biogas, methane leaks, plasma hydrogen, carbon credits, nitrogen and biochar.")):
         (OUT / f"{pid}.html").write_text(page(pid, title, (FRAG / f"{pid}.html").read_text(), desc))
     for i, t in enumerate(THEMES):
@@ -161,7 +190,7 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>https://elementalsrecycling.org/{'' if u == 'index' else u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://elementalsrecycling.org/sitemap.xml\n")
-    print("built", len(THEMES) + 9, "pages + 1 redirect")
+    print("built", len(THEMES) + 12, "pages + 1 redirect")
 
 
 main()
