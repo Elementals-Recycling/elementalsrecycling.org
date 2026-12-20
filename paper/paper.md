@@ -6,7 +6,7 @@
 
 <p class="subsub">A Blueprint for Permanent Carbon Storage and Nutrient Recovery from Municipal, Industrial, and Agricultural Waste</p>
 
-<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft v1.6: December 2026</p>
+<p class="byline">Author: Danny Eskens | First published: July 9, 2026 | Revised draft v1.7: December 2026</p>
 
 <p class="notice">Prepared for review. All mass-balance, equipment-sizing, and economic figures in this document are engineering projections (Class 5) pending pilot-scale validation as described in Section 12.</p>
 
@@ -204,7 +204,7 @@ The ERF does not need to convert its hydrogen into fertiliser. Each standard ERF
 
 <p class="note">Prices: hydrogen €3–5/kg, ammonia €550–750/t, urea €550–700/t (European urea traded at €605–745/t in early November 2026). Net equals sales minus extra electricity at €100/MWh, capital recovery at 10% a year and 3% maintenance; plasma electricity, shared by all pathways, is excluded. Extra capital uses the Section 7 estimates.</p>
 
-Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving {{urea_capex_save}} of capital, roughly a quarter of the ERF budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the ERF's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertiliser.
+Three conclusions follow. First, selling hydrogen directly earns roughly as much as converting it to urea, while saving {{urea_capex_save}} of capital, roughly a third of a rural ERF's budget. Second, ammonia on its own is the weakest pathway: it requires most of the urea equipment, yields €3–4 per kilogram of hydrogen, and is a toxic liquid to store and ship, so it suits only sites with an ammonia buyer next door or as fuel for the ERF's own barges. Third, urea earns the most per kilogram of hydrogen because it also sells the biogenic CO₂, but it carries the largest capital need and adds newly fixed nitrogen to a region with a nitrogen surplus; its output should replace imported fertiliser.
 
 The ERF is therefore designed modularly: every site shares the same core of digesters, gas cleaning and plasma splitting, and the hydrogen pathway is chosen per location. Port and industrial sites in Antwerp, Ghent, Rotterdam and the Belgian–Dutch border region feed existing hydrogen pipelines and send their CO₂ to permanent storage. Rural sites produce urea for surrounding farms or supply compressed hydrogen to nearby industry. Sites in industrial parks sell hydrogen over the fence to factories replacing natural gas. These pipelines largely exist already: Belgium has about 613 km of hydrogen pipelines around the ports of Antwerp and Ghent, built mainly by Air Liquide since the 1960s and connected to its cross-border network from northern France to Rotterdam. The Netherlands opened the first 32 km of its new national hydrogen network in Rotterdam in May 2026, and Fluxys is developing an open-access network in Belgium. Access terms for third-party producers on private networks must be negotiated per site.
 
@@ -254,7 +254,7 @@ The battery in the civil-works line smooths short power dips and price peaks. Th
 
 ### Where the Capital Figures Come From
 
-Every capital line is a Class 5 estimate on the AACE scale: suitable for screening, with an expected range from about half to about double the final cost. The starting points are the first edition's module prices for a 200,000-tonne ERF (the author's estimates, not vendor quotes), scaled per module to {{feed}} tonnes (analysis/economics.py). One public cross-check exists for the digestion side: Denmark's Korskro plant (Nature Energy, 2019, roughly 500,000–700,000 t a year) cost about DKK 230 million (≈ €31 million) for its first phase (Landbrugsavisen), while the World Biogas Association estimates DKK 165 million for the plant and DKK 145 million for its extension. The model's digesters and gas upgrading come to {{cx_dig_upg}} for {{feed}} t, in the same range or somewhat higher; Korskro has no membranes, buffer ponds or sludge line. No public price exists for a commercial plasma unit on biomethane, so the plasma line ({{cx_plasma}}) is the weakest number in the model and the first vendor quote to obtain.
+Every capital line is a Class 5 estimate on the AACE scale: suitable for screening, with an expected range from about half to about double the final cost. The starting points are the first edition's module prices for a 200,000-tonne ERF (the author's estimates, not vendor quotes), scaled per module to {{feed}} tonnes (analysis/economics.py). One public cross-check exists for the digestion side: Denmark's Korskro plant (Nature Energy, 2019, roughly 500,000–700,000 t a year) cost about DKK 230 million (≈ €31 million) for its first phase (Landbrugsavisen), while the World Biogas Association estimates DKK 165 million for the plant and DKK 145 million for its extension. Korskro makes about 37 million m³ of biogas a year, a standard ERF about {{biogas_m3}} million m³ from drier feed; the model's digesters and gas upgrading come to {{cx_dig_upg}}, somewhat higher, as expected with a 20% premium for dry feed [56]; Korskro has no membranes, buffer ponds or sludge line. No public price exists for a commercial plasma unit on biomethane, so the plasma line ({{cx_plasma}}) is the weakest number in the model and the first vendor quote to obtain.
 
 ## 8. The Carbon Ledger
 
@@ -463,7 +463,7 @@ Carbon credits are kept out of the base case and added as a separate layer. Only
 | Biogenic CO₂ to geological storage (port sites) | ~{{ccs_credit_base}} net of conditioning electricity | Yes: EU CRCF BioCCS methodology (Delegated Regulation (EU) 2026/285); CO₂ sent to utilisation earns no permanent removal units | 100 / 200 / 350 |
 | Solid carbon in durable uses | ~{{cb_dur}} | No approved methodology yet | 0 / 0 / 135 |
 | Biochar (optional add-on only) | ~{{bc_removal}} | Yes: CRCF and voluntary standards | ~135 |
-| Hydrogen, carbon black, urea replacing fossil products | ~45,000–56,000 | No (already counted in EU ETS / CBAM) | – |
+| Hydrogen, carbon black, urea replacing fossil products | ~{{port_avo}}–{{rural_avo}} | No (already counted in EU ETS / CBAM) | – |
 | Manure methane avoided | ~{{av_ch4}} | No (national inventory; would double count) | – |
 
 <p class="note">Indicative BioCCS credit prices €210–390/t (Senken, 2026); biochar about €135/t (Puro.earth index, August 2026). Offtake contracts for engineered removals fell from 24 million credits in January–August 2025 to 6 million in the same months of 2026, mainly because BioCCS demand fell (Argus Media, September 2026). EU allowance price about €81/t (OPIS, November 2026). Verification, registry fees and buffer contributions are deducted at €0.1M plus 10% of credit revenue.</p>
@@ -616,5 +616,6 @@ To systematically derisk the capital investment and transition the ERF architect
 6. **Check the legal status of the products:** test the fertilisers against the RENURE criteria and any vitrified residue against the VLAREMA leaching limits.
 7. **Obtain vendor-specific FEED quotes:** secure preliminary front-end engineering design quotes from plasma, biogas upgrading, ammonia and urea synthesis vendors for the units in Section 7, to replace the scaled CAPEX estimates with binding figures.
 8. **Choose the hydrogen pathway per site:** green urea, pipeline or on-site use, and check for each site that the hydrogen replaces fossil hydrogen (the one assumption that decides splitting against injecting biomethane).
+9. **Measure the feed:** the gas yield of Flemish thick fractions (fresh and stored), how much thick fraction, solid cattle manure and poultry manure farmers will actually deliver and at what price, whether ERF products count for the Flemish manure-processing obligation (VLM), and the real cost of dry digestion and of moving the solid digestate on.
 
 These priorities form the empirical basis for Phase 1 (proving the carbon black) and the Phase 2 slipstream micro-pilot outlined in Section 12.
