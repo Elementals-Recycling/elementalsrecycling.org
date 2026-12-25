@@ -269,7 +269,7 @@ N["lev_gate"] = N["port_lev_gate"]; N["lev_h2"] = N["port_lev_h2"]; N["lev_power
 # per tonne removed (port)
 pt = EC.per_tonne_removed()
 N["per_t_rev"] = f"€{pt['revenue_per_t']:.0f}"; N["per_t_share"] = f"{pt['share_covered']*100:.0f}%"
-N["per_t_gap"] = f"€{pt['gap_per_t']:.0f}"; N["per_t_gap_net"] = f"€{round(pt['gap_per_net_t'], -1):.0f}"
+N["per_t_gap"] = f"€{pt['gap_per_t']:.0f}"; N["per_t_gap_net"] = f"€{pt['gap_per_net_t']:.0f}"
 N["port_loss"] = m(-cp["profit"])
 # cautious case: carbon for concrete, asphalt and soil sold at filler prices (EC.FILLER)
 with EC.filler_prices():

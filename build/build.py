@@ -160,6 +160,7 @@ NOTE = ('<div class="regionnote"><div class="wrap">The worked examples on this p
 
 def page(pid, title, body, desc):
     body = re.sub(r'(<div class="regional"[^>]*>)', lambda mo: mo.group(1) + RSWITCH, fill(body))
+    body = re.sub(r"€([+−])(?=\d)", r"\1€", body)   # sign before the euro: +€3, −€17
     if pid in FLANDERS_PAGES:
         body = NOTE + body
     return f'''<!DOCTYPE html>
