@@ -172,10 +172,12 @@ def biochar_addon(k, feed_t=None):
     pyro_heat = {"low": 6.3, "central": 7.6, "high": 9.0}[k] * x
     spare = L["plasma_heat_gwh"] - L["digester_gwh"]               # negative = the digesters already need a top-up
     heat_gap = max(0, drying - pyro_heat - max(0, spare))
-    yearly = (biochar_t * price + removal * credit) / 1e6 + L["solids_t"] * (-e["digestate"]) / 1e6 \
+    treated_t = min(L["solids_t"], 30_000 * x)                    # pressed solids the dryer takes (first-edition sizing)
+    # only the solids that are dried and charred no longer need exporting (Dec 25 fix: was all solid digestate)
+    yearly = (biochar_t * price + removal * credit) / 1e6 + (treated_t - biochar_t) * (-e["digestate"]) / 1e6 \
         - heat_gap / 2.5 * e["power"] / 1000 - cx * (e["maint"] + 0.02) - 4 * STAFF_COST
     return dict(capex=cx, yearly=yearly, net=yearly - cx * CRF, removal=removal, biochar_t=biochar_t,
-                drying=drying, heat_gap=heat_gap, sales=biochar_t * price / 1e6, credits=removal * credit / 1e6)
+                drying=drying, heat_gap=heat_gap, treated_t=treated_t, sales=biochar_t * price / 1e6, credits=removal * credit / 1e6)
 
 # ---------------------------------------------------------------- facility size (per region)
 SIZE = dict(density_t_km2=available_t() / FLANDERS["area_km2"],   # ERF feed per km2 per year (Flanders ~2.5 Mt / 13,625 km2)

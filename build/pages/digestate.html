@@ -12,7 +12,7 @@ The phosphorus-rich solids of the digestate are exported or composted as soil im
 <div class="fact"><strong>~{{solids_t}} t</strong><p>pressed solids a year, about 28% dry matter ({{solids_dm}} t).</p><small>Mass balance, <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
 <div class="fact"><strong>0 t</strong><p>CO₂ booked as removal for the solids: most of their carbon breaks down in soil within years.</p><small><a href="/ledger">Carbon ledger</a></small></div>
 <div class="fact b"><strong>{{digester_gwh}} GWh</strong><p>heat a year to keep the digesters warm. Recovered plasma heat, {{plasma_heat_gwh}} GWh, covers about {{heat_cover}} of it; a heat pump does the rest.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a></small></div>
-<div class="fact"><strong>{{bc_net}}M</strong><p>a year: what a pyrolysis add-on would earn after paying for itself, in the central case. Between {{bc_net_rng}} million.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
+<div class="fact"><strong>{{bc_net}}M</strong><p>a year: what a pyrolysis add-on would earn after paying for itself, in the central case (range {{bc_net_rng}} million). It dries and chars about {{bc_treated}} t of the solids.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
 </div>
 </div>
 </div></section>
@@ -36,7 +36,7 @@ The phosphorus-rich solids of the digestate are exported or composted as soil im
 <ol class="steps">
 <li><b>Drying eats the heat</b>Pressed solids are about 70% water. Drying them to 90% dry matter takes about {{bc_drying}} GWh of heat a year, more than twice what the digesters need. The ERF would need an extra {{bc_gap}} GWh of heat from a heat pump or fuel.</li>
 <li><b>Modest money</b>About {{bc_t}} t of biochar at €300 a tonne is €{{bc_sales}} million a year. Removal credits at the August 2026 market level of about €135 a tonne add some €{{bc_credits}} million.</li>
-<li><b>Real cost</b>A pyrolysis unit and belt dryer of about €{{bc_capex}} million, the extra heat, maintenance and staff. In the central case the add-on earns about €{{bc_net}} million a year after paying back its capital ({{bc_net_rng}} million): worth considering at a large site with good credit prices, but not worth the complexity at the start.</li>
+<li><b>Real cost</b>A pyrolysis unit and belt dryer of about €{{bc_capex}} million, the extra heat, maintenance and staff. In the central case the add-on earns about €{{bc_net}} million a year after paying back its capital ({{bc_net_rng}} million), counting the export cost saved on the {{bc_treated}} t of solids it treats: worth considering at a large site with good credit prices, but not worth the complexity at the start.</li>
 </ol>
 <p>Pyrolysis stays available as a bolt-on. It makes sense where removal credits fetch more, where solar greenhouse dryers can do most of the drying, or where the solids cannot be exported.</p>
 </div>

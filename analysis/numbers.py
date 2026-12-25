@@ -84,6 +84,8 @@ N["ivs_central"] = f"{IVS.split_minus_inject()['diff']:+.1f}"
 N["ivs_urea"] = f"{IVS.split_minus_inject(h2_use='urea')['diff']:+.1f}"
 N["ivs_noadd"] = f"{IVS.split_minus_inject(h2_additional=False)['diff']:+.1f}".replace("-", "−")
 N["ivs_nofossil"] = f"{IVS.split_minus_inject(f=0)['diff']:+.1f}"
+N["ivs_urea_nofossil"] = f"{IVS.split_minus_inject(h2_use='urea', f=0)['diff']:+.1f}"
+N["ivs_heat_nofossil"] = f"{IVS.split_minus_inject(h2_use='heat', f=0)['diff']:+.1f}"
 N["ivs_heat"] = f"{IVS.split_minus_inject(h2_use='heat')['diff']:+.1f}"
 N["ivs_self"] = f"{IVS.split_minus_inject(h2_use='self')['diff']:+.1f}"
 N["ivs_self_nofossil"] = f"{IVS.split_minus_inject(h2_use='self', f=0)['diff']:+.1f}"
@@ -134,6 +136,10 @@ ek = lambda d, pre: next(v for kk, v in d.items() if kk.startswith(pre))
 N["em_el"] = fmt(ek(p["emitted"], "Electricity")); N["em_el_rng"] = rng(ek(L["port"]["low"]["emitted"], "Electricity"), ek(L["port"]["high"]["emitted"], "Electricity"))
 N["em_ch4"] = fmt(p["emitted"]["Methane lost from the plant"]); N["em_ch4_rng"] = rng(L["port"]["low"]["emitted"]["Methane lost from the plant"], L["port"]["high"]["emitted"]["Methane lost from the plant"])
 N["em_truck"] = fmt(p["emitted"]["Trucking feedstock"]); N["em_truck_rng"] = rng(L["port"]["low"]["emitted"]["Trucking feedstock"], L["port"]["high"]["emitted"]["Trucking feedstock"])
+for s_ in LG.SITES:   # avoided without the manure methane, for the credits table (manure methane has its own row)
+    N[f"{s_}_avo_prod"] = fmt(L[s_]["central"]["A"] - L[s_]["central"]["avoided"]["Manure methane no longer escaping"])
+_ec = EC.ECON["central"]   # central prices, for text that names them
+N["p_h2"] = f"€{_ec['h2']:g}"; N["p_cb"] = f"€{_ec['cb']:,.0f}"; N["p_urea"] = f"€{_ec['urea']:,.0f}"; N["p_power"] = f"€{_ec['power']:,.0f}"
 N["cb_total"] = fmt(p["removal"]["Carbon black in durable uses"] + p["avoided"]["Carbon black replacing furnace black"], 1000)
 # share of all carbon in the biogas (methane + CO2) that a port site keeps out of the air for good
 _gas_c = p["ch4_t"] * 12.011 / 16.043 + p["co2_t"] * 12.011 / 44.01
@@ -198,6 +204,8 @@ N["capex_urea_rng"] = f"€{EC.capex('rural','central')[1]:.0f}–{EC.capex('rur
 N["run_rng"] = f"€{min(base[s]['central']['C'] for s in LG.SITES):.0f}–{max(base[s]['central']['C'] for s in LG.SITES):.0f}M"
 N["low_loss_rng"] = f"€{min(-base[s]['low']['profit'] for s in LG.SITES):.0f}–{max(-base[s]['low']['profit'] for s in LG.SITES):.0f}"
 N["high_gain_rng"] = f"€{min(base[s]['high']['profit'] for s in LG.SITES):.0f}–{max(base[s]['high']['profit'] for s in LG.SITES):.0f}"
+N["port_profit_abs"] = f"{abs(base['port']['central']['profit']):.1f}"
+N["rural_maxf_abs"] = f"{abs(base['rural']['central']['max_feed_price']):.0f}"; N["port_maxf_abs"] = f"{abs(base['port']['central']['max_feed_price']):.0f}"
 N["maxf_high_rng"] = f"€{min(base[s]['high']['max_feed_price'] for s in LG.SITES):.0f}–{max(base[s]['high']['max_feed_price'] for s in LG.SITES):.0f}"
 N["port_ccs_cost"] = m(cp["cost"]["CO2 transport and storage"])
 N["ccs_credit_base"] = fmt(cred["port"]["central"]["ledger"]["removal"]["Biogenic CO2 to geological storage"] - cp["ledger"]["co2_free"] * 0.12 / 1000 * 150)
@@ -240,7 +248,7 @@ bc = {k: EC.biochar_addon(k) for k in ("low", "central", "high")}
 N["bc_t"] = fmt(bc["central"]["biochar_t"]); N["bc_removal"] = fmt(bc["central"]["removal"])
 N["bc_sales"] = m(bc["central"]["sales"]); N["bc_credits"] = m(bc["central"]["credits"]); N["bc_capex"] = m(bc["central"]["capex"])
 N["bc_drying"] = f"{bc['central']['drying']:.0f}"; N["bc_gap"] = f"{bc['central']['heat_gap']:.0f}"
-N["bc_net"] = sgn(bc["central"]["net"]); N["bc_net_rng"] = f"{sgn(bc['low']['net'])} to {sgn(bc['high']['net'])}"
+N["bc_net"] = sgn(bc["central"]["net"]); N["bc_treated"] = fmt(bc["central"]["treated_t"], 1000); N["bc_net_rng"] = f"{sgn(bc['low']['net'])} to {sgn(bc['high']['net'])}"
 N["dig_cost"] = m(_L0["central"]["solids_t"] * -EC.ECON["central"]["digestate"] / 1e6)
 N["dig_price"] = f"€{-EC.ECON['central']['digestate']}"
 
@@ -263,7 +271,7 @@ for s in LG.SITES:
     a = EC.with_levers(s, EC.LEVERS); sc = EC.with_levers(s, EC.LEVERS, solid_c=135)
     N[f"{s}_lev_all"] = sgn(a["profit"]); N[f"{s}_lev_pb"] = f"{a['payback']:.1f}"; N[f"{s}_lev_sc"] = sgn(sc["profit"])
 N["lev_all_rng"] = f"€{min(EC.with_levers(s, EC.LEVERS)['profit'] for s in LG.SITES):.0f}–{max(EC.with_levers(s, EC.LEVERS)['profit'] for s in LG.SITES):.0f}"
-N["lev_pb_rng"] = f"{min(EC.with_levers(s, EC.LEVERS)['payback'] for s in LG.SITES):.0f}–{max(EC.with_levers(s, EC.LEVERS)['payback'] for s in LG.SITES):.1f}"
+N["lev_pb_rng"] = f"{min(EC.with_levers(s, EC.LEVERS)['payback'] for s in LG.SITES):.1f}–{max(EC.with_levers(s, EC.LEVERS)['payback'] for s in LG.SITES):.1f}"
 N["lev_gate"] = N["port_lev_gate"]; N["lev_h2"] = N["port_lev_h2"]; N["lev_power"] = N["port_lev_power"]; N["lev_ccs"] = N["port_lev_ccs"]
 
 # per tonne removed (port)
@@ -276,7 +284,7 @@ with EC.filler_prices():
     ptf = EC.per_tonne_removed(); cf = {s_: EC.economics(s_, "central") for s_ in LG.SITES}
     N["fill_lev_port"] = f"{EC.with_levers('port', EC.LEVERS)['profit']:+.1f}"
 N["fill_price"] = f"€{EC.FILLER['central']}"
-N["fill_per_t_gap"] = f"€{ptf['gap_per_t']:.0f}"; N["fill_per_t_gap_net"] = f"€{round(ptf['gap_per_net_t'], -1):.0f}"
+N["fill_per_t_gap"] = f"€{ptf['gap_per_t']:.0f}"; N["fill_per_t_gap_net"] = f"€{ptf['gap_per_net_t']:.0f}"
 for s_ in LG.SITES: N[f"fill_{s_}_profit"] = f"{cf[s_]['profit']:+.1f}".replace("-", "−")
 
 # size curve

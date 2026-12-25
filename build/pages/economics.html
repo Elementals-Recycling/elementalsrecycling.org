@@ -7,11 +7,11 @@
 <ol class="steps b" style="margin-top:16px">
 <li><b>Without any support only a rural site pays, just</b>With the feed on today's terms (manure solids free, green waste at about half the composting fee), no credits, no subsidies and hydrogen below today's price, a rural (urea) site earns {{rural_profit}} million a year after an 8% return; an industrial park is close to break-even ({{park_profit}}) and a port site loses money ({{port_profit}}).</li>
 <li><b>Port sites need credits</b>Shipping CO₂ to North Sea storage costs about €{{port_ccs_cost}} million a year. EU-certified removal credits are what make it pay.</li>
-<li id="prices"><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses {{low_loss_rng}} million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns {{high_gain_rng}} million. The model sells all carbon at the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about {{fill_price}} a tonne), a port site loses {{fill_port_profit}} million euros a year instead of {{port_profit}} million; the calculator has a separate slider for it.</li>
+<li id="prices"><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses {{low_loss_rng}} million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns {{high_gain_rng}} million. The model sells all carbon at the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about {{fill_price}} a tonne), a port site's result drops from {{port_profit}} million to {{fill_port_profit}} million euros a year; the calculator has a separate slider for it.</li>
 <li><b>Feed terms matter</b>Farmers pay to export the thick fraction today (about €17 a tonne in a Dutch example), and municipalities pay composters €24–36 a tonne for green waste. The base case asks less than that: about €{{port_rev_gate}} million a year in net gate fees. Every further €15 a tonne on all feed adds about €{{gate15}} million a year.</li>
 <li><b>The solids have to go somewhere</b>Dry feed leaves about {{solids_t}} t of phosphorus-rich solid digestate a year. Like the thick fraction today, it has to be exported or composted, at about {{dig_price}} a tonne: €{{port_cost_dig}} million a year, the price of taking the farmers' problem off their hands.</li>
 <li><b>Four levers make every site pay</b>A modest gate fee, a hydrogen price that reflects the carbon permits buyers save, a wind or solar contract, and EU credits for stored CO₂ together give {{lev_all_rng}} million a year of profit on top of the 8% return, with pay-back in {{lev_pb_rng}} years. See <a href="#levers">how to make it pay</a>.</li>
-<li><b>Paying farmers more is not realistic yet</b>At central prices a rural ERF could pay only about €{{rural_maxf_central}} a tonne more for its feed; a port site needs about €{{port_maxf_central}} more in gate fees. Only with high carbon and hydrogen prices could an ERF pay {{maxf_high_rng}} per tonne more (up to €{{port_maxfc_high}} for a port site with credits).</li>
+<li><b>Paying farmers more is not realistic yet</b>At central prices a rural ERF could pay only about €{{rural_maxf_abs}} a tonne more for its feed, and a port site would need gate fees of about €{{port_maxf_abs}} a tonne more. Only with high carbon and hydrogen prices could an ERF pay {{maxf_high_rng}} per tonne more (up to €{{port_maxfc_high}} for a port site with credits).</li>
 </ol>
 <p style="margin-top:16px">Want to try your own prices? The <a href="#calculator">calculator</a> is at the bottom of this page, after the explanations.</p>
 </div>
@@ -19,7 +19,7 @@
 <div class="fact b"><strong>{{capex_all_rng}}</strong><p>capital per {{feed}}-tonne ERF, depending on the site: {{capex_pipe_rng}} with a hydrogen pipeline, {{capex_urea_rng}} with a urea plant.</p><small>Class 5: the real cost could be 50% lower or twice as high. <a href="#capex">Where the prices come from</a></small></div>
 <div class="fact"><strong>{{run_rng}}</strong><p>running costs a year, central case: electricity, staff, maintenance, consumables and disposal.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
 <div class="fact b"><strong>{{lev_pb_rng}} years</strong><p>pay-back with the four levers. Without any support: {{rural_payback}} years for a rural site, {{park_payback}} for an industrial park, {{port_payback}} for a port site.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">Before tax, no subsidies</a></small></div>
-<div class="fact"><strong>{{rural_maxf_central}} €/t</strong><p>the most a rural ERF could pay per tonne of feed, on top of the base feed terms, at central prices and still earn 8% on its capital.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">{{maxf_high_rng}}/t at high prices</a></small></div>
+<div class="fact"><strong>€{{rural_maxf_abs}}/t</strong><p>the most a rural ERF could pay per tonne of feed, on top of the base feed terms, at central prices and still earn 8% on its capital.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">{{maxf_high_rng}}/t at high prices</a></small></div>
 </div>
 </div></section>
 
@@ -32,8 +32,8 @@
 <tr><td>Capital (range)</td><td class="n">{{port_capex_rng}}</td><td class="n">{{rural_capex_rng}}</td><td class="n">{{park_capex_rng}}</td></tr>
 <tr><th colspan="4">Revenue</th></tr>
 <tr><td>Hydrogen, {{h2}} t at €4/kg</td><td class="n">{{port_rev_h2}}</td><td class="n">–</td><td class="n">{{park_rev_h2}}</td></tr>
-<tr><td>Urea, {{urea}} t at €620/t</td><td class="n">–</td><td class="n">{{rural_rev_urea}}</td><td class="n">–</td></tr>
-<tr><td>Carbon black, {{carbon_sold}} t at €950/t</td><td class="n">{{port_rev_cb}}</td><td class="n">{{rural_rev_cb}}</td><td class="n">{{park_rev_cb}}</td></tr>
+<tr><td>Urea, {{urea}} t at {{p_urea}}/t</td><td class="n">–</td><td class="n">{{rural_rev_urea}}</td><td class="n">–</td></tr>
+<tr><td>Carbon black, {{carbon_sold}} t at {{p_cb}}/t</td><td class="n">{{port_rev_cb}}</td><td class="n">{{rural_rev_cb}}</td><td class="n">{{park_rev_cb}}</td></tr>
 <tr><td>CO₂ to greenhouses at €20/t</td><td class="n">–</td><td class="n">–</td><td class="n">{{park_rev_co2}}</td></tr>
 <tr><td>Liquid fertiliser and other minor sales</td><td class="n">{{port_rev_minor}}</td><td class="n">{{rural_rev_minor}}</td><td class="n">{{park_rev_minor}}</td></tr>
 <tr><td>Gate fees, net (green waste in, solid cattle manure bought)</td><td class="n">{{port_rev_gate}}</td><td class="n">{{rural_rev_gate}}</td><td class="n">{{park_rev_gate}}</td></tr>
@@ -144,7 +144,7 @@
 <div class="two" style="margin-top:18px">
 <div id="flex">
 <h3>1. When gas is dear: inject instead of split?</h3>
-<p style="margin-top:8px">Sometimes, yes. Selling one tonne of methane as biomethane with an ordinary guarantee of origin (about €15/MWh) earns 15.4 MWh times the gas price plus that premium. Splitting it earns hydrogen and carbon black minus the electricity: about {{flex_split_4}} a tonne with hydrogen at €4/kg, {{flex_split_5}} at €5/kg. So injecting pays more once the gas price is above about <b>{{flex_ttf_4}}/MWh</b> (hydrogen at €4) or <b>{{flex_ttf_5}}/MWh</b> (hydrogen at €5). Gas was near €79 in early December 2026, right between the two.</p>
+<p style="margin-top:8px">Sometimes, yes. Selling one tonne of methane as biomethane with an ordinary guarantee of origin (about €15/MWh) earns 15.4 MWh times the gas price plus that premium. Splitting it earns hydrogen and carbon black minus the electricity for the torches and the hydrogen compression, with 5% of the carbon kept for the ERF's own filters (so a little less than the simpler comparison on Why split?): about {{flex_split_4}} a tonne with hydrogen at €4/kg, {{flex_split_5}} at €5/kg. So injecting pays more once the gas price is above about <b>{{flex_ttf_4}}/MWh</b> (hydrogen at €4) or <b>{{flex_ttf_5}}/MWh</b> (hydrogen at €5). Gas was near €79 in early December 2026, right between the two.</p>
 <p>Because hydrogen made from natural gas gets dearer when gas does, the two move together: every euro per kilo on hydrogen moves the break-even by about {{flex_per_kg}}/MWh. That makes switching an option worth having, not a rule to follow. A site with a gas-grid connection (an injection cabin, roughly €1–1.5 million, see <a href="#hub">hub-and-spoke</a>) can send biomethane to the grid when that pays, and split it when that pays.</p>
 <p><b>In a gas crisis.</b> If the government asks an ERF to stop making urea and deliver gas instead, that is a service, and it should be agreed and paid in advance, as with other flexible industrial users. EU rules on gas supply security already expect compensation when gas is redirected in an emergency (Regulation (EU) 2017/1938). We have not yet checked how Belgium applies this to biomethane producers; that is a question for the regulator and Fluxys.</p>
 </div>
@@ -201,7 +201,7 @@
 <tr><td>Biogenic CO₂ to geological storage (port sites)</td><td>~{{ccs_credit_base}} t after the conditioning electricity</td><td>Yes. The EU certification methodology for BioCCS was adopted in February 2026. CO₂ sent to greenhouses or drinks earns nothing.</td><td>€100 / €200 / €350</td></tr>
 <tr><td>Solid carbon in durable uses</td><td>~{{cb_dur}} t</td><td>Not yet: there is no approved methodology for solid carbon from biomethane splitting. The Commission is considering methods for other permanent removals.</td><td>€0 / €0 / €135</td></tr>
 <tr><td>Biochar (only with the optional add-on)</td><td>~3,700 t</td><td>Yes, under the same EU methodology and voluntary standards.</td><td>about €135</td></tr>
-<tr><td>Hydrogen, carbon black and urea replacing fossil products</td><td>~{{port_avo}}–{{rural_avo}} t</td><td>No. The fossil plants they replace are in the EU emissions trading system or CBAM, so the saving already counts there. Its value shows up in what buyers will pay.</td><td>–</td></tr>
+<tr><td>Hydrogen, carbon black and urea replacing fossil products</td><td>~{{port_avo_prod}}–{{rural_avo_prod}} t</td><td>No. The fossil plants they replace are in the EU emissions trading system or CBAM, so the saving already counts there. Its value shows up in what buyers will pay.</td><td>–</td></tr>
 <tr><td>Manure methane no longer escaping</td><td>~{{av_ch4}} t</td><td>No. Farm methane is in Belgium's national inventory and climate target; selling it again as a credit would double count.</td><td>–</td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px">Prices are low / central / high in euro per tonne of CO₂. 10% of credit revenue plus €0.1 million a year is deducted for verification, registry fees and the buffer pool.</p>
@@ -227,8 +227,7 @@
 <h2>Feedstock: who pays whom?</h2>
 <p style="margin-top:14px">Each feed stream has its own price in the model, with a low, central and high value. A negative price is a gate fee paid to the ERF; a positive price is the ERF paying the supplier.</p>
 <ul style="padding-left:20px"><li><b>Thick fraction of pig slurry: free</b> in the central case. Farmers pay today to export it (a Dutch pig farmer pays about €17 a tonne); in France the cooperative Cooperl pays farmers €20 a tonne for fresh solids, because it digests them first. So the range runs from a €15 gate fee to paying €20.</li><li><b>Solid cattle manure: the ERF pays about €3.5 a tonne</b>, as Danish plants do for deep litter and solid manure.</li><li><b>Poultry manure and cattle thick fraction: free</b>, range ±€5.</li><li><b>Green waste and roadside grass: a gate fee of €15 and €12 a tonne</b>, about half of what municipalities pay composters today (€30 and €24 at IVAREM). The ERF sends its digested solids on to composting, so compost is still made.</li></ul>
-<p>Together that is about {{feed_price}} a tonne on average: the ERF receives a little. Separating pig slurry costs farmers about €19–23 a tonne of slurry in Dutch research, so delivering the thick fraction free still saves them money. Could farmers be paid more? The extra an ERF can pay per tonne, on top of these terms, and still earn its 8% return, is:</p>
-<p>Could farmers one day be paid for their waste, as collectors now pay for sorted plastic? Only if the products are worth more. The maximum an ERF can pay, and still earn its 8% return, is:</p>
+<p>Together that is about {{feed_price}} a tonne on average: the ERF receives a little. Separating pig slurry costs farmers about €19–23 a tonne of slurry in Dutch research, so delivering the thick fraction free still saves them money. Could farmers one day be paid for their waste, as collectors now pay for sorted plastic? Only if the products are worth more. The extra an ERF can pay per tonne, on top of these terms, and still earn its 8% return, is:</p>
 </div>
 <div class="scroll"><table style="margin-top:0">
 <thead><tr><th>Extra price an ERF can pay, € per tonne</th><th class="n">Low</th><th class="n">Central</th><th class="n">High</th></tr></thead>
@@ -287,7 +286,7 @@
 <div>
 <h3 style="color:#fff">What it gains</h3>
 <ul style="color:#e3f2f9;padding-left:20px">
-<li>No manure on the motorway: spokes collect within about 8 km.</li>
+<li>No manure on the motorway: spokes collect within about {{spoke_km}} km.</li>
 <li>Existing biogas plants can join, which is faster and cheaper than new ERFs.</li>
 <li>Scale where it helps: one large plasma plant, one power connection, one carbon-black logistics site in a port, hydrogen straight into the pipelines.</li>
 <li>Digestate and its nitrogen are handled locally, where the nutrient rules apply.</li>
@@ -378,7 +377,7 @@
 <li><b>A module at a dairy biogas hub</b>California already pipes raw biogas from groups of dairies to one upgrading hub. A split module there costs about €{{ca_capex}} million with a urea unit.</li>
 <li><b>Power is expensive</b>Industrial electricity cost about {{ca_power}} per MWh in 2025. The torches and the urea unit use {{ca_gwh}} GWh a year: about €{{ca_power_cost}} million.</li>
 <li><b>Break-even at about {{ca_be}} per MWh</b>That is about {{ca_be_usd}} per MMBtu, the unit California gas is priced in. Range {{ca_be_rng}} between the bad and the good market.</li>
-<li><b>The gas earns far more as vehicle fuel</b>With federal RINs and state LCFS credits, dairy gas earns {{ca_rng_eur}} per MWh. A module that had to match that would lose about {{ca_profit_rng}} million a year.</li>
+<li><b>The gas earns far more as vehicle fuel</b>With federal RINs and state LCFS credits, dairy gas earns {{ca_rng_eur}} per MWh. A module that had to match that would end up at about {{ca_profit_rng}} million a year.</li>
 <li><b>The credit question decides it</b>California keeps the avoided-methane credit for biomethane turned into renewable hydrogen. If plasma hydrogen qualified, the credits would follow the gas into the module. That has to be checked with CARB.</li>
 </ol>
 </div>

@@ -57,10 +57,10 @@
 <div class="scroll"><table style="margin-top:16px" class="stack">
 <thead><tr><th>Per tonne of methane, t CO₂e better than injecting</th><th>Fossil gas still in the grid</th><th>No fossil gas left</th></tr></thead>
 <tbody>
-<tr><td>Hydrogen made into green urea</td><td class="n">{{ivs_urea}}</td><td class="n"></td></tr>
+<tr><td>Hydrogen made into green urea</td><td class="n">{{ivs_urea}}</td><td class="n">{{ivs_urea_nofossil}}</td></tr>
 <tr><td>Hydrogen by pipeline to industry</td><td class="n">{{ivs_central}}</td><td class="n">{{ivs_nofossil}}</td></tr>
-<tr><td>Hydrogen burned for heat on site</td><td class="n">+1.5</td><td class="n"></td></tr>
-<tr><td>Hydrogen powers the plasma torches through a fuel cell, rest sold</td><td class="n">+0.8</td><td class="n">+3.8</td></tr>
+<tr><td>Hydrogen burned for heat on site</td><td class="n">{{ivs_heat}}</td><td class="n">{{ivs_heat_nofossil}}</td></tr>
+<tr><td>Hydrogen powers the plasma torches through a fuel cell, rest sold</td><td class="n">{{ivs_self}}</td><td class="n">{{ivs_self_nofossil}}</td></tr>
 <tr><td>Hydrogen not replacing fossil hydrogen</td><td class="n">{{ivs_noadd}}</td><td class="n">{{ivs_nofossil_noadd}}</td></tr>
 </tbody></table></div>
 <p style="font-size:15px;margin-top:10px">Central case: fossil gas fills the whole gap, 1% upstream leak, Belgian grid power. Leaks up to 2.2% and grid power up to 300 g/kWh do not change the sign. Calculation and all sensitivities: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/inject_vs_split.py" rel="noopener">analysis/inject_vs_split.py</a>.</p>
