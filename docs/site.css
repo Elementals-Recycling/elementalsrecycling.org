@@ -230,3 +230,14 @@ html:not(.js) .regsel{display:none}
 .regionbox .regional{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px}
 .regionbox p{margin:6px 0}
 [hidden]{display:none!important}
+/* panel pattern (preview): short answer on top, full story behind a click */
+.band.fold{padding-block:20px}
+details.more>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:4px;padding:4px 0 4px 40px;position:relative}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";position:absolute;left:0;top:4px;width:26px;height:26px;border:2px solid currentColor;border-radius:50%;text-align:center;line-height:22px;font-weight:800;font-size:18px}
+details.more[open]>summary::before{content:"−"}
+details.more>summary .t{font:800 clamp(21px,2.6vw,28px)/1.2 Archivo,system-ui,sans-serif}
+details.more>summary .a{font-size:17px;opacity:.85}
+details.more>summary:hover .t{text-decoration:underline;text-underline-offset:4px}
+details.more>summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+details.more>.two,details.more>.body{margin-top:20px}

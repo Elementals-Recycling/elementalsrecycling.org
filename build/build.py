@@ -214,11 +214,15 @@ def main():
         (OUT / f"{pid}.html").write_text(page(pid, title, (FRAG / f"{pid}.html").read_text(), desc))
     for i, t in enumerate(THEMES):
         (OUT / f"{t[0]}.html").write_text(theme_page(i, t))
+    # preview of the panel pattern (not in the menu or sitemap, noindex)
+    import preview
+    pv = page("economics", "Economics, preview | Elementals", preview.build((FRAG / "economics.html").read_text()), "Preview of a new layout for the economics page.")
+    (OUT / "preview-economics.html").write_text(pv.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
     # old address of route 4: forward to the solid digestate page
     (OUT / "biochar.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Solid digestate | Elementals</title>'
                                       '<link rel="canonical" href="https://elementalsrecycling.org/digestate"><meta http-equiv="refresh" content="0; url=/digestate">'
                                       '</head><body><p>This page has moved to <a href="/digestate">Solid digestate</a>.</p></body></html>\n')
-    urls = sorted(p.stem for p in OUT.glob("*.html") if p.stem not in ("biochar", "404"))
+    urls = sorted(p.stem for p in OUT.glob("*.html") if p.stem not in ("biochar", "404", "preview-economics"))
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>https://elementalsrecycling.org/{'' if u == 'index' else u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://elementalsrecycling.org/sitemap.xml\n")

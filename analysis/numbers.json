@@ -155,6 +155,7 @@
  "feed_k": "400",
  "feed_p2o5": "3,400",
  "feed_price": "€−3.2",
+ "feed_price_abs": "3.2",
  "fg_cb_rev": "€677",
  "fg_gas": "€30",
  "fg_gas_cost": "€462",
