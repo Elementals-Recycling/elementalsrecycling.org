@@ -226,7 +226,8 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>https://elementalsrecycling.org/{'' if u == 'index' else u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://elementalsrecycling.org/sitemap.xml\n")
-    print("built", len(THEMES) + 12, "pages + 1 redirect")
+    n = len([p for p in OUT.glob("*.html") if p.stem not in ("biochar", "preview-economics")])
+    print("built", n, "pages + 1 preview + 1 redirect")
 
 
 main()
