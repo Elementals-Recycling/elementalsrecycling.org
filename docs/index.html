@@ -50,11 +50,11 @@ document.addEventListener('click',e=>{if(!t.hidden&&!t.contains(e.target))set(fa
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!t.hidden){set(false);b.focus()}});
 addEventListener('scroll',()=>{if(!t.hidden)set(false)},{passive:true});addEventListener('resize',()=>{if(!t.hidden)place()})}}</script>
 
-<section class="band dark"><div class="wrap two">
+<section class="band dark"><div class="wrap"><div class="regional"><label class="rswitch"><span>Numbers for</span><select class="region"><option value="flanders">Flanders</option><option value="denmark">Denmark</option><option value="california">California</option></select></label><p class="rmiss" hidden>Not researched yet for <b></b>. <a href="/regions">What we know per region</a></p><div data-region="flanders denmark" class="two">
 <div>
 <h2>Why burn biogas when you can split it?</h2>
 <p style="margin-top:14px;color:#c6dde8">Most biogas plants burn their gas for heat and power. Every carbon atom goes back into the air. Split the same methane and three quarters of its mass becomes a solid carbon product, and the rest becomes hydrogen for industry that uses it today as a feedstock.</p>
-<p style="color:#c6dde8">At December 2026 prices, with hydrogen near €5 a kilo, splitting earns the most. It is not a sure thing: with cheap gas, low-grade carbon, or manure biomethane sold with transport-fuel certificates, other routes can earn more. The comparison lets you test that.</p>
+<p style="color:#c6dde8">At European prices of December 2026, with hydrogen near €5 a kilo, splitting earns the most. It is not a sure thing: with cheap gas, low-grade carbon, or manure biomethane sold with transport-fuel certificates, other routes can earn more. The comparison lets you test that.</p>
 <div class="cta"><a class="btn" href="/value">Compare the value yourself</a></div>
 </div>
 <div class="figs" style="margin-top:0">
@@ -63,7 +63,20 @@ addEventListener('scroll',()=>{if(!t.hidden)set(false)},{passive:true});addEvent
 <div class="g"><strong>€1,232</strong><span>per tonne when burned to replace natural gas heat</span></div>
 <div class="b"><strong>2.75 t</strong><span>of CO₂ kept out of the air per tonne of methane split, when the carbon goes into durable uses</span></div>
 </div>
-</div></section>
+</div><div data-region="california" hidden class="two">
+<div>
+<h2>Why burn biogas when you can split it?</h2>
+<p style="margin-top:14px;color:#c6dde8">In California most dairy gas is not burned on the farm: it is cleaned, injected into the gas grid and sold as vehicle fuel. Every carbon atom still goes back into the air, but the fuel credits make that gas worth fifteen to thirty times its price as plain gas.</p>
+<p style="color:#c6dde8">So in California splitting cannot compete on price today. It can only win if the credits follow the gas into the split module: the state keeps the avoided-methane credit for biomethane turned into renewable hydrogen. The California page explains the numbers.</p>
+<div class="cta"><a class="btn" href="/california">The California model</a></div>
+</div>
+<div class="figs" style="margin-top:0">
+<div class="b"><strong>€176–265</strong><span>per MWh: what dairy gas earns with its credits</span></div>
+<div class="g"><strong>€47</strong><span>per MWh: the most a split module can pay for it</span></div>
+<div class="b"><strong>11.7</strong><span>federal fuel credits (RINs) for every MMBtu of dairy gas</span></div>
+<div class="g"><strong>2.75 t</strong><span>of CO₂ kept out of the air per tonne of methane split, when the carbon goes into durable uses</span></div>
+</div>
+</div></div></div></section>
 
 <section class="band" id="routes"><div class="wrap">
 <h2>How one ERF works, in three steps</h2>
@@ -132,11 +145,23 @@ addEventListener('scroll',()=>{if(!t.hidden)set(false)},{passive:true});addEvent
 <div class="facts">
 <div class="fact"><strong>80×</strong><p>Methane traps more than 80 times as much heat as CO₂ over its first 20 years in the air.</p><small><a href="https://www.carbonbrief.org/qa-why-methane-levels-are-rising-with-no-hint-of-a-decline/" rel="noopener">Carbon Brief, Global Methane Budget</a></small></div>
 <div class="fact"><strong>40%</strong><p>of human-caused methane comes from agriculture: livestock, manure and rice.</p><small><a href="https://www.globalcarbonproject.org/methanebudget/" rel="noopener">Global Methane Budget 2024, CSIRO</a></small></div>
+</div>
+<div class="regional"><label class="rswitch"><span>Numbers for</span><select class="region"><option value="flanders">Flanders</option><option value="denmark">Denmark</option><option value="california">California</option></select></label><p class="rmiss" hidden>Not researched yet for <b></b>. <a href="/regions">What we know per region</a></p><div data-region="flanders"><div class="facts">
 <div class="fact b"><strong>66.4 Mt</strong><p>CO₂-equivalent emitted in the Flemish Region in 2024, and that went up by 0.9 Mt on 2023.</p><small><a href="https://www.vlaanderen.be/statistiek-vlaanderen/milieu-en-natuur/broeikasgasemissies" rel="noopener">Statistiek Vlaanderen</a></small></div>
 <div class="fact"><strong>+1%</strong><p>Flemish farm emissions (7.3 Mt) have not come down since 2005, while buildings fell 39%.</p><small><a href="https://www.vlaanderen.be/veka/vekp-voortgangsrapport-2026-uitstoot-vlaamse-esr-sectoren-22-lager-dan-in-2005" rel="noopener">VEKP progress report 2026</a></small></div>
 <div class="fact b"><strong>350,000 t</strong><p>of dewatered sewage sludge leave Aquafin's plants every year. It carries phosphorus, and PFAS.</p><small><a href="https://www.swecobelgium.be/en/showroom/aquafin-sludge-dryers/" rel="noopener">Aquafin / Sweco</a></small></div>
 <div class="fact"><strong>+80 kg N</strong><p>per hectare: since February 2026 the EU lets member states allow recovered manure nitrogen (RENURE) above the old 170 kg limit.</p><small><a href="https://eur-lex.europa.eu/eli/dir/2026/288/oj" rel="noopener">Commission Directive (EU) 2026/288</a></small></div>
-</div>
+</div></div><div data-region="denmark" hidden><div class="facts">
+<div class="fact b"><strong>&gt;40%</strong><p>of Danish gas use was covered by biogas in 2025, and about 60 plants feed the gas grid.</p><small><a href="https://www.doi.dk/en/havenergi/artikel/biogas-stod-for-over-40-pct-af-danmarks-gasforbrug-i-2025-men-potentialet-er-stoerre" rel="noopener">Biogas Danmark / Energinet</a></small></div>
+<div class="fact"><strong>2.8%</strong><p>of the methane Danish biogas plants make escapes, on average, in a national measurement of 80 plants.</p><small><a href="https://ens.dk/media/7552/download" rel="noopener">Danish Energy Agency, 2025</a></small></div>
+<div class="fact b"><strong>⅓ → 70%</strong><p>of Danish slurry and manure is digested today; the sector aims for 70%.</p><small><a href="https://www.farmersjournal.ie/danish-ad-plants-buy-manure-from-livestock-farms-786841" rel="noopener">Irish Farmers Journal</a></small></div>
+<div class="fact"><strong>400,000 t</strong><p>of CO₂ a year can go into Greensand, the first commercial CO₂ store in the EU, open since September 2026, mostly from biomethane plants.</p><small><a href="https://worldoil.com/news/2026/9/18/ineos-launches-eu-s-first-full-scale-offshore-co2-storage-operation/" rel="noopener">World Oil</a></small></div>
+</div></div><div data-region="california" hidden><div class="facts">
+<div class="fact b"><strong>&gt;50%</strong><p>of California's methane comes from dairy and livestock, the state's air board says.</p><small><a href="https://ww2.arb.ca.gov/sites/default/files/2026-01/Dairy%20Summary%20Report_FINAL.pdf" rel="noopener">CARB, 2026</a></small></div>
+<div class="fact"><strong>$60–90</strong><p>per MMBtu: what dairy gas earns when it is sold as vehicle fuel with its federal and state credits, against about $3–4 for the gas itself.</p><small><a href="https://www.thebullvine.com/tag/d3-rin-price/" rel="noopener">The Bullvine, 2025 prices</a></small></div>
+<div class="fact b"><strong>21.6¢</strong><p>per kWh for industrial power in 2025, about twice the European price: a hard start for electric plasma torches.</p><small><a href="https://www.uschamber.com/energy/your-electric-bill-is-going-up-but-where-you-live-decides-how-much?state=ma" rel="noopener">US Chamber, EIA data</a></small></div>
+<div class="fact"><strong>May 2026</strong><p>California's first CO₂ store started injecting at Elk Hills, Kern County, close to the dairy belt.</p><small><a href="https://crc.gcs-web.com/carbon-terravault/storage-sites" rel="noopener">California Resources Corporation</a></small></div>
+</div></div></div>
 </div></section>
 
 <section class="band"><div class="wrap two">
@@ -288,4 +313,4 @@ const st=document.createElement('style');st.textContent='.flow{animation:fl 1.4s
 <div><b>The blueprint</b><a href="/Elementals-Recycling-Blueprint.pdf" download>Download the paper (PDF, draft v1.7)</a></div>
 <div><b>Status</b>All facility figures are Class 5 engineering projections awaiting pilot validation and a full life-cycle assessment. <a href="/risks">Risks and unknowns</a></div>
 <div><b>About</b><a href="/about">Who we are</a><br>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Code: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org" rel="noopener">GitHub</a>.<br>Last updated: 25 December 2026</div>
-</div></footer><script>{const D='flanders',N={"flanders": "Flanders", "denmark": "Denmark", "california": "California"};let r=D;try{r=localStorage.getItem('er-region')||D}catch(e){}if(!(r in N))r=D;const apply=v=>{r=v;try{localStorage.setItem('er-region',v)}catch(e){}document.querySelectorAll('select.region').forEach(s=>s.value=v);document.querySelectorAll('.regional').forEach(b=>{let hit=false;b.querySelectorAll(':scope>[data-region]').forEach(c=>{const on=c.dataset.region===v;c.hidden=!on;hit=hit||on});const m=b.querySelector(':scope>.rmiss');if(m){m.hidden=hit;m.querySelector('b').textContent=N[v]}})};document.querySelectorAll('select.region').forEach(s=>s.addEventListener('change',e=>apply(e.target.value)));apply(r)}</script></body></html>
+</div></footer><script>{const D='flanders',N={"flanders": "Flanders", "denmark": "Denmark", "california": "California"};let r=D;try{r=localStorage.getItem('er-region')||D}catch(e){}if(!(r in N))r=D;const apply=v=>{r=v;try{localStorage.setItem('er-region',v)}catch(e){}document.querySelectorAll('select.region').forEach(s=>s.value=v);document.querySelectorAll('.regional').forEach(b=>{let hit=false;b.querySelectorAll(':scope>[data-region]').forEach(c=>{const on=c.dataset.region.split(' ').includes(v);c.hidden=!on;hit=hit||on});const m=b.querySelector(':scope>.rmiss');if(m){m.hidden=hit;m.querySelector('b').textContent=N[v]}})};document.querySelectorAll('select.region').forEach(s=>s.addEventListener('change',e=>apply(e.target.value)));apply(r)}</script></body></html>

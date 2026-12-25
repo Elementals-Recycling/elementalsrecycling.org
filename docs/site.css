@@ -229,3 +229,4 @@ html:not(.js) .regsel{display:none}
 .regionbox{padding-block:14px 0}
 .regionbox .regional{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px 8px}
 .regionbox p{margin:6px 0}
+[hidden]{display:none!important}

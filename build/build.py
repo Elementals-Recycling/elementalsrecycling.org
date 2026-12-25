@@ -150,7 +150,7 @@ RSWITCH = ('<label class="rswitch"><span>Numbers for</span><select class="region
            + '</select></label><p class="rmiss" hidden>Not researched yet for <b></b>. <a href="/regions">What we know per region</a></p>')
 RJS = ("<script>{const D='" + REGIONS[0][0] + "',N=" + json.dumps({r[0]: r[1] for r in REGIONS}) + ";let r=D;try{r=localStorage.getItem('er-region')||D}catch(e){}if(!(r in N))r=D;"
        "const apply=v=>{r=v;try{localStorage.setItem('er-region',v)}catch(e){}document.querySelectorAll('select.region').forEach(s=>s.value=v);"
-       "document.querySelectorAll('.regional').forEach(b=>{let hit=false;b.querySelectorAll(':scope>[data-region]').forEach(c=>{const on=c.dataset.region===v;c.hidden=!on;hit=hit||on});"
+       "document.querySelectorAll('.regional').forEach(b=>{let hit=false;b.querySelectorAll(':scope>[data-region]').forEach(c=>{const on=c.dataset.region.split(' ').includes(v);c.hidden=!on;hit=hit||on});"
        "const m=b.querySelector(':scope>.rmiss');if(m){m.hidden=hit;m.querySelector('b').textContent=N[v]}"
        "})};"
        "document.querySelectorAll('select.region').forEach(s=>s.addEventListener('change',e=>apply(e.target.value)));apply(r)}</script>")
