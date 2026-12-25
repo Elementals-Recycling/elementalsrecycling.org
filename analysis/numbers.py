@@ -205,6 +205,7 @@ N["run_rng"] = f"€{min(base[s]['central']['C'] for s in LG.SITES):.0f}–{max(
 N["low_loss_rng"] = f"€{min(-base[s]['low']['profit'] for s in LG.SITES):.0f}–{max(-base[s]['low']['profit'] for s in LG.SITES):.0f}"
 N["high_gain_rng"] = f"€{min(base[s]['high']['profit'] for s in LG.SITES):.0f}–{max(base[s]['high']['profit'] for s in LG.SITES):.0f}"
 N["feed_price_abs"] = N["feed_price"].replace("€", "").replace("−", "").replace("-", "")
+N["led_haul_km"] = f"{LG.CASES['central']['haul_km']:g}"; N["led_haul_rng"] = f"{LG.CASES['high']['haul_km']:g}–{LG.CASES['low']['haul_km']:g}"
 N["port_profit_abs"] = f"{abs(base['port']['central']['profit']):.1f}"
 N["rural_maxf_abs"] = f"{abs(base['rural']['central']['max_feed_price']):.0f}"; N["port_maxf_abs"] = f"{abs(base['port']['central']['max_feed_price']):.0f}"
 N["maxf_high_rng"] = f"€{min(base[s]['high']['max_feed_price'] for s in LG.SITES):.0f}–{max(base[s]['high']['max_feed_price'] for s in LG.SITES):.0f}"

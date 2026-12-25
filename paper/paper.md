@@ -296,7 +296,7 @@ A port ERF sends its hydrogen into a pipeline and its biogenic CO₂ to geologic
 | *Emitted* | | | |
 | Electricity | {{port_gwh}} GWh at 150 g CO₂e/kWh (0 to 300) | {{em_el}} | {{em_el_rng}} |
 | Methane losses | 1% of methane (0.5 to 2.5%) | {{em_ch4}} | {{em_ch4_rng}} |
-| Trucking | {{feed}} t over {{haul_km}} km average haul | {{em_truck}} | {{em_truck_rng}} |
+| Trucking | {{feed}} t over {{led_haul_km}} km average haul ({{led_haul_rng}}) | {{em_truck}} | {{em_truck_rng}} |
 | **Total emitted** | | **{{port_emi}}** | **{{port_emi_rng}}** |
 | **Net climate benefit** | | **{{port_net}}** | **{{port_net_rng}}** |
 
@@ -388,12 +388,12 @@ Carbon black is a family of grades. Tyre and rubber grades (about €950 per ton
 
 | Revenue Stream (rural urea site, central prices) | Annual Volume | Estimated Value |
 |---|---|---|
-| Green Urea Sales | {{urea}} tonnes at €620 | €{{rural_rev_urea}}M |
-| Carbon Black Sales | {{carbon_sold}} tonnes at €950 | €{{rural_rev_cb}}M |
+| Green Urea Sales | {{urea}} tonnes at {{p_urea}} | €{{rural_rev_urea}}M |
+| Carbon Black Sales | {{carbon_sold}} tonnes at {{p_cb}} | €{{rural_rev_cb}}M |
 | Liquid fertiliser and other minor sales | Variable | €{{rural_rev_minor}}M |
 | **Total Estimated Annual Revenue** | | **€{{rural_R}}M** |
 
-<p class="note">Urea at €620/t (European urea traded at €605–745/t in early November 2026); carbon black at €950/t (N550 averaged about €0.93/kg FOB in Europe in Q1 2026), net of the 5% consumed as filtration media inside the ERF. Sites that feed a hydrogen pipeline sell about {{h2}} t of hydrogen (€{{port_rev_h2}}M at €4/kg) instead of urea, for total revenue of about €{{port_R}}M (port) or €{{park_R}}M (industrial park, including CO₂ sold to greenhouses). The first edition listed €18.2M, with urea at €500/t, biochar at €1.0M and 6,000 t of carbon black sold. Battery-grade conductive carbon black is a separate market with different specifications. Carbon credits and subsidies are not included.</p>
+<p class="note">Urea at €620/t (European urea traded at €605–745/t in early November 2026); carbon black at €950/t (N550 averaged about €0.93/kg FOB in Europe in Q1 2026), net of the 5% consumed as filtration media inside the ERF. Sites that feed a hydrogen pipeline sell about {{h2}} t of hydrogen (€{{port_rev_h2}}M at {{p_h2}}/kg) instead of urea, for total revenue of about €{{port_R}}M (port) or €{{park_R}}M (industrial park, including CO₂ sold to greenhouses). The first edition listed €18.2M, with urea at €500/t, biochar at €1.0M and 6,000 t of carbon black sold. Battery-grade conductive carbon black is a separate market with different specifications. Carbon credits and subsidies are not included.</p>
 
 ### Operating Costs and Profitability
 
@@ -436,7 +436,7 @@ A green urea premium is a further lever for rural sites: urea made without fossi
 
 The single largest sensitivity is the carbon black price: each €100 per tonne is worth about €{{cb_price_lever}} million a year. A further, unproven upside is battery-grade conductive carbon at roughly €5,000–11,000 per tonne: every 500 tonnes sold that way instead of at commodity grade would add about €2–5 million a year before purification costs, although the battery market absorbs far smaller volumes than tyres and qualification takes 12–24 months. Subsidies (EU Innovation Fund, Flemish support, the Belgian biomethane premium) would come on top.
 
-Seen per tonne of CO₂ removed, a port ERF sells about {{per_t_rev}} of products for every tonne it removes, and the products cover about {{per_t_share}} of all costs, capital included. The remaining gap before credits and gate fees is about {{per_t_gap}} per tonne removed, or about {{per_t_gap_net}} if the ERF's own emissions are first subtracted from the removal. Both figures assume all sold carbon fetches the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about {{fill_price}} a tonne), the gap rises to about {{fill_per_t_gap}} per tonne removed ({{fill_per_t_gap_net}} per net tonne), and the port site loses about {{fill_port_profit}} million euros a year instead of {{port_profit}} million. Direct air capture suppliers report needing about $670 per tonne just to break even (CDR.fyi and OPIS durable CDR pricing survey, 2025), because they sell nothing else. About {{cb_dur}} of the {{port_rem}} tonnes removed is carbon in concrete and asphalt, which cannot yet earn credits.
+Seen per tonne of CO₂ removed, a port ERF sells about {{per_t_rev}} of products for every tonne it removes, and the products cover about {{per_t_share}} of all costs, capital included. The remaining gap before credits and gate fees is about {{per_t_gap}} per tonne removed, or about {{per_t_gap_net}} if the ERF's own emissions are first subtracted from the removal. Both figures assume all sold carbon fetches the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about {{fill_price}} a tonne), the gap rises to about {{fill_per_t_gap}} per tonne removed ({{fill_per_t_gap_net}} per net tonne), and the port site's result drops from {{port_profit}} to {{fill_port_profit}} million euros a year. Direct air capture suppliers report needing about $670 per tonne just to break even (CDR.fyi and OPIS durable CDR pricing survey, 2025), because they sell nothing else. About {{cb_dur}} of the {{port_rem}} tonnes removed is carbon in concrete and asphalt, which cannot yet earn credits.
 
 ### Why Port Sites Lose Money Without Credits
 
@@ -463,7 +463,7 @@ Carbon credits are kept out of the base case and added as a separate layer. Only
 | Biogenic CO₂ to geological storage (port sites) | ~{{ccs_credit_base}} net of conditioning electricity | Yes: EU CRCF BioCCS methodology (Delegated Regulation (EU) 2026/285); CO₂ sent to utilisation earns no permanent removal units | 100 / 200 / 350 |
 | Solid carbon in durable uses | ~{{cb_dur}} | No approved methodology yet | 0 / 0 / 135 |
 | Biochar (optional add-on only) | ~{{bc_removal}} | Yes: CRCF and voluntary standards | ~135 |
-| Hydrogen, carbon black, urea replacing fossil products | ~{{port_avo}}–{{rural_avo}} | No (already counted in EU ETS / CBAM) | – |
+| Hydrogen, carbon black, urea replacing fossil products | ~{{port_avo_prod}}–{{rural_avo_prod}} | No (already counted in EU ETS / CBAM) | – |
 | Manure methane avoided | ~{{av_ch4}} | No (national inventory; would double count) | – |
 
 <p class="note">Indicative BioCCS credit prices €210–390/t (Senken, 2026); biochar about €135/t (Puro.earth index, August 2026). Offtake contracts for engineered removals fell from 24 million credits in January–August 2025 to 6 million in the same months of 2026, mainly because BioCCS demand fell (Argus Media, September 2026). EU allowance price about €81/t (OPIS, November 2026). Verification, registry fees and buffer contributions are deducted at €0.1M plus 10% of credit revenue.</p>
@@ -472,7 +472,7 @@ At €200 per tonne, BioCCS credits add about €{{port_cred}} million a year ne
 
 ### Feedstock Price
 
-Each feed stream has its own price (the table in Section 3): the thick fraction of pig slurry free (range: a €15 gate fee to paying €20), solid cattle manure bought at about €3.5 a tonne, poultry manure and cattle thick fraction free, green waste and roadside grass at gate fees of €15 and €12 a tonne, about half of what municipalities pay composters. On average the ERF receives about {{feed_price}} a tonne. The extra price the ERF could pay per tonne, on top of these terms, while still earning 8% on its capital is:
+Each feed stream has its own price (the table in Section 3): the thick fraction of pig slurry free (range: a €15 gate fee to paying €20), solid cattle manure bought at about €3.5 a tonne, poultry manure and cattle thick fraction free, green waste and roadside grass at gate fees of €15 and €12 a tonne, about half of what municipalities pay composters. On average the ERF is paid about €{{feed_price_abs}} a tonne for its feed. The extra price the ERF could pay per tonne, on top of these terms, while still earning 8% on its capital is:
 
 | € per tonne of feed | Low | Central | High |
 |---|---|---|---|
