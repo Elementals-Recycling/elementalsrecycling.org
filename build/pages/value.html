@@ -3,7 +3,7 @@
 <section class="band"><div class="wrap two">
 <div>
 <h2>What one tonne of methane is worth</h2>
-<p style="margin-top:14px">Move the sliders to try your own prices. The defaults are December 2026 levels. Every bar is net of the main running cost it needs: electricity for the plasma split. Running the whole ERF costs more; that is on the <a href="/economics">economics page</a>.</p>
+<p style="margin-top:14px">Move the sliders to try your own prices. The defaults are early December 2026 levels. Every bar is net of the main running cost it needs: electricity for the plasma split. Running the whole ERF costs more; that is on the <a href="/economics">economics page</a>.</p>
 <div id="bars" style="margin-top:22px"></div>
 <p class="src" id="perfac" style="margin-top:14px"></p>
 </div>
@@ -20,7 +20,7 @@
 <div class="fact b"><strong>4 + 12</strong><p>Every 16 kg of methane gives 4 kg of hydrogen and 12 kg of solid carbon. Burning it gives heat, 44 kg of CO₂ and nothing to sell afterwards.</p><small>CH₄ → C + 2H₂</small></div>
 <div class="fact"><strong>2.75 t</strong><p>of CO₂ stays out of the air for every tonne of methane split, as long as the solid carbon is never burned. How each tonne is counted is in the <a href="/ledger">carbon ledger</a>.</p><small>0.75 t carbon × 44/12</small></div>
 <div class="fact b"><strong>⅕</strong><p>of the electricity of water electrolysis is needed for the split, according to HiiROC. We assume 12 kWh per kg of hydrogen.</p><small><a href="https://www.themanufacturer.com/articles/hiiroc-partners-with-siemens-to-boost-clean-hydrogen-production/" rel="noopener">HiiROC; Elementals assumption</a></small></div>
-<div class="fact"><strong>~€80/MWh</strong><p>European gas in early December 2026, nearly three times the level a year earlier. Expensive gas raises the value of every route, hydrogen included.</p><small><a href="https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Falls-Below-80-for-First-Time-Since-October.html" rel="noopener">TTF front month, OilPrice.com</a></small></div>
+<div class="fact"><strong>~€80/MWh</strong><p>European gas in early December 2026, nearly three times the level a year earlier. Expensive gas raises the value of every route, hydrogen included. By 23 December it had eased to about €68 (<a href="https://www.topagrar.com/markt/news/warum-gas-2027-teurer-werden-konnte-20032584.html" rel="noopener">top agrar</a>).</p><small><a href="https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Falls-Below-80-for-First-Time-Since-October.html" rel="noopener">TTF front month, OilPrice.com</a></small></div>
 </div>
 </div></section>
 
@@ -39,7 +39,7 @@
 <div class="honest"><h3>What the comparison depends on</h3><ul>
 <li><b>The carbon price is the swing factor.</b> At commodity N550 prices (about €950 per tonne) splitting wins clearly. If plasma carbon only sells as a low-grade filler, at around €400, it roughly ties with burning for heat and loses to biomethane. Proving carbon quality is therefore pilot priority number one.</li>
 <li>The ERF needs a steady supply of electricity; with expensive power the margin shrinks.</li>
-<li>Splitting needs more equipment than a boiler. The plasma array is estimated at €6–9 million per ERF.</li>
+<li>Splitting needs more equipment than a boiler. The plasma array is estimated at {{cx_plasma}} per standard ERF, and no supplier has published a price yet.</li>
 <li><b>Manure biomethane can fetch much more.</b> Sold with its certificates into transport-fuel markets, manure biomethane averaged about €103/MWh in 2025 against €38 for plain gas, because transport rules reward the manure methane it avoids. At that premium, selling the gas beats splitting it. Try the "Manure gas into transport" preset.</li>
 <li>Removal credits for the solid carbon only count where the carbon stays solid and is never burned: asphalt, concrete or soil, about half of sales. Plastics count only as avoided, because most are incinerated in the end. No approved methodology exists yet, so they are left out of the default numbers.</li>
 <li>Combined heat and power can earn extra support in Flanders, which this simple comparison leaves out.</li>

@@ -27,13 +27,14 @@ Sources (Dec 2026):
 from region_denmark import module, HHV
 from numbers_fmt import fmt
 
-USD = 1.16                       # USD per EUR (ASSUMPTION, Dec 2026 order of magnitude)
+USD = 1.08                       # USD per EUR, December 2026 (S&P Global price conversions, 9-14 Dec 2026: 1.075-1.09). Was 1.16 until Dec 29.
+POWER_USD_MWH = 216.2            # industrial electricity, 21.62 c/kWh in 2025 (EIA via US Chamber)
 MWH_PER_MMBTU = 0.29307
 CALIFORNIA = dict(
     name="California",
     plant_ch4_t=600_000 * 1.055 / 55.5,                   # one hub of Aemetis size: 600,000 MMBtu/yr = ~11,400 t CH4
     grid_g=dict(low=260, central=228, high=150),          # g CO2e/kWh; high = a solar PPA share
-    power=dict(low=210, central=186, high=110),           # EUR/MWh: 21.62 c/kWh industrial (2025) = EUR 186; high = PPA
+    power=dict(low=round(POWER_USD_MWH / USD * 1.13), central=round(POWER_USD_MWH / USD), high=110),   # EUR/MWh: 21.62 c/kWh industrial (2025); low +13%; high = a solar PPA (assumption)
     fte=15,
     rng_value_usd=(60, 90),                               # $/MMBtu with LCFS + D3 RINs (2025 prices)
 )
@@ -63,6 +64,7 @@ def tokens():
     T["ca_l_cb"] = fmt((x["avoided"]["furnace black: production"] + x["avoided"]["furnace black: end-of-life CO2"]) * q, 100)
     T["ca_l_fill"] = fmt((x["emitted"]["fossil gas filling the gap"] + x["emitted"]["its upstream methane leak"]) * q, 100)
     T["ca_l_power"] = fmt(next(v for kk, v in x["emitted"].items() if kk.startswith("electricity")) * q, 100)
+    T["ca_usd"] = f"{USD:.2f}"
     T["ca_urea_co2"] = fmt(m["urea"] * 44.01 / 60.06, 100)
     return T
 

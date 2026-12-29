@@ -97,7 +97,7 @@
 <div>
 <h2>Flanders as a whole</h2>
 <div class="facts" style="margin-top:14px">
-<div class="fact b"><strong>~{{fl_net}} Mt</strong><p>CO₂e net per year from {{facilities}} ERFs of {{feed}} t, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">Range {{fl_net_rng}} Mt</a></small></div>
+<div class="fact b"><strong>~{{fl_net}} Mt</strong><p>CO₂e net per year from {{facilities}} ERFs of {{feed}} t, assuming 30% port, 40% rural and 30% industrial-park sites.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">Range {{fl_net_rng}} Mt, with {{erfs_rng}} ERFs</a></small></div>
 <div class="fact g"><strong>{{fl_share_round}}</strong><p>of the 66.4 Mt the Flemish Region emitted in 2024 ({{fl_share}}). About {{fl_rem}} Mt of it is permanent removal.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">Range {{fl_share_rng}}</a></small></div>
 </div>
 <p style="margin-top:18px">Earlier versions of the blueprint claimed about 90,000 t per ERF and 3.8 Mt for Flanders. That figure was never derived step by step, it counted urea as carbon storage, it used a biochar tonnage four times too high (biochar has since left the base design), and it did not subtract the ERF's own emissions. We have withdrawn it.</p>
@@ -153,7 +153,7 @@
 <li>Manure methane depends on how the manure was stored before. Measured storage losses in northern Europe are often well below inventory defaults, which is why the range is wide.</li>
 <li>Carbon black in durable uses (concrete, asphalt and soil) has no approved removal methodology yet; soil is the weakest case, because carbon black has no field trials in soil yet. The removal figure still counts all three. Stored biogenic CO₂ has one: the EU adopted certification methodologies for BioCCS, biochar and direct air capture in February 2026 (Delegated Regulation (EU) 2026/285). What credits could add is on the <a href="/economics#credits">economics page</a>.</li>
 <li>Grid electricity is the largest emission. Contracted renewable power only counts if it is genuinely additional.</li>
-<li>Not yet counted: rock weathering (field results are far below the theoretical maximum), fertiliser replaced by the recovered nutrients, and nitrous oxide from storage and fields. These come with the nitrogen work and a full life-cycle assessment.</li>
+<li>Not yet counted: rock weathering (field results are far below the theoretical maximum), fertiliser replaced by the recovered nutrients, and nitrous oxide from storage and fields. Also not counted: trucking the solid digestate further than the return trip (part of it is exported, as the thick fraction is today), and the heat to hygienise it for export. Both are small next to the lines above, a few thousand tonnes at most. These come with the nitrogen work and a full life-cycle assessment.</li>
 </ul></div>
 <div class="src" style="margin-top:24px"><b>Sources</b><ol>
 <li><a href="/Elementals-Recycling-Blueprint.pdf">Elementals Recycling Blueprint, revised draft December 2026</a>, Section 8; calculation in <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a> (base design without pyrolysis).</li>

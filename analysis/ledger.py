@@ -138,7 +138,7 @@ CASES = {
         grid_g=150,                                              # Belgian grid 2024-2025: ~110-180 depending on method
         i=1, dry_factor=1.2, upstream_leak=0.01,               # dry feed digester premium: ASSUMPTION
         heat_factor=1.0,
-        other_gwh=8, haul_km=25),                                # per 200,000 t; upgrading ~4.4, UF/RO 1.3, rest 2.3
+        other_gwh=8, haul_km=23),                                # other_gwh per 200,000 t (upgrading ~4.4, UF/RO 1.3, rest 2.3); haul_km at 400,000 t = economics.haul()
     "high": dict(
         cb_internal_loss=0.0, cb_durable=0.5, cb_fossil_t=4.0,   # production only (LBNL, J. Clean. Prod. 2024: 29-79 Mt CO2 for >15 Mt = 1.9-5.3 t/t cradle-to-gate), so end-of-life is added separately
         cb_eol_burn=0.55,
@@ -217,7 +217,8 @@ def ledger(reg, f, site):
     emitted = {
         f"Electricity ({gwh:.0f} GWh)": gwh * f["grid_g"],      # GWh x g/kWh = t
         "Methane lost from the plant": ch4_t * f["plant_ch4_loss"] * GWP_CH4,
-        "Trucking feedstock": T * f["haul_km"] * TRUCK_KG_PER_TKM / 1000,
+        # haul_km is the average haul at the 400,000 t standard size; the collection radius grows with the square root of size
+        "Trucking feedstock": T * f["haul_km"] * (T / 400_000) ** 0.5 * TRUCK_KG_PER_TKM / 1000,
         "Upstream leaks of fossil grid gas": fossil_ch4 * f["upstream_leak"] * GWP_CH4,
     }
     R, A, E = (sum(d.values()) for d in (removal, avoided, emitted))

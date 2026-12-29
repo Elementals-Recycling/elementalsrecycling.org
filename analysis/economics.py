@@ -125,7 +125,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         "Staff": e["fte"] * x ** 0.5 * STAFF_COST,
         "Maintenance, insurance, overheads": cx * (e["maint"] + 0.01),
         "Membranes, chemicals, plasma consumables, lab": e["consumables"] * x ** 0.7,
-        "CO2 transport and storage": co2_stored / 0.9 * e["co2_ts"] / 1e6 if s["co2"] == "storage" else 0,  # pay per tonne shipped
+        "CO2 transport and storage": L["co2_free"] * e["co2_ts"] / 1e6 if s["co2"] == "storage" else 0,  # pay per tonne shipped (Dec 29 fix: was stored/0.9, wrong in the low and high cases)
         "Solid digestate out (export or composting)": -L["solids_t"] * e["digestate"] / 1e6,
         "Off-site incineration of sludge solids": e["sludge_out"] * SLUDGE_T / 10_000,
         "Feedstock bought from farmers": max(0, L["feed"]["price"] + feed_price) * clean_t / 1e6,
@@ -133,7 +133,7 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
     }
     cred = {}
     if credits:
-        cond_emis = (co2_stored / 0.9 * 0.12 / 1000) * f["grid_g"] if s["co2"] == "storage" else 0   # CRCF nets the activity's own emissions
+        cond_emis = (L["co2_free"] * 0.12 / 1000) * f["grid_g"] if s["co2"] == "storage" else 0   # CRCF nets the activity's own emissions
         cred = {
             "BioCCS removal credits (EU CRCF)": max(0, co2_stored - cond_emis) * credits.get("bioccs", 0) / 1e6,
             "Solid carbon in durable uses (no methodology yet)": L["removal"]["Carbon black in durable uses"] * credits.get("solid_c", 0) / 1e6,
@@ -208,8 +208,13 @@ HUB = dict(spoke_t=60_000,             # typical large Flemish farm digester sca
            hub_ch4_t=100_000)           # one Antwerp hub = 12.5 standard facilities' methane
 def split_value_per_mwh(k):
     e = ECON[k]
-    v = 250 * e["h2"] + 0.75 * 0.95 * (e["cb"] + e["cb_dur"]) / 2 - 250 * (12 + 3) / 1000 * e["power"]   # per t CH4; plasma + compression
-    return v / HHV
+    return split_value_t(e["h2"], (e["cb"] + e["cb_dur"]) / 2, e["power"]) / HHV
+
+def split_value_t(h2_eur_kg, cb_eur_t, power_eur_mwh, compress=True, cb_loss=0.05):
+    """EUR per tonne of methane split, before capital and staff: 251 kg hydrogen, carbon black product
+    (749 kg carbon, minus the share used in the plant's own filters, at 97% carbon) minus torch (and compression) power."""
+    h2 = 4.032 / 16.043 * 1000; cb = 12.011 / 16.043 * (1 - cb_loss) / CB_CARBON
+    return h2 * h2_eur_kg + cb * cb_eur_t - h2 * (12 + (3 if compress else 0)) / 1000 * power_eur_mwh
 
 def hub_and_spoke(k="central"):
     lo = k == "low"

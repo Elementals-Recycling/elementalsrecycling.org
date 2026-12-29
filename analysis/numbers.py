@@ -75,9 +75,10 @@ for col, d in _V.items():
 N["val_vs_bm_a"] = f"{(_V['a']['split'] / _V['a']['bm'] - 1) * 100:.0f}%"; N["val_vs_bm_b"] = f"{(_V['b']['split'] / _V['b']['bm'] - 1) * 100:.0f}%"
 # what-if 4: top up the torches with cheap fossil gas (turquoise hydrogen): cost per kg H2 before capital, central prices
 _fg = {"gas": 30, "power": 100, "cb": 950}
-_fg_cost = 15.4 * _fg["gas"] + 250 * (12 + 3) / 1000 * _fg["power"] - 0.75 * 0.95 * _fg["cb"]
-N["fg_gas"] = f"€{_fg['gas']}"; N["fg_h2_kg"] = f"€{_fg_cost / 250:.2f}"; N["fg_gas_cost"] = f"€{15.4*_fg['gas']:.0f}"
-N["fg_power_cost"] = f"€{250*(12+3)/1000*_fg['power']:.0f}"; N["fg_cb_rev"] = f"€{0.75*0.95*_fg['cb']:.0f}"
+_h2kg = 4.032 / 16.043 * 1000; _cbt = 12.011 / 16.043 * 0.95 / LG.CB_CARBON   # kg H2 and t carbon black sold per t CH4, as in economics.split_value_t
+_fg_cost = 15.4 * _fg["gas"] - EC.split_value_t(0, _fg["cb"], _fg["power"])
+N["fg_gas"] = f"€{_fg['gas']}"; N["fg_h2_kg"] = f"€{_fg_cost / _h2kg:.2f}"; N["fg_gas_cost"] = f"€{15.4*_fg['gas']:.0f}"
+N["fg_power_cost"] = f"€{_h2kg*(12+3)/1000*_fg['power']:.0f}"; N["fg_cb_rev"] = f"€{_cbt*_fg['cb']:.0f}"
 # inject vs split (analysis/inject_vs_split.py), t CO2e per t CH4, positive = splitting better
 import inject_vs_split as IVS
 N["ivs_central"] = f"{IVS.split_minus_inject()['diff']:+.1f}"
@@ -91,6 +92,9 @@ N["ivs_self"] = f"{IVS.split_minus_inject(h2_use='self')['diff']:+.1f}"
 N["ivs_self_nofossil"] = f"{IVS.split_minus_inject(h2_use='self', f=0)['diff']:+.1f}"
 N["ivs_low"] = f"{IVS.split_minus_inject(case='low')['diff']:+.1f}"
 N["ivs_nofossil_noadd"] = f"{IVS.split_minus_inject(f=0, h2_additional=False)['diff']:+.1f}"
+N["feed_n_kg"] = f"{_n_t / T * 1000:.0f}"                                   # kg N per tonne of the feed mix
+N["tan_est"] = f"{_n_t * REG['ammonium_share'] / _dig_t * 1000:.0f}"          # g ammonium-N per kg of digestate if nothing is removed or diluted
+N["poultry_n_pct"] = f"{REG['streams']['poultry'] * LG.STREAMS['poultry']['n'] / (_n_t / T * 1000) * 100:.0f}%"
 N["nh4_urea"] = fmt(_n_t * REG["ammonium_share"] / 0.466, 100)
 N["fl_manure_wet"] = f"{122.5e6 / 7.0 / 1e6:.0f}–{122.5e6 / 4.0 / 1e6:.0f}"   # Mt wet manure implied by 122.5 million kg N (VLM 2023)
 N["fl_manure_n"] = f"{_n_t * _NF / 1000:.1f}"   # million kg N in the network's feed
@@ -151,7 +155,9 @@ N["ren_emi"] = fmt(L["port"]["high"]["E"], 100)
 mix = {"port": 0.3, "rural": 0.4, "park": 0.3}
 nf = _NF
 N["facilities"] = f"{nf:.0f}"
-net = {k: {key: sum(L[s][k][key] * w for s, w in mix.items()) * nf for key in ("R", "A", "E", "net")} for k in ("low", "central", "high")}
+# Dec 29: the low and high cases also use the low and high feed availability (4.5 and 8.5 ERFs), as the ledger's own printout does
+_nfk = {k: LG.available_t(REG, k) / T for k in ("low", "central", "high")}
+net = {k: {key: sum(L[s][k][key] * w for s, w in mix.items()) * _nfk[k] for key in ("R", "A", "E", "net")} for k in ("low", "central", "high")}
 for key, lab in (("R", "rem"), ("A", "avo"), ("E", "emi"), ("net", "net")):
     a_, b_ = sorted((net['low'][key], net['high'][key]))
     N[f"fl_{lab}"] = f"{net['central'][key]/1e6:.2f}"; N[f"fl_{lab}_rng"] = f"{a_/1e6:.2f}–{b_/1e6:.2f}"
@@ -355,7 +361,7 @@ for T in SIZES:
         g = {k: sum(mods.get(n, 0) for n in names) for k, names in GROUPS.items()}
         g["oth"] = sum(mods.values()) - sum(g.values()); f_ = x["capex"] / sum(mods.values())
         st = Lx["removal"]["Biogenic CO2 to geological storage"]
-        z[s_] = dict(capex=round(x["capex"], 2), gwh=round(Lx["gwh"], 2), ship=round(st / 0.9), store=round(st),
+        z[s_] = dict(capex=round(x["capex"], 2), gwh=round(Lx["gwh"], 2), ship=round(Lx["co2_free"] if LG.SITES[s_]["co2"] == "storage" else 0), store=round(st),
                      use=round(Lx["co2_t"] * 0.9 if LG.SITES[s_]["co2"] == "use" else 0), urea=round(Lx["urea_t"]),
                      cxg=[round(g[k] * f_, 2) for k in ("dig", "upg", "pl", "ur", "oth")])
         if s_ == "port":
@@ -384,11 +390,11 @@ N["cc_rem"] = fmt(_cc["R"], 1000); N["cc_net"] = fmt(_cc["net"], 1000)
 # when gas is dear: biomethane into the grid vs splitting, per tonne of methane (central carbon black and power)
 _e = EC.ECON["central"]; _go = 15; _hhv = 15.4
 def _split(h2):  # EUR per t CH4: 250 kg H2, 95% of 750 kg carbon sold, 15 MWh/t... plasma 12 + compression 3 kWh per kg H2
-    return 250 * h2 + 0.75 * 0.95 * _e["cb"] - 250 * (12 + 3) / 1000 * _e["power"]
+    return EC.split_value_t(h2, _e["cb"], _e["power"])
 for h2 in (4, 5):
     N[f"flex_split_{h2}"] = f"€{fmt(_split(h2), 10)}"
     N[f"flex_ttf_{h2}"] = f"€{_split(h2) / _hhv - _go:.0f}"
-N["flex_per_kg"] = f"€{250 / _hhv:.0f}"
+N["flex_per_kg"] = f"€{_h2kg / _hhv:.0f}"
 # a network with more rural (urea) sites
 _n = _NF
 for name, mix in (("mix_base", {"port": 0.3, "rural": 0.4, "park": 0.3}), ("mix_rural", {"port": 0.2, "rural": 0.6, "park": 0.2})):
@@ -398,6 +404,7 @@ for name, mix in (("mix_base", {"port": 0.3, "rural": 0.4, "park": 0.3}), ("mix_
     N[name + "_profit_abs"] = f"{abs(sum(EC.economics(s, 'central')['profit'] * w for s, w in mix.items()) * _n):.0f}"
     N[name + "_urea"] = fmt(mix["rural"] * _n * float(N["urea"].replace(",", "")), 10000)
 
+_rp0 = EC.economics('rural', 'central')['profit']
 # green urea premium (Dec 10): extra EUR per tonne buyers pay for urea made without fossil gas
 for _p in (50, 100):
     _x = EC.with_levers("rural", [("premium", dict(urea_premium=_p))])
@@ -405,6 +412,12 @@ for _p in (50, 100):
     N[f"up_{_p}_profit"] = f"{_x['profit']:+.1f}"
     N[f"up_{_p}_lev"] = f"{EC.with_levers('rural', EC.LEVERS + [('premium', dict(urea_premium=_p))])['profit']:+.1f}"
 _rp = EC.economics('rural', 'central')['profit']
+# urea price check (Dec 29): the central EUR 620 is the early-November 2026 level; French urea was EUR 540-545/t FCA in early December (UkrAgroConsult)
+UREA_DEC = 545
+_xd = EC.with_levers("rural", [("urea at the December price", dict(urea=UREA_DEC))])
+N["urea_dec"] = f"€{UREA_DEC}"; N["rural_profit_urea_dec"] = sgn(_xd["profit"]); N["rural_urea_dec_abs"] = f"{abs(_xd['profit']):.1f}"
+N["urea_per50"] = f"{EC.economics('rural','central')['ledger']['urea_t'] * 50 / 1e6:.1f}"
+N["urea_breakeven"] = f"€{round((EC.ECON['central']['urea'] - _rp0 * 1e6 / EC.economics('rural','central')['ledger']['urea_t']) / 5) * 5:.0f}"
 N["up_breakeven"] = "€0 (the rural site already pays)" if _rp >= 0 else f"€{-_rp * 1e6 / float(N['urea'].replace(',', '')):.0f}"
 
 

@@ -45,8 +45,11 @@ def module(k="central", gas_value=70, h2_use="urea", d=DENMARK):
     # capital: plasma, grid connection and the urea train of a Flemish rural ERF, scaled to this methane
     L = ledger(FLANDERS, CASES[k], "rural"); s = ch4 / L["ch4_t"]
     mods = EC.capex_modules("rural", L, FLANDERS["facility_t"], 1.0)
-    keep = [m for m in mods if any(w in m for w in ("Plasma", "Grid", "Pressure Swing", "Haber", "Urea"))] if h2_use == "urea" \
-        else [m for m in mods if any(w in m for w in ("Plasma", "Grid"))]
+    if h2_use != "urea":                                                         # pipeline case: add the hydrogen compressor and connection
+        mods.update({n: (a * (L["ch4_t"] / EC.REF["ch4"]) ** ex, b * (L["ch4_t"] / EC.REF["ch4"]) ** ex) for n, (a, b, _, ex) in EC.CAPEX["pipeline"].items()})
+    keep = [m for m in mods if any(w in m for w in ("Plasma", "Grid connection", "Nitrogen unit", "Haber", "Urea"))] if h2_use == "urea" \
+        else [m for m in mods if any(w in m for w in ("Plasma", "Grid connection", "Hydrogen compressor"))]
+    assert len(keep) == (5 if h2_use == "urea" else 3), keep                     # Dec 29 fix: the nitrogen unit was silently left out
     lo = sum(mods[m][0] for m in keep) * s ** 0.9; hi = sum(mods[m][1] for m in keep) * s ** 0.9
     cx = {"low": hi, "central": (lo + hi) / 2, "high": lo}[k] * 1.15          # +15% for tie-in, buildings, ATEX
     h2 = ch4 * H2_PER_CH4; c = ch4 * C_PER_CH4
@@ -55,7 +58,7 @@ def module(k="central", gas_value=70, h2_use="urea", d=DENMARK):
         urea = h2 * UREA_PER_H2; rev_h = urea * (e["urea"] + e["urea_premium"]) / 1e6
         mwh = h2 * PLASMA_KWH_PER_KG + urea * UREA_MWH_PER_T
     else:
-        urea = 0; rev_h = h2 * 1000 * e["h2"] / 1e6; mwh = h2 * PLASMA_KWH_PER_KG
+        urea = 0; rev_h = h2 * 1000 * e["h2"] / 1e6; mwh = h2 * (PLASMA_KWH_PER_KG + 3)   # + compression into the pipeline
     rev = rev_h + cb_sold * e["cb"] / 1e6
     gas_lost = ch4 * HHV * gas_value / 1e6
     power = mwh * d["power"][k] / 1e6
@@ -128,4 +131,8 @@ def tokens():
     T["dk_plant_loss"] = fmt(q / (1 - 0.028) * 0.028 * 28, 100)   # 2.8% loss at the plant, t CO2e/yr, happens either way
     T["dk_urea_co2"] = fmt(m["urea"] * 44.01 / 60.06, 100)   # CO2 bound in the urea, taken from the plant's biogas
     c = country(0.25); T["dk_cty_ch4"] = fmt(c["ch4"] / 1000, 1)
+    # the same module with urea at the early-December 2026 price (EUR 545/t instead of the central 620)
+    old = EC.ECON["central"]["urea"]; EC.ECON["central"]["urea"] = 545
+    try: T["dk_be_urea_dec"] = f"€{module(k)['breakeven_gas']:.0f}"
+    finally: EC.ECON["central"]["urea"] = old
     return T

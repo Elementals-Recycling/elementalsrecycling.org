@@ -165,7 +165,7 @@ def page(pid, title, body, desc):
         body = NOTE + body
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('js')</script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Elementals Recycling"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://elementalsrecycling.org/{"" if pid == "index" else pid}"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://elementalsrecycling.org/{"" if pid == "index" else pid}">
+<title>{title}</title><meta name="description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Elementals Recycling"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://elementalsrecycling.org/{"" if pid == "index" else pid}"><meta property="og:image" content="https://elementalsrecycling.org/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://elementalsrecycling.org/share.jpg"><link rel="canonical" href="https://elementalsrecycling.org/{"" if pid == "index" else pid}">
 {FONTS}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"></head>
 <body>{nav(pid)}<main>{body}</main>{FOOT}{RJS}</body></html>
 '''
@@ -188,23 +188,23 @@ def theme_page(i, t):
 def main():
     OUT.mkdir(exist_ok=True)
     shutil.copy(FRAG.parent / "site.css", OUT / "site.css")
-    for f in ("favicon.svg", "favicon.png", "apple-touch-icon.png"):
+    for f in ("favicon.svg", "favicon.png", "apple-touch-icon.png", "share.jpg"):
         shutil.copy(FRAG.parent / f, OUT / f)
     pdf = FRAG.parent.parent / "paper" / "Elementals_Recycling_Blueprint.pdf"   # run paper/build_paper.py first
     if pdf.exists():
         shutil.copy(pdf, OUT / "Elementals-Recycling-Blueprint.pdf")
     (OUT / ".nojekyll").write_text("")
     idx = (FRAG / "index.html").read_text().replace("{{TABLE}}", grouped_table())
-    (OUT / "index.html").write_text(page("index", "Elementals Recycling", idx, "Elementals Recycling turns Flanders' organic waste into solid carbon, clean hydrogen and fossil-free fertiliser."))
+    (OUT / "index.html").write_text(page("index", "Elementals Recycling", idx, "Organic waste: from carbon source to carbon sink. An open blueprint for splitting biogenic methane into solid carbon and clean hydrogen, with the numbers worked out per region."))
     value = (FRAG / "value.html").read_text()
     (OUT / "value.html").write_text(page("value", "Why split? | Elementals", value, "Why splitting biogas into hydrogen and solid carbon earns more than burning it, with a calculator at current prices."))
     ledger = (FRAG / "ledger.html").read_text()
-    (OUT / "ledger.html").write_text(page("ledger", "Carbon ledger | Elementals", ledger, "The Elementals Recycling carbon ledger: permanent removal, avoided emissions and the plant's own emissions, kept apart, per facility and for Flanders."))
+    (OUT / "ledger.html").write_text(page("ledger", "Carbon ledger | Elementals", ledger, "The Elementals Recycling carbon ledger: permanent removal, avoided emissions and the plant's own emissions, kept apart, per ERF and per region."))
     plan = (FRAG / "plan.html").read_text()
-    (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Costs, revenue, rollout and the pilot that proves the Elementals Recycling Facility."))
+    (OUT / "plan.html").write_text(page("plan", "The plan | Elementals", plan, "Capital, revenue, the three steps to a first ERF, the network per region and the funding map."))
     for pid, title, desc in (("about", "About us | Elementals", "Who is behind Elementals Recycling: an open blueprint, not a company. No legal entity, no donations, no partners yet; open code and Creative Commons text."),
                              ("risks", "Risks and unknowns | Elementals", "The weak points of the Elementals Recycling blueprint: carbon black grade, plasma at scale, hydrogen, machine prices, certification, methane slip, permits."),
-                             ("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling facility in Flanders."),
+                             ("economics", "Economics | Elementals", "Running costs, profit, pay-back, carbon credits, feedstock price, facility size and the hub-and-spoke option for an Elementals Recycling Facility (ERF), per region."),
                              ("nitrogen", "Nitrogen | Elementals", "What an Elementals Recycling facility does with manure nitrogen in Flanders: liquid concentrate, ammonium sulphate, the urea idea, ammonia emissions, and why struvite comes from the sludge line."),
                              ("regions", "Regions | Elementals", "One idea, different regions: where Elementals Recycling has numbers, what kind of ERF fits each region, and which regions come next."),
                              ("flanders", "Flanders | Elementals", "Flanders, the first region of Elementals Recycling: new ERFs on dry farm waste. The full blueprint, ledger, economics and plan."),
@@ -218,6 +218,14 @@ def main():
     import preview
     pv = page("economics", "Economics, preview | Elementals", preview.build((FRAG / "economics.html").read_text()), "Preview of a new layout for the economics page.")
     (OUT / "preview-economics.html").write_text(pv.replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+    # 404 page (GitHub Pages serves /404.html for unknown addresses); not in the sitemap
+    nf = ('<section class="band pagehead"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div><h1>Page not found</h1>'
+          '<p>This address does not exist, or the page has moved. Try one of these:</p></div></div></section>'
+          '<section class="band"><div class="wrap"><ul><li><a href="/">Home</a></li><li><a href="/value">Why split?</a></li>'
+          '<li><a href="/ledger">Carbon ledger</a></li><li><a href="/economics">Economics</a></li><li><a href="/plan">The plan</a></li>'
+          '<li><a href="/regions">Regions</a></li><li><a href="/faq">Questions and criticism</a></li></ul>'
+          '<p style="margin-top:16px">Found a broken link on the site? <a href="mailto:danny@elementalsrecycling.org">Tell us</a>.</p></div></section>')
+    (OUT / "404.html").write_text(page("404", "Page not found | Elementals", nf, "Page not found.").replace("<head>", '<head><meta name="robots" content="noindex">', 1))
     # old address of route 4: forward to the solid digestate page
     (OUT / "biochar.html").write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Solid digestate | Elementals</title>'
                                       '<link rel="canonical" href="https://elementalsrecycling.org/digestate"><meta http-equiv="refresh" content="0; url=/digestate">'
@@ -226,7 +234,7 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>https://elementalsrecycling.org/{'' if u == 'index' else u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://elementalsrecycling.org/sitemap.xml\n")
-    n = len([p for p in OUT.glob("*.html") if p.stem not in ("biochar", "preview-economics")])
+    n = len([p for p in OUT.glob("*.html") if p.stem not in ("biochar", "preview-economics", "404")])
     print("built", n, "pages + 1 preview + 1 redirect")
 
 
