@@ -95,6 +95,11 @@ N["ivs_nofossil_noadd"] = f"{IVS.split_minus_inject(f=0, h2_additional=False)['d
 N["feed_n_kg"] = f"{_n_t / T * 1000:.0f}"                                   # kg N per tonne of the feed mix
 N["tan_est"] = f"{_n_t * REG['ammonium_share'] / _dig_t * 1000:.0f}"          # g ammonium-N per kg of digestate if nothing is removed or diluted
 N["poultry_n_pct"] = f"{REG['streams']['poultry'] * LG.STREAMS['poultry']['n'] / (_n_t / T * 1000) * 100:.0f}%"
+# where the dissolved ammonium goes after pressing: it follows the water (first approximation; some also sticks to the solids)
+_liq_t = T - _L0["central"]["solids_t"] - _L0["central"]["own_ch4"] - _L0["central"]["co2_t"]
+_w_liq = _liq_t * 0.95; _w_sol = _L0["central"]["solids_t"] * 0.72            # liquid at ~5% dry matter; pressed solids at 28%
+N["liquid_t"] = fmt(_liq_t, 1000); N["nh4_liquid_pct"] = f"{_w_liq / (_w_liq + _w_sol) * 100:.0f}%"
+N["nh4_solids_n"] = fmt(_n_t * REG["ammonium_share"] * _w_sol / (_w_liq + _w_sol), 100)
 N["nh4_urea"] = fmt(_n_t * REG["ammonium_share"] / 0.466, 100)
 N["fl_manure_wet"] = f"{122.5e6 / 7.0 / 1e6:.0f}–{122.5e6 / 4.0 / 1e6:.0f}"   # Mt wet manure implied by 122.5 million kg N (VLM 2023)
 N["fl_manure_n"] = f"{_n_t * _NF / 1000:.1f}"   # million kg N in the network's feed
