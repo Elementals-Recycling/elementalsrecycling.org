@@ -468,6 +468,8 @@ _ec = EC.ECON["central"]
 N["p_gas"] = f"€{EC.GAS['central']}"; N["p_gas_lo"] = f"€{EC.GAS['low']}"; N["p_gas_hi"] = f"€{EC.GAS['high']}"; N["p_gas_today"] = f"€{EC.GAS_TODAY}"
 N["p_h2"] = f"€{_ec['h2']:g}"; N["p_urea"] = f"€{_ec['urea']:,.0f}"
 N["p_h2_lo"] = f"€{EC.ECON['low']['h2']:g}"; N["p_h2_hi"] = f"€{EC.ECON['high']['h2']:g}"; N["p_urea_lo"] = f"€{EC.ECON['low']['urea']}"; N["p_urea_hi"] = f"€{EC.ECON['high']['urea']}"
+_d = EC.GAS_TODAY_DATE.split(); N["p_gas_today_date"] = EC.GAS_TODAY_DATE; N["p_gas_today_short"] = f"{_d[0]} {_d[1][:3]} {_d[2]}"
+N["p_gas_today_src"] = f'<a href="{EC.GAS_TODAY_SOURCE[1]}" rel="noopener">{EC.GAS_TODAY_SOURCE[0]}</a>'
 N["p_h2_today"] = f"€{EC.h2_price(EC.GAS_TODAY):g}"; N["p_urea_today"] = f"€{EC.urea_price(EC.GAS_TODAY)}"
 N["p_h2_lever"] = f"€{_ec['h2'] + EC.ETS_SHARE:.2f}"; N["js_p_h2"] = f"{_ec['h2']:g}"; N["js_p_urea"] = f"{_ec['urea']}"; N["js_lev_h2"] = f"{_ec['h2'] + EC.ETS_SHARE:g}"
 for _s in LG.SITES:

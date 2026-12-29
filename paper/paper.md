@@ -423,13 +423,13 @@ The first edition gave no operating costs. The model (analysis/economics.py) now
 
 <p class="note">Low case: gas {{p_gas_lo}}/MWh (hydrogen {{p_h2_lo}}/kg, urea {{p_urea_lo}}/t), carbon black €400/t, electricity €130/MWh, top of the capital range, more staff, maintenance 4%, low biogas yield. High case: gas {{p_gas_hi}}/MWh ({{p_h2_hi}}/kg, {{p_urea_hi}}/t), carbon black €1,200/t, €75/MWh (renewable PPA), bottom of the capital range, fewer staff, 2.5%, high biogas yield. CO₂ transport and storage in the North Sea is estimated at €100–150/t (Table.Media, February 2026). Before tax and without subsidies. The farmers' trucking to the ERF is not an ERF cost; it is shown in the size analysis below.</p>
 
-| € million per year after the 8% return | Gas {{p_gas_lo}} (about 2025) | Gas {{p_gas}} (long run) | Gas {{p_gas_today}} (late Dec 2026) | Gas {{p_gas_hi}} (early Dec 2026) | Breaks even at gas |
-|---|---|---|---|---|---|
-| Port | {{port_g_lo}} | **{{port_g_c}}** | {{port_g_today}} | {{port_g_hi}} | {{port_be_gas}} |
-| Rural | {{rural_g_lo}} | **{{rural_g_c}}** | {{rural_g_today}} | {{rural_g_hi}} | {{rural_be_gas}} |
-| Industrial park | {{park_g_lo}} | **{{park_g_c}}** | {{park_g_today}} | {{park_g_hi}} | {{park_be_gas}} |
+| € million per year after the 8% return | Gas {{p_gas_lo}} (about 2025) | Gas {{p_gas}} (long run) | Gas {{p_gas_hi}} (early Dec 2026) | Breaks even at gas |
+|---|---|---|---|---|
+| Port | {{port_g_lo}} | **{{port_g_c}}** | {{port_g_hi}} | {{port_be_gas}} |
+| Rural | {{rural_g_lo}} | **{{rural_g_c}}** | {{rural_g_hi}} | {{rural_be_gas}} |
+| Industrial park | {{park_g_lo}} | **{{park_g_c}}** | {{park_g_hi}} | {{park_be_gas}} |
 
-<p class="note">Only the gas price changes between the columns, and with it hydrogen ({{p_h2_lo}} / {{p_h2}} / {{p_h2_today}} / {{p_h2_hi}} per kg) and urea ({{p_urea_lo}} / {{p_urea}} / {{p_urea_today}} / {{p_urea_hi}} per tonne). Alternatively, at long-run gas prices the sites break even with carbon black at {{port_be_cb}} (port), {{rural_be_cb}} (rural) and {{park_be_cb}} (park) a tonne instead of {{p_cb}}. In December 2026 urea was about €545 a tonne in France, a little below the rule.</p>
+<p class="note">Only the gas price changes between the columns, and with it hydrogen ({{p_h2_lo}} / {{p_h2}} / {{p_h2_hi}} per kg) and urea ({{p_urea_lo}} / {{p_urea}} / {{p_urea_hi}} per tonne). The website shows the same table with the latest gas price. Alternatively, at long-run gas prices the sites break even with carbon black at {{port_be_cb}} (port), {{rural_be_cb}} (rural) and {{park_be_cb}} (park) a tonne instead of {{p_cb}}. In December 2026 urea was about €545 a tonne in France, a little below the rule.</p>
 
 At long-run prices and with every form of support switched off, a rural site falls short of its 8% return by about €{{rural_loss_abs}} million a year, an industrial-park site by about €{{park_loss_abs}} million, and a port site by about €{{port_loss}} million, because storing CO₂ costs about €{{port_cost_ccs}} million a year without earning anything unless removal credits are sold. The largest new cost of the dry-feed design is the solid digestate: about {{solids_t}} tonnes a year that must be exported or composted, at about €{{port_cost_dig}} million. The range is wide: in the low case (cheap carbon black and hydrogen, expensive electricity) every site type loses {{low_loss_rng}} million a year; in the high case (dear products, cheap electricity) each earns {{high_gain_rng}} million. The swing factors are the hydrogen and carbon black prices, then the biogas yield and electricity. A further gate fee changes the picture: €15 per tonne more on all feed, still below what farmers pay today to export the thick fraction, raises profit by about €{{gate15}} million a year.
 
