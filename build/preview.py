@@ -6,7 +6,7 @@ import re
 ANSWERS = {   # one-line answer shown on each closed panel (tokens allowed)
     "calculator": "Choose a site type, move the prices, and see profit and pay-back change.",
     "short": "The main points of this page in seven short paragraphs.",
-    "year": "A rural site earns {{rural_profit}} million a year after an 8% return; a park site {{park_profit}}, a port site {{port_profit}}. Every line with its price.",
+    "year": "After an 8% return a rural site is at {{rural_profit}} million a year, a park site at {{park_profit}}, a port site at {{port_profit}}. Every line with its price.",
     "port": "A port site pays about €{{port_ccs_cost}} million a year to store its CO₂, and nothing pays that back until removal credits are sold.",
     "capex": "Class 5 estimates, half to double. The digesters are cross-checked against Korskro; the plasma torches not yet.",
     "levers": "A gate fee, a fair hydrogen price, a power contract and credits for stored CO₂ give every site {{lev_all_rng}} million a year of profit.",
@@ -23,7 +23,7 @@ TOP = """<section class="band"><div class="wrap two">
 <div>
 <p class="kicker" style="margin:0;font-weight:700;color:var(--blueink)">The short answer</p>
 <h2 style="margin-top:6px">The products pay most of the bill</h2>
-<p style="margin-top:14px;font-size:19px">An ERF costs {{capex_all_rng}} to build. At central prices and with every form of support switched off, only a rural site covers an 8% return on its capital, and only just ({{rural_profit}} million a year). A port site falls short by about €{{port_profit_abs}} million, mostly because it pays to store its CO₂.</p>
+<p style="margin-top:14px;font-size:19px">An ERF costs {{capex_all_rng}} to build. At long-run prices and with every form of support switched off, no site type covers an 8% return on its capital: a rural site falls short by €{{rural_loss_abs}} million a year. A port site falls short by about €{{port_profit_abs}} million, mostly because it pays to store its CO₂.</p>
 <p>Four ordinary levers turn every site type into a profit of {{lev_all_rng}} million a year. Each part of the full story is one click away below; nothing has been left out.</p>
 </div>
 FACTS

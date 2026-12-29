@@ -150,6 +150,18 @@
 </div>
 </div></div></div></section>
 
+<section class="band" id="nitrogen"><div class="wrap">
+<h2>The nitrogen side, not yet in the totals</h2>
+<p style="margin-top:14px">Nitrogen changes the climate result too, through nitrous oxide, a gas 265 times stronger than CO₂. We have a first estimate, but it rests on how the manure would otherwise have been stored, which nobody has measured for these streams. So it is shown here, beside the ledger, and not added to it.</p>
+<div class="scroll"><table class="stack" style="margin-top:16px">
+<thead><tr><th>Line (avoided, not removal)</th><th>How it is worked out</th><th class="n">Central</th><th class="n">Range</th></tr></thead>
+<tbody>
+<tr><td>Nitrous oxide from manure storage</td><td>3,900 t of manure nitrogen goes straight into sealed digesters. In solid storage about 1.0% of the nitrogen leaves as nitrous oxide, in a digester 0.06% (IPCC). Central: half of the manure would otherwise have been stored that way.</td><td class="n">7,700</td><td class="n">0–15,500</td></tr>
+<tr><td>Mineral fertiliser not made</td><td>1,650 t of nitrogen a year leaves the ammonia stripping as ammonium sulphate. If it replaces mineral fertiliser, making that fertiliser is avoided: about 1.9 t CO₂e per tonne of nitrogen at the EU benchmark for ammonia.</td><td class="n">3,100</td><td class="n">0–5,800</td></tr>
+<tr><td><b>Together</b></td><td>About 9% on top of the net benefit above, if the central assumptions hold.</td><td class="n"><b>10,900</b></td><td class="n">0–21,200</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">Tonnes of CO₂e a year for one standard ERF. Not counted either way: nitrous oxide after the digestate or the fertiliser is spread (the same nitrogen reaches the fields with or without an ERF), ammonia lost when the solids are composted, and the acid and heat that stripping needs. Sources: IPCC 2019 Refinement, Volume 4, Chapter 10, Table 10.21 (nitrous oxide from manure management); EU benchmark of 1.57 t CO₂e per tonne of ammonia (<a href="https://www.argusmedia.com/en/news-and-insights/latest-market-news/2755358-eu-cbam-draft-sets-dual-methods-for-free-allowances" rel="noopener">Argus</a>). Calculation: analysis/numbers.py.</p>
+</div></section>
 <section class="band tint"><div class="wrap">
 <div class="honest"><h3>What still needs proving</h3><ul>
 <li>The methane figure rests on the biogas yield of the feed: about 99 m³ per tonne for manure solids and green waste (range 78–119), worked out stream by stream on the <a href="/methane#yield">methane page</a>. Every line above scales with it, and the pilot must measure it.</li>
@@ -157,7 +169,7 @@
 <li>Manure methane depends on how the manure was stored before. Measured storage losses in northern Europe are often well below inventory defaults, which is why the range is wide.</li>
 <li>Carbon black in durable uses (concrete, asphalt and soil) has no approved removal methodology yet; soil is the weakest case, because carbon black has no field trials in soil yet. The removal figure still counts all three. Stored biogenic CO₂ has one: the EU adopted certification methodologies for BioCCS, biochar and direct air capture in February 2026 (Delegated Regulation (EU) 2026/285). What credits could add is on the <a href="/economics#credits">economics page</a>.</li>
 <li>Grid electricity is the largest emission. Contracted renewable power only counts if it is genuinely additional.</li>
-<li>Not yet counted: rock weathering (field results are far below the theoretical maximum), fertiliser replaced by the recovered nutrients, and nitrous oxide from storage and fields. Also not counted: trucking the solid digestate further than the return trip (part of it is exported, as the thick fraction is today), and the heat to hygienise it for export. Both are small next to the lines above, a few thousand tonnes at most. These come with the nitrogen work and a full life-cycle assessment.</li>
+<li>Not yet counted: rock weathering (field results are far below the theoretical maximum), and the nitrogen side, for which a first estimate is shown <a href="#nitrogen">above</a>. Also not counted: trucking the solid digestate further than the return trip (part of it is exported, as the thick fraction is today), and the heat to hygienise it for export. Both are small next to the lines above, a few thousand tonnes at most. These come with the nitrogen work and a full life-cycle assessment.</li>
 </ul></div>
 <div class="src" style="margin-top:24px"><b>Sources</b><ol>
 <li><a href="/Elementals-Recycling-Blueprint.pdf">Elementals Recycling Blueprint, revised draft December 2026</a>, Section 8; calculation in <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/ledger.py" rel="noopener">analysis/ledger.py</a> (base design without pyrolysis).</li>

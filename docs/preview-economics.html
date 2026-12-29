@@ -8,14 +8,14 @@
 <div>
 <p class="kicker" style="margin:0;font-weight:700;color:var(--blueink)">The short answer</p>
 <h2 style="margin-top:6px">The products pay most of the bill</h2>
-<p style="margin-top:14px;font-size:19px">An ERF costs €72–153M to build. At central prices and with every form of support switched off, only a rural site covers an 8% return on its capital, and only just (+1.3 million a year). A port site falls short by about €6.7 million, mostly because it pays to store its CO₂.</p>
-<p>Four ordinary levers turn every site type into a profit of €9–10 million a year. Each part of the full story is one click away below; nothing has been left out.</p>
+<p style="margin-top:14px;font-size:19px">An ERF costs €72–153M to build. At long-run prices and with every form of support switched off, no site type covers an 8% return on its capital: a rural site falls short by €4.8 million a year. A port site falls short by about €11.1 million, mostly because it pays to store its CO₂.</p>
+<p>Four ordinary levers turn every site type into a profit of €3–5 million a year. Each part of the full story is one click away below; nothing has been left out.</p>
 </div>
 <div class="facts" style="margin-top:0">
 <div class="fact b"><strong>€72–153M</strong><p>capital per 400,000-tonne ERF, depending on the site: €72–116M with a hydrogen pipeline, €105–153M with a urea plant.</p><small>Class 5: the real cost could be 50% lower or twice as high. <a href="#capex">Where the prices come from</a></small></div>
-<div class="fact"><strong>€21–26M</strong><p>running costs a year, central case: electricity, staff, maintenance, consumables and disposal.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
-<div class="fact b"><strong>4.8–5.9 years</strong><p>pay-back with the four levers. Without any support: 9 years for a rural site, 10 for an industrial park, 31 for a port site.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">Before tax, no subsidies</a></small></div>
-<div class="fact"><strong>€3/t</strong><p>the most a rural ERF could pay per tonne of feed, on top of the base feed terms, at central prices and still earn 8% on its capital.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">€57–74/t at high prices</a></small></div>
+<div class="fact"><strong>€23–28M</strong><p>running costs a year, central case: electricity, staff, maintenance, consumables and disposal.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a></small></div>
+<div class="fact b"><strong>6.2–8.1 years</strong><p>pay-back with the four levers. Without any support it takes 16 years at a rural site and 21 at an industrial park, and a port site never pays back.</p><small><a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">Before tax, no subsidies</a></small></div>
+<div class="fact b"><strong>€80/MWh</strong><p>the gas price above which a rural site earns its 8% without any support. Industrial park: €74. Port: €100.</p><small>Long-run setting €55; late December 2026 €68</small></div>
 </div>
 </div></section>
 <section class="band tint fold" id="calculator"><div class="wrap"><details class="more"><summary><span class="t">Try your own prices</span><span class="a">Choose a site type, move the prices, and see profit and pay-back change.</span></summary><div class="two">
@@ -37,49 +37,64 @@
 <div>
 
 <ol class="steps b" style="margin-top:16px">
-<li><b>Without any support only a rural site pays, just</b>With the feed on today's terms (manure solids free, green waste at about half the composting fee), no credits, no subsidies and hydrogen below today's price, a rural (urea) site earns +1.3 million a year after an 8% return; an industrial park is close to break-even (−0.6) and a port site loses money (−6.7). The rural result rests on urea at €620 a tonne, the level of early November 2026. By early December urea had fallen to about €545 in France; at that price the rural site is at −1.7 million. It breaks even at about €585, and every €50 a tonne is worth €1.9 million a year.</li>
-<li><b>Port sites need credits</b>Shipping CO₂ to North Sea storage costs about €4.4 million a year. EU-certified removal credits are what make it pay.</li>
-<li id="prices"><b>Three prices decide the outcome</b>Carbon black, hydrogen and electricity. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses €29–36 million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns €23–29 million. The model sells all carbon at the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about €400 a tonne), a port site's result drops from −6.7 million to −9.9 million euros a year; the calculator has a separate slider for it.</li>
+<li><b>Without support no site pays yet</b>With the feed on today's terms (manure solids free, green waste at about half the composting fee), no credits, no subsidies and long-run prices, every site type falls short of an 8% return: a rural (urea) site by €4.8 million a year, an industrial park by €4.9 million and a port site by €11.1 million. Long-run prices mean gas at €55 a MWh, which puts hydrogen at €3.4 a kg and urea at €515 a tonne (<a href="#gasprice">how these are set</a>). At the gas price of late December 2026 (€68) the same sites would be at −2.3, −1.8 and −8.0.</li>
+<li><b>The break-even prices</b>A rural site earns its 8% once gas is above about €80 a MWh (urea about €640 a tonne), an industrial park above €74 (hydrogen €4.7 a kg) and a port site above €100. Or, at long-run gas prices, once carbon black fetches €1,370, €1,380 and €1,920 a tonne instead of €950. These numbers stay true whatever the market does next.</li>
+<li><b>Port sites need credits</b>Shipping CO₂ to North Sea storage costs about €4.4 million a year. EU-certified removal credits cover that bill, but a port site needs the other levers as well.</li>
+<li id="prices"><b>Three prices decide the outcome</b>Carbon black, gas and electricity. Hydrogen and urea are both made from gas today, so their prices follow it, and cheap gas hurts both at once. In a bad market (cheap carbon black and hydrogen, expensive electricity) every site loses €36–41 million a year; in a good market (dear carbon black and hydrogen, cheap electricity) each earns €19–26 million. The model sells all carbon at the carbon black price. If the half that goes into concrete, asphalt and soil only fetches filler prices (about €400 a tonne), a port site's result drops from −11.1 million to −14.2 million euros a year; the calculator has a separate slider for it.</li>
 <li><b>Feed terms matter</b>Farmers pay to export the thick fraction today (about €17 a tonne in a Dutch example), and municipalities pay composters €24–36 a tonne for green waste. The base case asks less than that: about €1.3 million a year in net gate fees. Every further €15 a tonne on all feed adds about €6.0 million a year.</li>
+<li><b>Ammonia has to be taken out</b>The dry feed is rich in nitrogen, and too much ammonia stops a digester. The base case therefore now pays for ammonia stripping, at about €5.8 per tonne of digestate: €2.0 million a year. <a href="/nitrogen#facility">Why</a>.</li>
 <li><b>The solids have to go somewhere</b>Dry feed leaves about 285,000 t of phosphorus-rich solid digestate a year. Like the thick fraction today, it has to be exported or composted, at about €15 a tonne: €4.3 million a year, the price of taking the farmers' problem off their hands.</li>
-<li><b>Four levers make every site pay</b>A modest gate fee, a hydrogen price that reflects the carbon permits buyers save, a wind or solar contract, and EU credits for stored CO₂ together give €9–10 million a year of profit on top of the 8% return, with pay-back in 4.8–5.9 years. See <a href="#levers">how to make it pay</a>.</li>
-<li><b>Paying farmers more is not realistic yet</b>At central prices a rural ERF could pay only about €3 a tonne more for its feed, and a port site would need gate fees of about €17 a tonne more. Only with high carbon and hydrogen prices could an ERF pay €57–74 per tonne more (up to +€96 for a port site with credits).</li>
+<li><b>Four levers still make every site pay</b>A further gate fee of €15 a tonne, a hydrogen price that shares the carbon permits buyers save (€4.10 a kg), a wind or solar contract, and EU credits for stored CO₂ together give €3–5 million a year of profit on top of the 8% return, with pay-back in 6.2–8.1 years. See <a href="#levers">how to make it pay</a>.</li>
+<li><b>Paying farmers is not realistic yet</b>At long-run prices every site needs more gate fee, not less: about €12 a tonne more at a rural site and €28 at a port site. Only with high gas and carbon prices could an ERF pay farmers €48–64 per tonne (up to +€87 for a port site with credits).</li>
 </ol>
 <p style="margin-top:16px">Want to try your own prices? The <a href="#calculator">calculator</a> is at the bottom of this page, after the explanations.</p>
 </div>
 
 </div></details></div></section>
-<section class="band  fold" id="year"><div class="wrap"><details class="more"><summary><span class="t">One ERF, one year (central case)</span><span class="a">A rural site earns +1.3 million a year after an 8% return; a park site −0.6, a port site −6.7. Every line with its price.</span></summary><div class="body">
+<section class="band  fold" id="year"><div class="wrap"><details class="more"><summary><span class="t">One ERF, one year (central case)</span><span class="a">After an 8% return a rural site is at −4.8 million a year, a park site at −4.9, a port site at −11.1. Every line with its price.</span></summary><div class="body">
 
-<p style="margin-top:14px;color:var(--soft)">December 2026 prices, but with hydrogen at €4 per kg rather than today's €5, because a 20-year ERF should not bank on the current gas price spike. Euro million a year. Want to change the prices and see these numbers move? Use the <a href="#calculator">calculator</a> at the bottom of this page.</p>
+<p style="margin-top:14px;color:var(--soft)">Long-run prices: gas at €55 a MWh, and with it hydrogen at €3.4 a kg and urea at €515 a tonne, because a 20-year ERF should not bank on one month's market (<a href="#gasprice">how these are set</a>). Euro million a year. Want to change the prices and see these numbers move? Use the <a href="#calculator">calculator</a> at the bottom of this page.</p>
 <div class="scroll"><table style="margin-top:16px">
 <thead><tr><th>Line</th><th class="n" style="width:22%;white-space:normal">Port<br><span style="font-weight:400;font-size:14px;white-space:normal">pipeline + CO₂ storage</span></th><th class="n" style="width:22%;white-space:normal">Rural<br><span style="font-weight:400;font-size:14px;white-space:normal">urea</span></th><th class="n" style="width:22%;white-space:normal">Industrial park<br><span style="font-weight:400;font-size:14px;white-space:normal">hydrogen + CO₂ to greenhouses</span></th></tr></thead>
 <tbody>
 <tr><td>Capital (range)</td><td class="n">€75.6–116.3M</td><td class="n">€105.2–152.9M</td><td class="n">€72.2–109.5M</td></tr>
 <tr><th colspan="4">Revenue</th></tr>
-<tr><td>Hydrogen, 3,910 t at €4/kg</td><td class="n">15.6</td><td class="n">–</td><td class="n">15.6</td></tr>
-<tr><td>Urea, 38,900 t at €620/t</td><td class="n">–</td><td class="n">24.1</td><td class="n">–</td></tr>
+<tr><td>Hydrogen, 3,910 t at €4/kg</td><td class="n">13.3</td><td class="n">–</td><td class="n">13.3</td></tr>
+<tr><td>Urea, 38,900 t at €515/t</td><td class="n">–</td><td class="n">20.0</td><td class="n">–</td></tr>
 <tr><td>Carbon black, 11,400 t at €950/t</td><td class="n">10.8</td><td class="n">10.8</td><td class="n">10.8</td></tr>
 <tr><td>CO₂ to greenhouses at €20/t</td><td class="n">–</td><td class="n">–</td><td class="n">0.6</td></tr>
 <tr><td>Liquid fertiliser and other minor sales</td><td class="n">1.0</td><td class="n">1.0</td><td class="n">1.0</td></tr>
 <tr><td>Gate fees, net (green waste in, solid cattle manure bought)</td><td class="n">1.3</td><td class="n">1.3</td><td class="n">1.3</td></tr>
-<tr><th>Total revenue</th><th class="n">28.8</th><th class="n">37.2</th><th class="n">29.4</th></tr>
+<tr><th>Total revenue</th><th class="n">26.4</th><th class="n">33.1</th><th class="n">27.0</th></tr>
 <tr><th colspan="4">Running costs</th></tr>
 <tr><td>Electricity at €100/MWh all-in</td><td class="n">8.0 (80 GWh)</td><td class="n">8.1 (81 GWh)</td><td class="n">7.5 (75 GWh)</td></tr>
 <tr><td>Staff: about 49 people, 24/7 shifts</td><td class="n">4.0</td><td class="n">4.0</td><td class="n">4.0</td></tr>
 <tr><td>Maintenance 3%, insurance and overheads 1% of capital</td><td class="n">3.8</td><td class="n">5.2</td><td class="n">3.6</td></tr>
 <tr><td>Membranes, chemicals, plasma parts, laboratory</td><td class="n">1.3</td><td class="n">1.3</td><td class="n">1.3</td></tr>
+<tr><td>Ammonia stripping at €5.8 per tonne of digestate</td><td class="n">2.0</td><td class="n">2.0</td><td class="n">2.0</td></tr>
 <tr><td>CO₂ transport and storage at €125/t</td><td class="n">4.4</td><td class="n">–</td><td class="n">–</td></tr>
 <tr><td>Solid digestate out, 285,000 t at €15/t (export or composting)</td><td class="n">4.3</td><td class="n">4.3</td><td class="n">4.3</td></tr>
-<tr><th>Total running costs</th><th class="n">25.7</th><th class="n">22.8</th><th class="n">20.7</th></tr>
-<tr><th>Cash margin (EBITDA)</th><th class="n">3.1</th><th class="n">14.4</th><th class="n">8.7</th></tr>
+<tr><th>Total running costs</th><th class="n">27.7</th><th class="n">24.8</th><th class="n">22.7</th></tr>
+<tr><th>Cash margin (EBITDA)</th><th class="n">-1.3</th><th class="n">8.3</th><th class="n">4.3</th></tr>
 <tr><td>Capital charge: 8% return over 20 years</td><td class="n">9.8</td><td class="n">13.1</td><td class="n">9.3</td></tr>
-<tr><th>Profit after the capital charge</th><th class="n">−6.7</th><th class="n">+1.3</th><th class="n">−0.6</th></tr>
-<tr><td>Simple pay-back</td><td class="n">31 years</td><td class="n">9 years</td><td class="n">10 years</td></tr>
-<tr><td>Low case / high case profit</td><td class="n">−35.7 / +22.8</td><td class="n">−28.7 / +29.1</td><td class="n">−30.2 / +29.5</td></tr>
+<tr><th>Profit after the capital charge</th><th class="n">−11.1</th><th class="n">−4.8</th><th class="n">−4.9</th></tr>
+<tr><td>Simple pay-back</td><td class="n">never</td><td class="n">16 years</td><td class="n">21 years</td></tr>
+<tr><td>Low case / high case profit</td><td class="n">−41.0 / +19.1</td><td class="n">−35.8 / +25.0</td><td class="n">−35.5 / +25.8</td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:8px"><b>Or ammonia</b>, where a buyer is next door (or as barge fuel): about 22,000 t a year, selling for €12.1–16.5M at €550–750/t, with €12.9–20.1M of extra equipment. It earns less per kilo of hydrogen (€3.10–4.22) than urea (€5.46–6.95), so it is an option per site, not part of the base case. A site sells its hydrogen one way only, so this replaces the urea or hydrogen line; it does not add to it. See <a href="/hydrogen">Clean hydrogen</a>.</p>
-<p class="src" style="margin-top:10px">Standard ERF of 400,000 t of dry feed a year (about 38% dry matter), about 15,600 t of methane. Feed on the terms in the <a href="#feedstock">feedstock section</a>: manure solids free, green waste at about half the composting fee. No carbon credits, no subsidies, before tax. Low case: hydrogen €3/kg, carbon black €400/t (low-grade filler), electricity €130/MWh, expensive end of the capital range, more staff. High case: €5.5/kg, €1,200/t, €75/MWh (renewable PPA), cheap end of capital, fewer staff. Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a>.</p>
+<p class="src" style="margin-top:10px">Standard ERF of 400,000 t of dry feed a year (about 38% dry matter), about 15,600 t of methane. Feed on the terms in the <a href="#feedstock">feedstock section</a>: manure solids free, green waste at about half the composting fee. No carbon credits, no subsidies, before tax. Low case: gas €35/MWh (hydrogen €2.2/kg, urea €415/t), carbon black €400/t (low-grade filler), electricity €130/MWh, expensive end of the capital range, more staff. High case: gas €80/MWh (€5/kg, €640/t), carbon black €1,200/t, €75/MWh (renewable PPA), cheap end of capital, fewer staff. Calculation: <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a>.</p>
+<h3 id="gasprice" style="margin-top:34px">One gas price sets hydrogen and urea</h3>
+<p style="margin-top:10px">Grey hydrogen and fossil urea are both made from natural gas, so their prices rise and fall with it. The model therefore uses one gas price per case and derives the other two from it: hydrogen at about one sixteenth of the gas price in euro per kilo (a little over €2 with gas at €30–40, about €5 with gas at €80), and urea at about €240 plus five times the gas price per tonne (about €430 in 2025 with gas near €38, about €640 in November 2026 with gas near €80). The long-run setting is gas at €55 a MWh, about what the market asked in December 2026 for gas delivered in summer 2027. The low case is €35, about the 2025 average; the high case is €80, as in early December 2026.</p>
+<div class="scroll"><table style="margin-top:14px">
+<thead><tr><th>Profit after the 8% return, € million a year</th><th class="n">Gas €35<br><span style="font-weight:400;font-size:14px">about 2025</span></th><th class="n">Gas €55<br><span style="font-weight:400;font-size:14px">long-run setting</span></th><th class="n">Gas €68<br><span style="font-weight:400;font-size:14px">late Dec 2026</span></th><th class="n">Gas €80<br><span style="font-weight:400;font-size:14px">early Dec 2026</span></th><th class="n">Breaks even at</th></tr></thead>
+<tbody>
+<tr><td>Hydrogen, € per kg</td><td class="n">€2.2</td><td class="n">€3.4</td><td class="n">€4.2</td><td class="n">€5</td><td class="n"></td></tr>
+<tr><td>Urea, € per tonne</td><td class="n">€415</td><td class="n">€515</td><td class="n">€580</td><td class="n">€640</td><td class="n"></td></tr>
+<tr><td><b>Port</b></td><td class="n">−15.8</td><td class="n"><b>−11.1</b></td><td class="n">−8.0</td><td class="n">−4.8</td><td class="n">gas €100</td></tr>
+<tr><td><b>Rural</b></td><td class="n">−8.7</td><td class="n"><b>−4.8</b></td><td class="n">−2.3</td><td class="n">+0.0</td><td class="n">gas €80</td></tr>
+<tr><td><b>Industrial park</b></td><td class="n">−9.6</td><td class="n"><b>−4.9</b></td><td class="n">−1.8</td><td class="n">+1.3</td><td class="n">gas €74</td></tr>
+</tbody></table></div>
+<p class="src" style="margin-top:10px">Only the gas price changes between the columns; carbon black stays at €950 a tonne and power at €100 a MWh. No support of any kind. The price rules are fitted to two points each: hydrogen from ACER's 2025 market report and the early December 2026 level; urea from European prices in 2025 (Argus) and November 2026 (UkrAgroConsult). In December 2026 urea was about €545 in France, a little below what the rule gives for that month. Cheap gas is good news for the world and bad news for an ERF's product prices: what an ERF sells that fossil plants cannot is carbon kept out of the air, which is why the gate fee, the carbon black and removal credits have to carry the case.</p>
 <div class="two" style="margin-top:26px">
 <div>
 <h3>Where the money goes</h3>
@@ -97,18 +112,18 @@
 <section class="band  fold" id="port"><div class="wrap"><details class="more"><summary><span class="t">Why do port sites lose money?</span><span class="a">A port site pays about €4.4 million a year to store its CO₂, and nothing pays that back until removal credits are sold.</span></summary><div class="two">
 <div>
 
-<p style="margin-top:14px">A port site sells almost exactly what an industrial-park site sells: hydrogen into a pipeline (€15.6M a year) and carbon black (€10.8M). The difference is the CO₂. The park site sells its CO₂ to greenhouses for a little money. The port site pays about €4.4 million a year to dry, compress and ship it to storage under the North Sea, and nothing pays it back until removal credits are sold.</p>
-<p>So the port site is the best for the climate (its stored CO₂ is permanent removal) and, without credits, the worst for the bank. With EU-certified removal credits at €200 a tonne it gains about €5.5 million a year, which more than covers the storage bill. Rural sites do better for a different reason: they turn the hydrogen into urea, which earns more (24.1M a year) but needs more capital.</p>
+<p style="margin-top:14px">A port site sells almost exactly what an industrial-park site sells: hydrogen into a pipeline (€13.3M a year) and carbon black (€10.8M). The difference is the CO₂. The park site sells its CO₂ to greenhouses for a little money. The port site pays about €4.4 million a year to dry, compress and ship it to storage under the North Sea, and nothing pays it back until removal credits are sold.</p>
+<p>So the port site is the best for the climate (its stored CO₂ is permanent removal) and, without credits, the worst for the bank. With EU-certified removal credits at €200 a tonne it gains about €5.5 million a year, which more than covers the storage bill. Rural sites do better for a different reason: they turn the hydrogen into urea, which earns more (20.0M a year) but needs more capital.</p>
 </div>
 <div class="scroll"><table>
 <thead><tr><th>€ million a year, central case</th><th class="n">Port</th><th class="n">Park</th><th class="n">Rural</th></tr></thead>
 <tbody>
-<tr><td>Sales</td><td class="n">28.8</td><td class="n">29.4</td><td class="n">37.2</td></tr>
-<tr><td>Running costs (all)</td><td class="n">25.7</td><td class="n">20.7</td><td class="n">22.8</td></tr>
+<tr><td>Sales</td><td class="n">26.4</td><td class="n">27.0</td><td class="n">33.1</td></tr>
+<tr><td>Running costs (all)</td><td class="n">27.7</td><td class="n">22.7</td><td class="n">24.8</td></tr>
 <tr><td>… of which CO₂ storage</td><td class="n">4.4</td><td class="n">–</td><td class="n">–</td></tr>
 <tr><td>Capital charge</td><td class="n">9.8</td><td class="n">9.3</td><td class="n">13.1</td></tr>
-<tr><th>Profit after an 8% return</th><th class="n">−6.7</th><th class="n">−0.6</th><th class="n">+1.3</th></tr>
-<tr><td>… with removal credits at €200/t</td><td class="n">−1.2</td><td class="n">−0.6</td><td class="n">+1.3</td></tr>
+<tr><th>Profit after an 8% return</th><th class="n">−11.1</th><th class="n">−4.9</th><th class="n">−4.8</th></tr>
+<tr><td>… with removal credits at €200/t</td><td class="n">−5.6</td><td class="n">−4.9</td><td class="n">−4.8</td></tr>
 </tbody></table>
 <p class="src" style="margin-top:10px">The storage cost is in the running costs. It uses €100–150 per tonne for transport and storage (Table.Media, February 2026). <a href="#levers">All levers together</a> make every site type pay.</p></div>
 </div></details></div></section>
@@ -130,16 +145,16 @@
 </ul>
 <p style="margin-top:10px;font-size:15px">Until then, the calculator panel has a "Capital cost" slider from 70% to 150%, so you can see what a dearer ERF does to the result. Under "More detail: machine prices" you can also change the digesters, the gas upgrading, the plasma torches and the urea plant one by one.</p></div>
 </div></details></div></section>
-<section class="band dark fold" id="levers"><div class="wrap"><details class="more"><summary><span class="t">How to make it pay</span><span class="a">A gate fee, a fair hydrogen price, a power contract and credits for stored CO₂ give every site €9–10 million a year of profit.</span></summary><div class="two">
+<section class="band dark fold" id="levers"><div class="wrap"><details class="more"><summary><span class="t">How to make it pay</span><span class="a">A gate fee, a fair hydrogen price, a power contract and credits for stored CO₂ give every site €3–5 million a year of profit.</span></summary><div class="two">
 <div>
 
-<p style="margin-top:14px;color:#c6dde8">"Break-even" above already includes an 8% return for whoever puts in the capital, and it switches every form of support off: feed on today's terms, no credits, no subsidies, hydrogen below today's price. Ordinary biogas plants would not survive those conditions either. These are the levers that turn it into a profit, each realistic on its own:</p>
+<p style="margin-top:14px;color:#c6dde8">"Break-even" above already includes an 8% return for whoever puts in the capital, and it switches every form of support off: feed on today's terms, no credits, no subsidies, long-run prices. Ordinary biogas plants would not survive those conditions either. These are the levers that turn it into a profit, each realistic on its own:</p>
 <ol class="steps b">
 <li><b>A higher gate fee: +6.0M</b>€15 a tonne more on all feed. Farmers would still pay less than they do now to export the thick fraction, and municipalities less than composting.</li>
-<li><b>A fair hydrogen price: +2.7M</b>A refinery that buys our hydrogen instead of making grey hydrogen saves about 9 kg of CO₂ permits per kg. Sharing that saving gives about €4.70 per kg. Pipeline sites only.</li>
+<li><b>A fair hydrogen price: +2.7M</b>A refinery that buys our hydrogen instead of making grey hydrogen saves about 9 kg of CO₂ permits per kg. Sharing that saving adds about €0.70, for about €4.10 per kg. Pipeline sites only.</li>
 <li><b>Cheaper power: +1.6M</b>A long-term contract with new wind or solar at about €80/MWh instead of €100 all-in.</li>
 <li><b>Removal credits for stored CO₂: +5.5M</b>At €200 a tonne under the EU certification framework. Port sites only.</li>
-<li><b>A green urea premium (rural sites): +3.9M at €100/t</b>Buyers who want fertiliser made without fossil gas may pay more for it. A rural site already pays without support at central prices; €50/t adds +1.9M a year and €100/t +3.9M. With the four levers and a €100 premium a rural site earns +12.8M. A setting in the model, 0 by default.</li>
+<li><b>A green urea premium (rural sites): +3.9M at €100/t</b>Buyers who want fertiliser made without fossil gas may pay more for it. €50/t adds +1.9M a year and €100/t +3.9M. With the four levers and a €100 premium a rural site earns +6.7M. A setting in the model, 0 by default.</li>
 <li><b>Later: credits for carbon in concrete and asphalt: +€2.4M</b>Once a certification method exists, at biochar-like prices of about €135 a tonne.</li>
 <li><b>Later: battery-grade carbon</b>If the carbon can be purified to battery grade, it sells for roughly €5,000–11,000 a tonne. Every 500 t sold that way instead of as tyre-grade adds about €2–5 million a year, before the cost of purification. Unproven, and the battery market takes far smaller volumes than tyres.</li>
 </ol>
@@ -149,14 +164,14 @@
 <div class="scroll"><table style="color:#e3f2f9">
 <thead><tr><th>Profit after the 8% return, € million a year</th><th class="n">Port</th><th class="n">Rural</th><th class="n">Park</th></tr></thead>
 <tbody>
-<tr><td>Central case, no support</td><td class="n">−6.7</td><td class="n">+1.3</td><td class="n">−0.6</td></tr>
+<tr><td>Central case, no support</td><td class="n">−11.1</td><td class="n">−4.8</td><td class="n">−4.9</td></tr>
 <tr><td>+ gate fee €15/t more</td><td class="n">+6.0</td><td class="n">+6.0</td><td class="n">+6.0</td></tr>
-<tr><td>+ hydrogen €4.70/kg</td><td class="n">+2.7</td><td class="n">–</td><td class="n">+2.7</td></tr>
+<tr><td>+ hydrogen €4.10/kg</td><td class="n">+2.7</td><td class="n">–</td><td class="n">+2.7</td></tr>
 <tr><td>+ power €80/MWh</td><td class="n">+1.6</td><td class="n">+1.6</td><td class="n">+1.5</td></tr>
 <tr><td>+ BioCCS credits €200/t</td><td class="n">+5.5</td><td class="n">–</td><td class="n">–</td></tr>
-<tr><th>All four levers</th><th class="n">+9.1</th><th class="n">+8.9</th><th class="n">+9.7</th></tr>
-<tr><td>Pay-back with all four</td><td class="n">5.1 yr</td><td class="n">5.9 yr</td><td class="n">4.8 yr</td></tr>
-<tr><td>… and solid-carbon credits at €135/t</td><td class="n">+11.6</td><td class="n">+11.2</td><td class="n">+12.1</td></tr>
+<tr><th>All four levers</th><th class="n">+4.7</th><th class="n">+2.8</th><th class="n">+5.3</th></tr>
+<tr><td>Pay-back with all four</td><td class="n">6.6 yr</td><td class="n">8.1 yr</td><td class="n">6.2 yr</td></tr>
+<tr><td>… and solid-carbon credits at €135/t</td><td class="n">+7.2</td><td class="n">+5.1</td><td class="n">+7.7</td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:10px;color:#9fbccb">Central case of <a href="https://github.com/Elementals-Recycling/elementalsrecycling.org/blob/main/analysis/economics.py" rel="noopener">analysis/economics.py</a> with the levers switched on. Subsidies (EU Innovation Fund, Flemish support, the Belgian biomethane premium) would come on top and are left out. Try the combinations in the <a href="#calculator">calculator</a> with the "All four levers" button.</p>
 </div>
@@ -178,7 +193,7 @@
 </div>
 <div id="mix" style="margin-top:22px">
 <h3>3. More rural sites, if they earn more?</h3>
-<p style="margin-top:8px">Rural sites (hydrogen to urea) earn the most without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €11 million to €4 million, and the climate result hardly changes (0.65 → 0.64 Mt net). Permanent removal drops a little (0.19 → 0.17 Mt), because only port sites store CO₂.</p>
+<p style="margin-top:8px">Rural (urea) and industrial-park sites lose the least without support. Moving the network from 30/40/30 (port/rural/park) to 20/60/20 cuts the network's yearly shortfall before levers from about €43 million to €39 million, and the climate result hardly changes (0.65 → 0.64 Mt net). Permanent removal drops a little (0.19 → 0.17 Mt), because only port sites store CO₂.</p>
 <p>The limit is the urea: about 150,000 t a year instead of 100,000. That only helps the climate and the nitrogen problem if it replaces imported fertiliser one for one, and it must be sold where nitrogen is needed (see <a href="/nitrogen">Nitrogen</a>). So: more rural sites, yes, as far as the urea has a real home. Every tonne that does replace fossil urea saves the gas behind it, and if buyers pay a green premium, rural sites earn more still (see <a href="#levers">levers</a>).</p>
 </div>
 <div id="fossil" style="margin-top:22px">
@@ -189,7 +204,7 @@
 <div id="gridgas" style="margin-top:22px">
 <h3>5. Bigger torches, filled from the gas grid?</h3>
 <p style="margin-top:8px">A research idea, not a decision: give the ERF 50% more torch capacity than its own digesters need (7,800 t of methane a year) and fill it from the gas grid, so the torches never stand idle and farm biomethane already in the grid can be split. Only the certified biogenic share can count as removal.</p>
-<p>The model says it depends on the gas. <b>Certified manure biomethane</b> at about €100/MWh (gas plus its certificate) adds about 10,100 t of removal a year but costs a port site −2.6 million a year: about €255 per extra tonne removed. Splitting earns only about €86/MWh before capital, and Dutch transport-fuel buyers pay more for the same certificates. <b>Fossil gas</b> at €40/MWh makes money (+4.6 million at a port site, +6.6 million at a rural site) but adds no removal, and brings upstream leaks. So: worth designing for, not yet worth doing for the climate.</p>
+<p>The model says it depends on the gas. <b>Certified manure biomethane</b> at about €100/MWh (gas plus its certificate) adds about 10,100 t of removal a year but costs a port site −3.8 million a year: about €371 per extra tonne removed. Splitting earns only about €76/MWh before capital, and Dutch transport-fuel buyers pay more for the same certificates. <b>Fossil gas</b> at €40/MWh makes money (+3.4 million at a port site, +4.6 million at a rural site) but adds no removal, and brings upstream leaks. So: worth designing for, not yet worth doing for the climate.</p>
 </div>
 </div>
 </div>
@@ -229,7 +244,7 @@
 <div>
 <h3>What credits change</h3>
 <ul style="padding-left:20px;margin-top:8px">
-<li><b>Port sites:</b> about €5.5 million a year net at €200 a tonne. That covers the cost of storing the CO₂ and brings the profit after capital to −1.2 million. With a €15 gate fee on top, the port site earns +4.8 million a year after its capital charge (pay-back 6.6 years).</li>
+<li><b>Port sites:</b> about €5.5 million a year net at €200 a tonne. That covers the cost of storing the CO₂ and brings the profit after capital to −5.6 million. With a €15 gate fee on top, the port site earns +0.4 million a year after its capital charge (pay-back 9.4 years).</li>
 <li><b>Rural and park sites:</b> nothing in the central case, because their CO₂ is used rather than stored, and solid carbon has no methodology yet.</li>
 <li><b>If solid carbon gets a methodology</b> at biochar-like prices, every site gains about €2.4 million a year.</li>
 </ul>
@@ -251,10 +266,10 @@
 <div class="scroll"><table style="margin-top:0">
 <thead><tr><th>Extra price an ERF can pay, € per tonne</th><th class="n">Low</th><th class="n">Central</th><th class="n">High</th></tr></thead>
 <tbody>
-<tr><td>Port: pipeline + CO₂ storage</td><td class="n">−89</td><td class="n">−17</td><td class="n">+57</td></tr>
-<tr><td>Port, with removal credits</td><td class="n">−84</td><td class="n">−3</td><td class="n">+96</td></tr>
-<tr><td>Rural: urea</td><td class="n">−72</td><td class="n">+3</td><td class="n">+73</td></tr>
-<tr><td>Industrial park</td><td class="n">−75</td><td class="n">−1</td><td class="n">+74</td></tr>
+<tr><td>Port: pipeline + CO₂ storage</td><td class="n">−103</td><td class="n">−28</td><td class="n">+48</td></tr>
+<tr><td>Port, with removal credits</td><td class="n">−98</td><td class="n">−14</td><td class="n">+87</td></tr>
+<tr><td>Rural: urea</td><td class="n">−89</td><td class="n">−12</td><td class="n">+62</td></tr>
+<tr><td>Industrial park</td><td class="n">−89</td><td class="n">−12</td><td class="n">+64</td></tr>
 </tbody></table>
 <p class="src" style="margin-top:10px">On top of the stream prices above, for all 400,000 t of feed. A negative number is the extra gate fee the ERF needs. Feed is assumed delivered at the gate, as farmers' transport is usually arranged today. Sources: <a href="https://www.varkensbedrijf.nl/mest/mestvergisting/toekomst-voor-monomestvergisting-op-varkensbedrijven/" rel="noopener">Varkensbedrijf</a> (export of thick fraction), <a href="https://www.boerderij.nl/franse-aanpak-voor-varkensmest-stapje-dichterbij" rel="noopener">Boerderij</a> (Cooperl), <a href="https://www.ivarem.be/sites/default/files/2024-06/242_20240419.pdf" rel="noopener">IVAREM tariff 2024</a>, Irish Farmers Journal on Denmark.</p>
 </div>
@@ -263,20 +278,20 @@
 <div>
 
 <p style="margin-top:14px">The machines have to be paid for, so size matters. Bigger ERFs are cheaper per tonne: digesters, gas cleaning, plasma and grid connection all cost less per unit as they grow. But every extra tonne has to be trucked from further away, and about 71% of it goes back out as solid digestate. We modelled ERFs from 50,000 to 1,000,000 tonnes, with each piece of equipment scaling in its own way. You can try it yourself with the "Facility size" slider in the <a href="#calculator">calculator</a>.</p>
-<p>Two things came out. First, small ERFs do not pay: below about 200,000 tonnes the fixed costs eat the margin. Second, in Flanders feedstock is dense enough that trucking stays cheap as ERFs grow, so with the four levers in place the profit per tonne keeps rising with size, but more slowly after about 400,000 tonnes, while truck traffic and the area an ERF must collect from keep growing. Without any support a port site loses money at every size; a rural site starts to pay at about 400,000 tonnes.</p>
+<p>Two things came out. First, small ERFs do not pay: below about 200,000 tonnes the fixed costs eat the margin. Second, in Flanders feedstock is dense enough that trucking stays cheap as ERFs grow, so with the four levers in place the profit per tonne keeps rising with size, but more slowly after about 400,000 tonnes, while truck traffic and the area an ERF must collect from keep growing. Without any support no site type pays at the standard size at long-run prices; a rural site would only get there at about a million tonnes a year.</p>
 <p><b>So the standard ERF is now 400,000 tonnes a year.</b> It is the point where most of the economies of scale are captured with about 59 truckloads a working day and an average haul of 23 km. Europe's largest manure biogas plant, Korskro in Denmark, already handles about 700,000 tonnes a year from some 100 farmers within 25 km, so this size is proven for digestion. Larger ERFs make sense where feedstock is very dense; smaller ones where it is not, or as spokes of a <a href="#hub">hub</a>. The size is a setting per region in the model.</p>
 </div>
 <div>
 <div class="scroll"><table>
 <thead><tr><th>Feed per year</th><th class="n">Methane</th><th class="n">Capital</th><th class="n">Profit, no support</th><th class="n">Profit, four levers</th><th class="n">Trucking per t</th><th class="n">Truckloads a day</th></tr></thead>
 <tbody>
-<tr><td>100,000 t</td><td class="n">3,900 t</td><td class="n">€34M</td><td class="n">−4.2</td><td class="n">−0.4</td><td class="n">€7.1</td><td class="n">15</td></tr>
-<tr><td>200,000 t</td><td class="n">7,800 t</td><td class="n">€57M</td><td class="n">−5.6</td><td class="n">+2.3</td><td class="n">€8.3</td><td class="n">30</td></tr>
-<tr><th>400,000 t (standard)</th><th class="n">15,600 t</th><th class="n">€96M</th><th class="n">−6.7</th><th class="n">+9.1</th><th class="n">€10.0</th><th class="n">59</th></tr>
-<tr><td>600,000 t</td><td class="n">23,400 t</td><td class="n">€130M</td><td class="n">−6.8</td><td class="n">+16.9</td><td class="n">€11.3</td><td class="n">89</td></tr>
-<tr><td>800,000 t</td><td class="n">31,100 t</td><td class="n">€162M</td><td class="n">−6.4</td><td class="n">+25.3</td><td class="n">€12.4</td><td class="n">119</td></tr>
+<tr><td>100,000 t</td><td class="n">3,900 t</td><td class="n">€34M</td><td class="n">−5.3</td><td class="n">−1.5</td><td class="n">€7.1</td><td class="n">15</td></tr>
+<tr><td>200,000 t</td><td class="n">7,800 t</td><td class="n">€57M</td><td class="n">−7.8</td><td class="n">+0.1</td><td class="n">€8.3</td><td class="n">30</td></tr>
+<tr><th>400,000 t (standard)</th><th class="n">15,600 t</th><th class="n">€96M</th><th class="n">−11.1</th><th class="n">+4.7</th><th class="n">€10.0</th><th class="n">59</th></tr>
+<tr><td>600,000 t</td><td class="n">23,400 t</td><td class="n">€130M</td><td class="n">−13.4</td><td class="n">+10.4</td><td class="n">€11.3</td><td class="n">89</td></tr>
+<tr><td>800,000 t</td><td class="n">31,100 t</td><td class="n">€162M</td><td class="n">−15.2</td><td class="n">+16.6</td><td class="n">€12.4</td><td class="n">119</td></tr>
 </tbody></table></div>
-<p class="src" style="margin-top:10px">Port site, central case, € million a year after an 8% return on capital. Capital scales per module: digesters, civil works and separation with feed to the power 0.75, gas upgrading 0.7, plasma 0.9, grid connection 0.5. Staff scale with the square root of size. Trucking (paid by farmers today) €2.5 per tonne plus €0.15 per tonne-km, 70% of the tonnage trucked back out as digestate, with about 187 t of ERF feed per km² a year (Flanders' 2.55 Mt over 13,625 km²). "Four levers": gate fee €15/t, hydrogen €4.70/kg, power €80/MWh, BioCCS credits €200/t.</p>
+<p class="src" style="margin-top:10px">Port site, central case, € million a year after an 8% return on capital. Capital scales per module: digesters, civil works and separation with feed to the power 0.75, gas upgrading 0.7, plasma 0.9, grid connection 0.5. Staff scale with the square root of size. Trucking (paid by farmers today) €2.5 per tonne plus €0.15 per tonne-km, 70% of the tonnage trucked back out as digestate, with about 187 t of ERF feed per km² a year (Flanders' 2.55 Mt over 13,625 km²). "Four levers": gate fee €15/t, hydrogen €4.10/kg, power €80/MWh, BioCCS credits €200/t.</p>
 <p style="margin-top:14px">One ERF for all of Flanders would be a step too far: about 400 truckloads every working day, some €35 million a year in transport and about 17,000 t of CO₂ from the trucks alone. That is why the better way to get even more scale is to move gas, not manure.</p>
 </div>
 </div></details></div></section>
@@ -293,7 +308,7 @@
 </ol>
 </div>
 <div class="figs" style="margin-top:0">
-<div class="b"><strong>€86</strong><span>per MWh of biomethane: what splitting earns at central prices, after electricity</span></div>
+<div class="b"><strong>€76</strong><span>per MWh of biomethane: what splitting earns at central prices, after electricity</span></div>
 <div class="g"><strong>€62</strong><span>per MWh: cost of producing biomethane and moving it through the grid (EU average production cost 2025)</span></div>
 <div class="b"><strong>€13</strong><span>per MWh: the hub's own capital and running costs (about €100M of plant)</span></div>
 <div class="g"><strong>€103</strong><span>per MWh: what manure biomethane fetched in 2025 with its certificates in transport-fuel markets</span></div>
@@ -312,7 +327,7 @@
 <div>
 <h3 style="color:#fff">What it costs or risks</h3>
 <ul style="color:#e3f2f9;padding-left:20px">
-<li><b>The certificate market sets the price.</b> At central prices the whole chain earns about €11 per MWh. But if spokes can sell manure biomethane into transport-fuel markets at around €103 per MWh, the hub cannot match that unless hydrogen or carbon prices are high.</li>
+<li><b>The certificate market sets the price.</b> At central prices the whole chain earns about €1 per MWh. But if spokes can sell manure biomethane into transport-fuel markets at around €103 per MWh, the hub cannot match that unless hydrogen or carbon prices are high.</li>
 <li><b>The CO₂ stays at the spokes.</b> Each spoke separates its own CO₂ in small amounts. Unless it is liquefied and trucked to Antwerp, it is vented, and the stored-CO₂ removal disappears.</li>
 <li><b>Removal claims get weaker.</b> Under mass balance, the carbon at the hub physically comes from grid gas. Avoided-emission claims work this way; removal credits for the solid carbon are unlikely to be accepted.</li>
 <li><b>Grid limits.</b> Local distribution grids fill up in summer, when little gas is used; spokes may need reverse-flow compressors to push gas up into the transmission grid.</li>
@@ -351,7 +366,7 @@
 <ol class="steps b" style="margin-top:16px">
 <li><b>No digesters to pay for</b>A Danish split module sits beside a biogas plant that already exists. It pays for plasma torches, a urea unit and a grid connection: about €63 million, or €19 million once hydrogen can go by pipeline (end of 2031 at the earliest).</li>
 <li><b>It pays for the gas instead</b>The plant gives up the biomethane it would have injected: the gas price, its guarantee of origin and, for subsidised plants, the state premium. That is the module's biggest cost.</li>
-<li><b>Break-even at about €73 per MWh</b>Urea and carbon black bring in about €33 million a year; running costs are about €10 million and capital at 8% about €6 million. What is left can pay up to €73 per MWh for the gas (range €13–118 between the bad and the good market).</li>
+<li><b>Break-even at about €56 per MWh</b>Urea and carbon black bring in about €29 million a year; running costs are about €10 million and capital at 8% about €6 million. What is left can pay up to €56 per MWh for the gas (range −€9 to €108 between the bad and the good market).</li>
 <li><b>So start with plants that earn less per MWh</b>Plants without subsidy, or whose 20-year premium is ending, are the first targets. The newest subsidised plants earn too much from injecting.</li>
 <li><b>Removal is a by-product</b>Each €10/MWh more for the gas costs about €118 per tonne of CO₂ removed. Removal credits for carbon in concrete and asphalt do not exist yet.</li>
 </ol>
@@ -360,10 +375,10 @@
 <div class="scroll"><table>
 <tbody>
 <tr><td>Investment</td><td class="n">€63M</td></tr>
-<tr><td>Sales: 36,000 t urea, 10,700 t carbon black</td><td class="n">€33M a year</td></tr>
+<tr><td>Sales: 36,000 t urea, 10,700 t carbon black</td><td class="n">€29M a year</td></tr>
 <tr><td>Running costs (60 GWh at €95/MWh, staff, upkeep)</td><td class="n">€10M a year</td></tr>
 <tr><td>Capital, 8% over 20 years</td><td class="n">€6M a year</td></tr>
-<tr><td><b>Gas worth €50 / €70 / €90 per MWh</b></td><td class="n"><b>+€5.2M / +€0.7M / −€3.8M</b></td></tr>
+<tr><td><b>Gas worth €50 / €70 / €90 per MWh</b></td><td class="n"><b>+€1.4M / −€3.1M / −€7.6M</b></td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:12px">Central case, one module beside a plant the size of Korskro (14,600 t methane a year). Machine prices are scaled from the Flemish ERF plus 15% for tie-in, so the machine-price section of the Flemish version applies here too. Class 5 estimates.</p>
 <p>Not yet worked out for Denmark: the levers, carbon credits, the what-ifs and the calculator. <a href="/denmark">The Denmark page</a> lists the open questions.</p>
@@ -376,18 +391,18 @@
 <ol class="steps b" style="margin-top:16px">
 <li><b>A module at a dairy biogas hub</b>California already pipes raw biogas from groups of dairies to one upgrading hub. A split module there costs about €51 million with a urea unit.</li>
 <li><b>Power is expensive</b>Industrial electricity cost about €200 per MWh in 2025. The torches and the urea unit use 47 GWh a year: about €9 million.</li>
-<li><b>Break-even at about €42 per MWh</b>That is about $13 per MMBtu, the unit California gas is priced in. Range −€19 to €105 between the bad and the good market.</li>
-<li><b>The gas earns far more as vehicle fuel</b>With federal RINs and state LCFS credits, dairy gas earns €190–284 per MWh. A module that had to match that would end up at about −€26 million a year.</li>
+<li><b>Break-even at about €25 per MWh</b>That is about $8 per MMBtu, the unit California gas is priced in. Range −€41 to €95 between the bad and the good market.</li>
+<li><b>The gas earns far more as vehicle fuel</b>With federal RINs and state LCFS credits, dairy gas earns €190–284 per MWh. A module that had to match that would end up at about −€29 million a year.</li>
 <li><b>The credit question decides it</b>California keeps the avoided-methane credit for biomethane turned into renewable hydrogen. If plasma hydrogen qualified, the credits would follow the gas into the module. That has to be checked with CARB.</li>
 </ol>
 </div>
 <div>
 <div class="scroll"><table><tbody>
 <tr><td>Investment</td><td class="n">€51M</td></tr>
-<tr><td>Sales: 28,000 t urea, 8,400 t carbon black</td><td class="n">€26M a year</td></tr>
+<tr><td>Sales: 28,000 t urea, 8,400 t carbon black</td><td class="n">€23M a year</td></tr>
 <tr><td>Running costs (power, staff, upkeep)</td><td class="n">€13M a year</td></tr>
 <tr><td>Capital, 8% over 20 years</td><td class="n">€5M a year</td></tr>
-<tr><td><b>Gas worth €40/MWh / what dairy gas earns with credits</b></td><td class="n"><b>+€0.3M / −€26M</b></td></tr>
+<tr><td><b>Gas worth €40/MWh / what dairy gas earns with credits</b></td><td class="n"><b>−€2.7M / −€29M</b></td></tr>
 </tbody></table></div>
 <p class="src" style="margin-top:12px">Central case, one module at a hub of about 11,400 t methane a year. European urea and carbon black prices; dollars at 1.16 per euro. Class 5 estimates.</p>
 </div>
@@ -425,13 +440,13 @@ const SITE={
  port:{label:'Port',capex:95.91,gwh:79.52,ship:35130,store:31617,use:0,urea:0,cxg:[67.88,5.63,13.65,0.00,8.73]},
  rural:{label:'Rural (urea)',capex:129.03,gwh:81.05,ship:0,store:0,use:0,urea:38853,cxg:[67.91,5.63,13.65,41.83,0.00]},
  park:{label:'Industrial park',capex:90.84,gwh:75.31,ship:0,store:0,use:31617,urea:0,cxg:[67.81,5.63,13.65,0.00,3.75]}};
-const SZ=[{"T":100000,"port":{"capex":33.86,"gwh":19.88,"ship":8782,"store":7904,"use":0,"urea":0,"cxg":[24.41,2.14,3.92,0.0,3.39]},"H2":978.1,"CB":2854,"DUR":5071,"STAFF":1.98,"CONS":0.492,"DIG":1.067,"FEED":0.317,"MINOR":0.25,"CLEAN":100000,"km":11,"SLF":0.0,"SLO":0.0,"rural":{"capex":46.33,"gwh":20.26,"ship":0,"store":0,"use":0,"urea":9713,"cxg":[24.42,2.14,3.92,15.85,0.0]},"park":{"capex":32.06,"gwh":18.83,"ship":0,"store":0,"use":7904,"urea":0,"cxg":[24.37,2.14,3.92,0.0,1.63]}},{"T":150000,"port":{"capex":45.86,"gwh":29.82,"ship":13174,"store":11856,"use":0,"urea":0,"cxg":[32.9,2.84,5.65,0.0,4.47]},"H2":1467.2,"CB":4280,"DUR":7607,"STAFF":2.425,"CONS":0.654,"DIG":1.601,"FEED":0.475,"MINOR":0.375,"CLEAN":150000,"km":14,"SLF":0.0,"SLO":0.0,"rural":{"capex":62.46,"gwh":30.39,"ship":0,"store":0,"use":0,"urea":14570,"cxg":[32.92,2.84,5.65,21.05,0.0]},"park":{"capex":43.42,"gwh":28.24,"ship":0,"store":0,"use":11856,"urea":0,"cxg":[32.86,2.84,5.65,0.0,2.08]}},{"T":200000,"port":{"capex":56.9,"gwh":39.76,"ship":17565,"store":15808,"use":0,"urea":0,"cxg":[40.68,3.47,7.32,0.0,5.44]},"H2":1956.2,"CB":5707,"DUR":10142,"STAFF":2.8,"CONS":0.8,"DIG":2.134,"FEED":0.634,"MINOR":0.5,"CLEAN":200000,"km":16,"SLF":0.0,"SLO":0.0,"rural":{"capex":77.23,"gwh":40.53,"ship":0,"store":0,"use":0,"urea":19426,"cxg":[40.7,3.47,7.32,25.75,0.0]},"park":{"capex":53.88,"gwh":37.65,"ship":0,"store":0,"use":15808,"urea":0,"cxg":[40.62,3.47,7.32,0.0,2.47]}},{"T":250000,"port":{"capex":67.3,"gwh":49.7,"ship":21956,"store":19760,"use":0,"urea":0,"cxg":[47.96,4.05,8.94,0.0,6.34]},"H2":2445.3,"CB":7134,"DUR":12678,"STAFF":3.13,"CONS":0.935,"DIG":2.668,"FEED":0.792,"MINOR":0.625,"CLEAN":250000,"km":18,"SLF":0.0,"SLO":0.0,"rural":{"capex":91.09,"gwh":50.66,"ship":0,"store":0,"use":0,"urea":24283,"cxg":[47.98,4.05,8.94,30.1,-0.0]},"park":{"capex":63.73,"gwh":47.07,"ship":0,"store":0,"use":19760,"urea":0,"cxg":[47.9,4.05,8.94,0.0,2.83]}},{"T":300000,"port":{"capex":77.2,"gwh":59.64,"ship":26347,"store":23712,"use":0,"urea":0,"cxg":[54.88,4.61,10.54,0.0,7.18]},"H2":2934.3,"CB":8561,"DUR":15214,"STAFF":3.429,"CONS":1.063,"DIG":3.201,"FEED":0.951,"MINOR":0.75,"CLEAN":300000,"km":20,"SLF":0.0,"SLO":0.0,"rural":{"capex":104.25,"gwh":60.79,"ship":0,"store":0,"use":0,"urea":29140,"cxg":[54.9,4.61,10.54,34.2,0.0]},"park":{"capex":73.11,"gwh":56.48,"ship":0,"store":0,"use":23712,"urea":0,"cxg":[54.81,4.61,10.54,0.0,3.15]}},{"T":400000,"port":{"capex":95.91,"gwh":79.52,"ship":35130,"store":31617,"use":0,"urea":0,"cxg":[67.88,5.63,13.65,0.0,8.73]},"H2":3912.5,"CB":11415,"DUR":20285,"STAFF":3.96,"CONS":1.3,"DIG":4.268,"FEED":1.267,"MINOR":1.0,"CLEAN":400000,"km":23,"SLF":0.0,"SLO":0.0,"rural":{"capex":129.03,"gwh":81.05,"ship":0,"store":0,"use":0,"urea":38853,"cxg":[67.91,5.63,13.65,41.83,0.0]},"park":{"capex":90.84,"gwh":75.31,"ship":0,"store":0,"use":31617,"urea":0,"cxg":[67.81,5.63,13.65,0.0,3.75]}},{"T":500000,"port":{"capex":113.52,"gwh":99.4,"ship":43912,"store":39521,"use":0,"urea":0,"cxg":[80.07,6.59,16.69,0.0,10.17]},"H2":4890.6,"CB":14268,"DUR":25356,"STAFF":4.427,"CONS":1.519,"DIG":5.335,"FEED":1.584,"MINOR":1.25,"CLEAN":500000,"km":25,"SLF":0.0,"SLO":0.0,"rural":{"capex":152.28,"gwh":101.32,"ship":0,"store":0,"use":0,"urea":48566,"cxg":[80.1,6.59,16.69,48.9,0.0]},"park":{"capex":107.55,"gwh":94.13,"ship":0,"store":0,"use":39521,"urea":0,"cxg":[79.99,6.59,16.69,0.0,4.28]}},{"T":600000,"port":{"capex":130.32,"gwh":119.28,"ship":52694,"store":47425,"use":0,"urea":0,"cxg":[91.64,7.48,19.67,0.0,11.52]},"H2":5868.7,"CB":17122,"DUR":30427,"STAFF":4.85,"CONS":1.726,"DIG":6.402,"FEED":1.901,"MINOR":1.5,"CLEAN":600000,"km":28,"SLF":0.0,"SLO":0.0,"rural":{"capex":174.39,"gwh":121.58,"ship":0,"store":0,"use":0,"urea":58279,"cxg":[91.68,7.48,19.67,55.56,0.0]},"park":{"capex":123.48,"gwh":112.96,"ship":0,"store":0,"use":47425,"urea":0,"cxg":[91.55,7.48,19.67,0.0,4.78]}},{"T":800000,"port":{"capex":162.08,"gwh":159.04,"ship":70259,"store":63233,"use":0,"urea":0,"cxg":[113.42,9.15,25.48,0.0,14.03]},"H2":7824.9,"CB":22829,"DUR":40570,"STAFF":5.6,"CONS":2.111,"DIG":8.536,"FEED":2.535,"MINOR":2.0,"CLEAN":800000,"km":32,"SLF":0.0,"SLO":0.0,"rural":{"capex":216.05,"gwh":162.1,"ship":0,"store":0,"use":0,"urea":77706,"cxg":[113.46,9.15,25.48,67.96,0.0]},"park":{"capex":153.63,"gwh":150.61,"ship":0,"store":0,"use":63233,"urea":0,"cxg":[113.31,9.15,25.48,0.0,5.68]}},{"T":1000000,"port":{"capex":192.02,"gwh":198.8,"ship":87824,"store":79041,"use":0,"urea":0,"cxg":[133.83,10.7,31.15,0.0,16.34]},"H2":9781.1,"CB":28536,"DUR":50712,"STAFF":6.261,"CONS":2.468,"DIG":10.67,"FEED":3.169,"MINOR":2.5,"CLEAN":1000000,"km":36,"SLF":0.0,"SLO":0.0,"rural":{"capex":255.17,"gwh":202.63,"ship":0,"store":0,"use":0,"urea":97132,"cxg":[133.87,10.7,31.15,79.45,0.0]},"park":{"capex":182.05,"gwh":188.26,"ship":0,"store":0,"use":79041,"urea":0,"cxg":[133.71,10.7,31.15,0.0,6.49]}}],SZSTD=5;
+const SZ=[{"T":100000,"port":{"capex":33.86,"gwh":19.88,"ship":8782,"store":7904,"use":0,"urea":0,"cxg":[24.41,2.14,3.92,0.0,3.39]},"H2":978.1,"CB":2854,"DUR":5071,"STAFF":1.98,"CONS":0.999,"DIG":1.067,"FEED":0.317,"MINOR":0.25,"CLEAN":100000,"km":11,"SLF":0.0,"SLO":0.0,"rural":{"capex":46.33,"gwh":20.26,"ship":0,"store":0,"use":0,"urea":9713,"cxg":[24.42,2.14,3.92,15.85,0.0]},"park":{"capex":32.06,"gwh":18.83,"ship":0,"store":0,"use":7904,"urea":0,"cxg":[24.37,2.14,3.92,0.0,1.63]}},{"T":150000,"port":{"capex":45.86,"gwh":29.82,"ship":13174,"store":11856,"use":0,"urea":0,"cxg":[32.9,2.84,5.65,0.0,4.47]},"H2":1467.2,"CB":4280,"DUR":7607,"STAFF":2.425,"CONS":1.414,"DIG":1.601,"FEED":0.475,"MINOR":0.375,"CLEAN":150000,"km":14,"SLF":0.0,"SLO":0.0,"rural":{"capex":62.46,"gwh":30.39,"ship":0,"store":0,"use":0,"urea":14570,"cxg":[32.92,2.84,5.65,21.05,0.0]},"park":{"capex":43.42,"gwh":28.24,"ship":0,"store":0,"use":11856,"urea":0,"cxg":[32.86,2.84,5.65,0.0,2.08]}},{"T":200000,"port":{"capex":56.9,"gwh":39.76,"ship":17565,"store":15808,"use":0,"urea":0,"cxg":[40.68,3.47,7.32,0.0,5.44]},"H2":1956.2,"CB":5707,"DUR":10142,"STAFF":2.8,"CONS":1.813,"DIG":2.134,"FEED":0.634,"MINOR":0.5,"CLEAN":200000,"km":16,"SLF":0.0,"SLO":0.0,"rural":{"capex":77.23,"gwh":40.53,"ship":0,"store":0,"use":0,"urea":19426,"cxg":[40.7,3.47,7.32,25.75,0.0]},"park":{"capex":53.88,"gwh":37.65,"ship":0,"store":0,"use":15808,"urea":0,"cxg":[40.62,3.47,7.32,0.0,2.47]}},{"T":250000,"port":{"capex":67.3,"gwh":49.7,"ship":21956,"store":19760,"use":0,"urea":0,"cxg":[47.96,4.05,8.94,0.0,6.34]},"H2":2445.3,"CB":7134,"DUR":12678,"STAFF":3.13,"CONS":2.201,"DIG":2.668,"FEED":0.792,"MINOR":0.625,"CLEAN":250000,"km":18,"SLF":0.0,"SLO":0.0,"rural":{"capex":91.09,"gwh":50.66,"ship":0,"store":0,"use":0,"urea":24283,"cxg":[47.98,4.05,8.94,30.1,-0.0]},"park":{"capex":63.73,"gwh":47.07,"ship":0,"store":0,"use":19760,"urea":0,"cxg":[47.9,4.05,8.94,0.0,2.83]}},{"T":300000,"port":{"capex":77.2,"gwh":59.64,"ship":26347,"store":23712,"use":0,"urea":0,"cxg":[54.88,4.61,10.54,0.0,7.18]},"H2":2934.3,"CB":8561,"DUR":15214,"STAFF":3.429,"CONS":2.582,"DIG":3.201,"FEED":0.951,"MINOR":0.75,"CLEAN":300000,"km":20,"SLF":0.0,"SLO":0.0,"rural":{"capex":104.25,"gwh":60.79,"ship":0,"store":0,"use":0,"urea":29140,"cxg":[54.9,4.61,10.54,34.2,0.0]},"park":{"capex":73.11,"gwh":56.48,"ship":0,"store":0,"use":23712,"urea":0,"cxg":[54.81,4.61,10.54,0.0,3.15]}},{"T":400000,"port":{"capex":95.91,"gwh":79.52,"ship":35130,"store":31617,"use":0,"urea":0,"cxg":[67.88,5.63,13.65,0.0,8.73]},"H2":3912.5,"CB":11415,"DUR":20285,"STAFF":3.96,"CONS":3.326,"DIG":4.268,"FEED":1.267,"MINOR":1.0,"CLEAN":400000,"km":23,"SLF":0.0,"SLO":0.0,"rural":{"capex":129.03,"gwh":81.05,"ship":0,"store":0,"use":0,"urea":38853,"cxg":[67.91,5.63,13.65,41.83,0.0]},"park":{"capex":90.84,"gwh":75.31,"ship":0,"store":0,"use":31617,"urea":0,"cxg":[67.81,5.63,13.65,0.0,3.75]}},{"T":500000,"port":{"capex":113.52,"gwh":99.4,"ship":43912,"store":39521,"use":0,"urea":0,"cxg":[80.07,6.59,16.69,0.0,10.17]},"H2":4890.6,"CB":14268,"DUR":25356,"STAFF":4.427,"CONS":4.052,"DIG":5.335,"FEED":1.584,"MINOR":1.25,"CLEAN":500000,"km":25,"SLF":0.0,"SLO":0.0,"rural":{"capex":152.28,"gwh":101.32,"ship":0,"store":0,"use":0,"urea":48566,"cxg":[80.1,6.59,16.69,48.9,0.0]},"park":{"capex":107.55,"gwh":94.13,"ship":0,"store":0,"use":39521,"urea":0,"cxg":[79.99,6.59,16.69,0.0,4.28]}},{"T":600000,"port":{"capex":130.32,"gwh":119.28,"ship":52694,"store":47425,"use":0,"urea":0,"cxg":[91.64,7.48,19.67,0.0,11.52]},"H2":5868.7,"CB":17122,"DUR":30427,"STAFF":4.85,"CONS":4.765,"DIG":6.402,"FEED":1.901,"MINOR":1.5,"CLEAN":600000,"km":28,"SLF":0.0,"SLO":0.0,"rural":{"capex":174.39,"gwh":121.58,"ship":0,"store":0,"use":0,"urea":58279,"cxg":[91.68,7.48,19.67,55.56,0.0]},"park":{"capex":123.48,"gwh":112.96,"ship":0,"store":0,"use":47425,"urea":0,"cxg":[91.55,7.48,19.67,0.0,4.78]}},{"T":800000,"port":{"capex":162.08,"gwh":159.04,"ship":70259,"store":63233,"use":0,"urea":0,"cxg":[113.42,9.15,25.48,0.0,14.03]},"H2":7824.9,"CB":22829,"DUR":40570,"STAFF":5.6,"CONS":6.163,"DIG":8.536,"FEED":2.535,"MINOR":2.0,"CLEAN":800000,"km":32,"SLF":0.0,"SLO":0.0,"rural":{"capex":216.05,"gwh":162.1,"ship":0,"store":0,"use":0,"urea":77706,"cxg":[113.46,9.15,25.48,67.96,0.0]},"park":{"capex":153.63,"gwh":150.61,"ship":0,"store":0,"use":63233,"urea":0,"cxg":[113.31,9.15,25.48,0.0,5.68]}},{"T":1000000,"port":{"capex":192.02,"gwh":198.8,"ship":87824,"store":79041,"use":0,"urea":0,"cxg":[133.83,10.7,31.15,0.0,16.34]},"H2":9781.1,"CB":28536,"DUR":50712,"STAFF":6.261,"CONS":7.533,"DIG":10.67,"FEED":3.169,"MINOR":2.5,"CLEAN":1000000,"km":36,"SLF":0.0,"SLO":0.0,"rural":{"capex":255.17,"gwh":202.63,"ship":0,"store":0,"use":0,"urea":97132,"cxg":[133.87,10.7,31.15,79.45,0.0]},"park":{"capex":182.05,"gwh":188.26,"ship":0,"store":0,"use":79041,"urea":0,"cxg":[133.71,10.7,31.15,0.0,6.49]}}],SZSTD=5;
 const S=[
  {id:'sz',ex:'size',label:'Facility size',unit:'t',min:0,max:SZ.length-1,step:1,v:SZSTD},
- {id:'h2',ex:'levers',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.05,v:4,dec:2},
+ {id:'h2',ex:'levers',label:'Hydrogen',unit:'€/kg',min:2,max:8,step:0.05,v:3.4,dec:2},
  {id:'cb',ex:'prices',label:'Carbon black (tyres, rubber, plastics, inks)',unit:'€/t',min:0,max:2000,step:50,v:950},
  {id:'cbd',ex:'prices',label:'Carbon for concrete, asphalt and soil',unit:'€/t',min:0,max:2000,step:50,v:950},
- {id:'urea',ex:'levers',label:'Urea (rural sites)',unit:'€/t',min:300,max:900,step:10,v:620},
+ {id:'urea',ex:'levers',label:'Urea (rural sites)',unit:'€/t',min:300,max:900,step:5,v:515},
  {id:'up',ex:'levers',label:'Green urea premium (rural sites)',unit:'€/t',min:0,max:200,step:5,v:0},
  {id:'pw',ex:'power',label:'Electricity, all-in',unit:'€/MWh',min:40,max:200,step:5,v:100},
  {id:'feed',ex:'feedstock',label:'Extra feed price on top of the base terms (minus = extra gate fee)',unit:'€/t',min:-40,max:40,step:1,v:0},
@@ -444,7 +459,7 @@ const SD=[
  {id:'m1',ex:'capex',label:'Biogas cleaning and upgrading',unit:'€M',min:0,max:1,step:0.1,v:0,top:2},
  {id:'m2',ex:'capex',label:'Plasma torches',unit:'€M',min:0,max:1,step:0.1,v:0,top:3},
  {id:'m3',ex:'capex',label:'Ammonia and urea plant',unit:'€M',min:0,max:1,step:0.1,v:0,top:2}];
-const CRF=0.08/(1-Math.pow(1.08,-20)),H2=3912.5,CB=11072,DUR=20285,STAFF=3.960,CONS=1.300,DIG=4.268,MINOR=1.000,CLEAN=400000;
+const CRF=0.08/(1-Math.pow(1.08,-20)),H2=3912.5,CB=11072,DUR=20285,STAFF=3.960,CONS=3.326,DIG=4.268,MINOR=1.000,CLEAN=400000;
 let site='port';
 const sl=document.getElementById('ecosl'),out=document.getElementById('ecoout'),note=document.getElementById('econote'),st=document.getElementById('ecosite');
 const SLROW=s=>`<label for="e-${s.id}" style="display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:600"><span>${s.label}${s.ex?` <a href="#${s.ex}" style="font-weight:400;font-size:13px">what is this?</a>`:''}</span><span id="eo-${s.id}" style="white-space:nowrap;font-variant-numeric:tabular-nums"></span></label><input id="e-${s.id}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}" style="width:100%;min-height:32px;accent-color:#1677e0">`;
@@ -480,7 +495,7 @@ function draw(){
 }
 sl.addEventListener('input',draw);sl2.addEventListener('input',draw);
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;site=b.dataset.s;draw()});
-const PRE={c:{h2:4,cb:950,cbd:950,urea:620,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,sz:SZSTD,cx:100},l:{h2:4.7,cb:950,cbd:950,urea:620,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,sz:SZSTD,cx:100}};
+const PRE={c:{h2:3.4,cb:950,cbd:950,urea:515,up:0,pw:100,feed:0,ts:125,cr:0,sc:0,sz:SZSTD,cx:100},l:{h2:4.1,cb:950,cbd:950,urea:515,up:0,pw:80,feed:-15,ts:125,cr:200,sc:0,sz:SZSTD,cx:100}};
 document.getElementById('ecopre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE[b.dataset.p];for(const k in p)document.getElementById('e-'+k).value=p[k];machKey='';draw()});
 draw();
 }

@@ -69,7 +69,8 @@ def _val(gas, h2, pw, cb):
     heat = 15.4 * gas; chp = 13.9 * (0.40 * pw + 0.45 * 20); bm = 15.4 * (gas + 15)
     split = 250 * h2 + 0.75 * cb - 250 * 12 / 1000 * pw; cred = split + 0.75 * 0.95 * 0.5 * 44.01 / 12.011 * 100
     return dict(heat=heat, chp=chp, bm=bm, split=split, cred=cred)
-_V = {"a": _val(40, 3, 90, 950), "b": _val(80, 5, 100, 950), "c": _val(80, 5, 100, 400)}
+_V = {"a": _val(40, EC.h2_price(40), 90, 950), "b": _val(80, EC.h2_price(80), 100, 950), "c": _val(80, EC.h2_price(80), 100, 400)}
+N["val_h2_a"] = f"€{EC.h2_price(40):g}"; N["val_h2_b"] = f"€{EC.h2_price(80):g}"
 for col, d in _V.items():
     for k, v in d.items(): N[f"val_{k}_{col}"] = f"€{round(v):,}"
 N["val_vs_bm_a"] = f"{(_V['a']['split'] / _V['a']['bm'] - 1) * 100:.0f}%"; N["val_vs_bm_b"] = f"{(_V['b']['split'] / _V['b']['bm'] - 1) * 100:.0f}%"
@@ -189,6 +190,7 @@ for s in LG.SITES:
     N[f"{s}_capex_rng"] = f"€{lo_:.1f}–{hi_:.1f}M"; N[f"{s}_capex"] = f"{c['capex']:.1f}"
     N[f"{s}_R"] = m(c["R"]); N[f"{s}_C"] = m(c["C"]); N[f"{s}_ebitda"] = m(c["ebitda"]); N[f"{s}_capch"] = m(c["capital_charge"])
     N[f"{s}_profit"] = sgn(c["profit"]); N[f"{s}_payback"] = f"{c['payback']:.0f}" if math.isfinite(c["payback"]) else "never"
+    N[f"{s}_payback_y"] = f"{c['payback']:.0f} years" if math.isfinite(c["payback"]) else "never"
     N[f"{s}_pb1"] = f"{c['payback']:.1f}" if math.isfinite(c["payback"]) else "never"
     N[f"{s}_low"] = sgn(base[s]["low"]["profit"]); N[f"{s}_high"] = sgn(base[s]["high"]["profit"])
     for k in ("low", "central", "high"):
@@ -202,7 +204,7 @@ for s in LG.SITES:
     for item, v in c["cost"].items():
         key = ("cost_el" if item.startswith("Electricity") else {"Staff": "cost_staff", "Maintenance, insurance, overheads": "cost_maint",
                "Membranes, chemicals, plasma consumables, lab": "cost_cons", "CO2 transport and storage": "cost_ccs",
-               "Solid digestate out (export or composting)": "cost_dig", "Off-site incineration of sludge solids": "cost_sludge"}.get(item))
+               "Solid digestate out (export or composting)": "cost_dig", "Off-site incineration of sludge solids": "cost_sludge", "Ammonia stripping": "cost_strip"}.get(item))
         if key: N[f"{s}_{key}"] = m(v) if v else "–"
     N[f"{s}_cost_out"] = m(c["cost"]["Solid digestate out (export or composting)"] + c["cost"]["Off-site incineration of sludge solids"])
     N[f"{s}_rev_gate"] = m(c["revenue"]["Feedstock gate fees"] - c["cost"]["Feedstock bought from farmers"])
@@ -303,9 +305,10 @@ for s_ in LG.SITES: N[f"fill_{s_}_profit"] = f"{cf[s_]['profit']:+.1f}".replace(
 # size curve
 sizes = [100_000, 200_000, 400_000, 600_000, 800_000]
 sc = {c["T"]: c for c in EC.size_curve("port", sizes=sizes)}
-EC.ECON["central"] = dict(EC.ECON["central"], h2=4.7, power=80)
+_h2c = EC.ECON["central"]["h2"]; _h2l = round(_h2c + EC.ETS_SHARE, 2)
+EC.ECON["central"] = dict(EC.ECON["central"], h2=_h2l, power=80)
 scl = {c["T"]: c for c in EC.size_curve("port", sizes=sizes, feed_price=-15, credits=dict(bioccs=200, solid_c=0))}
-EC.ECON["central"]["h2"] = 4.0; EC.ECON["central"]["power"] = 100
+EC.ECON["central"]["h2"] = _h2c; EC.ECON["central"]["power"] = 100
 for T_ in sizes:
     k = f"{T_//1000}k"
     N[f"sz_{k}_ch4"] = fmt(sc[T_]["ch4"]); N[f"sz_{k}_capex"] = f"{sc[T_]['capex']:.0f}"
@@ -371,7 +374,7 @@ for T in SIZES:
                      cxg=[round(g[k] * f_, 2) for k in ("dig", "upg", "pl", "ur", "oth")])
         if s_ == "port":
             z.update(H2=round(Lx["h2_t"], 1), CB=round(Lx["c_t"] * (1 - LG.CASES["central"]["cb_internal_loss"]) / LG.CB_CARBON), DUR=round(Lx["removal"]["Carbon black in durable uses"]),
-                     STAFF=round(x["cost"]["Staff"], 3), CONS=round(x["cost"]["Membranes, chemicals, plasma consumables, lab"], 3),
+                     STAFF=round(x["cost"]["Staff"], 3), CONS=round(x["cost"]["Membranes, chemicals, plasma consumables, lab"] + x["cost"]["Ammonia stripping"], 3),
                      DIG=round(x["cost"]["Solid digestate out (export or composting)"], 3), FEED=round(x["revenue"]["Feedstock gate fees"] - x["cost"]["Feedstock bought from farmers"], 3),
                      MINOR=round(x["revenue"]["Liquid fertiliser and other minor sales"], 3), CLEAN=T - EC.SLUDGE_T, km=round(x["haul_km"]),
                      SLF=round(x["revenue"]["Sludge gate fees"], 3), SLO=round(x["cost"]["Off-site incineration of sludge solids"], 3))
@@ -380,7 +383,7 @@ N["js_sizes"] = json.dumps(SZ, separators=(",", ":"))
 T = REG["facility_t"]   # restore: the size loop above reuses T
 N["js_size_std"] = str(SIZES.index(LG.FLANDERS["facility_t"]))
 N["js_h2"] = f"{p['h2_t']:.1f}"; N["js_cb"] = f"{p['c_t']*0.95:.0f}"; N["js_dur"] = f"{p['removal']['Carbon black in durable uses']:.0f}"
-N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab']:.3f}"
+N["js_staff"] = f"{cp['cost']['Staff']:.3f}"; N["js_cons"] = f"{cp['cost']['Membranes, chemicals, plasma consumables, lab'] + cp['cost']['Ammonia stripping']:.3f}"
 N["js_dig"] = f"{cp['cost']['Solid digestate out (export or composting)']:.3f}"; N["js_minor"] = f"{cp['revenue']['Liquid fertiliser and other minor sales']:.3f}"
 N["js_clean"] = f"{T-EC.SLUDGE_T}"
 N["js_ch4k"] = f"{p['ch4_t']/1000:.2f}"
@@ -459,6 +462,50 @@ for _site in ("port", "rural"):
     EC.ECON["central"]["grid_gas"] = _gg0
 N["gg_price"] = f"€{_gg0}"; N["gg_ch4"] = fmt(0.5 * _own, 100)
 N["split_eur_mwh"] = f"€{EC.split_value_per_mwh('central'):.0f}"
+
+# ---------------------------------------------------------------- Dec 29: long-run prices, break-evens, today's marker
+_ec = EC.ECON["central"]
+N["p_gas"] = f"€{EC.GAS['central']}"; N["p_gas_lo"] = f"€{EC.GAS['low']}"; N["p_gas_hi"] = f"€{EC.GAS['high']}"; N["p_gas_today"] = f"€{EC.GAS_TODAY}"
+N["p_h2"] = f"€{_ec['h2']:g}"; N["p_urea"] = f"€{_ec['urea']:,.0f}"
+N["p_h2_lo"] = f"€{EC.ECON['low']['h2']:g}"; N["p_h2_hi"] = f"€{EC.ECON['high']['h2']:g}"; N["p_urea_lo"] = f"€{EC.ECON['low']['urea']}"; N["p_urea_hi"] = f"€{EC.ECON['high']['urea']}"
+N["p_h2_today"] = f"€{EC.h2_price(EC.GAS_TODAY):g}"; N["p_urea_today"] = f"€{EC.urea_price(EC.GAS_TODAY)}"
+N["p_h2_lever"] = f"€{_ec['h2'] + EC.ETS_SHARE:.2f}"; N["js_p_h2"] = f"{_ec['h2']:g}"; N["js_p_urea"] = f"{_ec['urea']}"; N["js_lev_h2"] = f"{_ec['h2'] + EC.ETS_SHARE:g}"
+for _s in LG.SITES:
+    for _g, _lab in ((EC.GAS["low"], "g_lo"), (EC.GAS["central"], "g_c"), (EC.GAS_TODAY, "g_today"), (EC.GAS["high"], "g_hi")):
+        N[f"{_s}_{_lab}"] = sgn(EC.with_gas(_s, _g)["profit"])
+    _bg = EC.breakeven(_s, "gas"); _bc = EC.breakeven(_s, "cb")
+    N[f"{_s}_be_gas"] = f"€{_bg:.0f}"; N[f"{_s}_be_h2"] = f"€{_bg / 16:.1f}"; N[f"{_s}_be_urea"] = f"€{round((240 + 5 * _bg) / 5) * 5:.0f}"
+    N[f"{_s}_be_cb"] = f"€{round(_bc, -1):,.0f}"
+    N[f"{_s}_strip"] = m(base[_s]["central"]["cost"]["Ammonia stripping"])
+N["strip_eur_dig"] = f"€{EC.STRIP['central']}"
+# what the same sites earn without the stripping step (to show what it costs)
+EC.ECON["central"]["strip"] = False
+N["rural_profit_nostrip"] = sgn(EC.economics("rural", "central")["profit"])
+EC.ECON["central"]["strip"] = True
+# alternative to stripping: half the poultry manure (the other streams take its place)
+_st = dict(REG["streams"]); _cut = _st["poultry"] / 2; _rest = 1 - _st["poultry"]
+_alt = {k: (v - _cut if k == "poultry" else v * (1 + _cut / _rest)) for k, v in _st.items()}
+_regalt = LG.region(REG, streams=_alt); _La = LG.ledger(_regalt, LG.CASES["central"], "port")
+N["alt_ch4_pct"] = f"{(_La['ch4_t'] / _L0['central']['ch4_t'] - 1) * 100:+.0f}%".replace("-", "−")
+N["alt_tan"] = f"{_La['n_t'] * REG['ammonium_share'] / (T - _La['own_ch4'] - _La['co2_t']) * 1000:.0f}"
+EC.ECON["central"]["strip"] = False
+_xa = EC.economics("port", "central", reg=_regalt); _x0 = EC.economics("port", "central")
+EC.ECON["central"]["strip"] = True
+N["alt_profit_delta"] = sgn(_xa["profit"] - _x0["profit"]); N["alt_net_delta"] = fmt(_La["net"] - _L0["central"]["net"], 100).replace("-", "−")
+N["tan_strip"] = f"{_L0['central']['n_t'] * REG['ammonium_share'] * (1 - REG['strip_recovery']) / (T - _L0['central']['own_ch4'] - _L0['central']['co2_t']) * 1000:.1f}"
+
+# ---------------------------------------------------------------- Dec 29: the nitrogen side (shown beside the ledger, NOT in its totals)
+# 1. Nitrous oxide no longer formed in solid manure storage: IPCC 2019 Refinement, Vol. 4, Table 10.21: direct N2O-N 1.0% of N
+#    for solid storage against 0.06% for an anaerobic digester. Share of the manure that would otherwise sit in solid storage: 0 / 50% / 100%.
+# 2. Mineral fertiliser no longer made, because stripped ammonium sulphate replaces it: 0 / 1.9 / 3.5 t CO2e per t N
+#    (1.9 = the EU benchmark of 1.57 t CO2e per t ammonia; 0 if the nitrogen replaces nothing).
+_man_n = sum(sh * LG.STREAMS[k]["n"] for k, sh in REG["streams"].items() if LG.STREAMS[k]["manure"]) * T / 1000
+_n2o = [_man_n * (0.010 - 0.0006) * sh * 44.013 / 28.013 * 265 for sh in (0.0, 0.5, 1.0)]
+_fert = [_strip_n_t * f for f in (0.0, 1.9, 3.5)]
+N["ns_manure_n"] = fmt(_man_n, 100); N["ns_n2o"] = fmt(_n2o[1], 100); N["ns_n2o_rng"] = f"0–{fmt(_n2o[2], 100)}"
+N["ns_fert"] = fmt(_fert[1], 100); N["ns_fert_rng"] = f"0–{fmt(_fert[2], 100)}"
+N["ns_sum"] = fmt(_n2o[1] + _fert[1], 100); N["ns_sum_rng"] = f"0–{fmt(_n2o[2] + _fert[2], 100)}"
+N["ns_pct"] = f"{(_n2o[1] + _fert[1]) / p['net'] * 100:.0f}%"
 
 import region_denmark as _DK
 N.update(_DK.tokens())

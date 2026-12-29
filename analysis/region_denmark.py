@@ -106,8 +106,9 @@ def tokens():
     T["dk_bm_kt"] = fmt(DENMARK["biomethane_mwh"] / HHV / 1000, 10)
     T["dk_capex"] = f"{m['capex']:.0f}"; T["dk_capex_pipe"] = f"{mp['capex']:.0f}"
     T["dk_rev"] = f"{m['rev']:.0f}"; T["dk_opex"] = f"{m['opex']:.0f}"; T["dk_capch"] = f"{m['capch']:.0f}"
-    T["dk_be"] = f"€{m['breakeven_gas']:.0f}"; T["dk_be_rng"] = f"€{lo['breakeven_gas']:.0f}–{hi['breakeven_gas']:.0f}"
-    for gv in (50, 70, 90):
+    T["dk_be"] = f"€{m['breakeven_gas']:.0f}"; _e = lambda x: ("−" if x < 0 else "") + f"€{abs(x):.0f}"
+    T["dk_be_rng"] = f"{_e(lo['breakeven_gas'])} to {_e(hi['breakeven_gas'])}"
+    for gv in (30, 50, 70, 90):
         p = module(k, gas_value=gv)["profit"]
         T[f"dk_profit{gv}"] = ("+" if p >= 0 else "−") + f"€{abs(p):.1f}"
     T["dk_rem"] = fmt(m["removal"], 1000); T["dk_rem_k"] = fmt(m["removal"], 1000)

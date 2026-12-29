@@ -68,6 +68,23 @@ ECON = {
     "high": dict(h2=5.5, cb=1200, cb_dur=1200, urea=700, power=75, co2_ts=100, co2_sale=40, sludge_fee=120, sludge_out=0.3,
                  urea_premium=0, minor=0.8, digestate=-5, grid_gas=90, fte=28, maint=0.025, consumables=0.5),
 }
+# ---------------------------------------------------------------- long-run prices (Dec 29, 2026)
+# Hydrogen and urea are both made from natural gas today, so their prices follow the gas price. One gas price per
+# case therefore sets both, instead of whatever the market showed in the month the model was written:
+#   low 35  = about the 2025 average (TTF EUR 37.7/MWh, ACER)
+#   central 55 = about what the market asked in December 2026 for gas delivered in summer 2027 (EUR 57, top agrar)
+#   high 80 = early December 2026, during the gas crisis
+GAS = dict(low=35, central=55, high=80)
+GAS_TODAY = 68          # TTF, 23 December 2026 (January delivery EUR 68.21/MWh)
+def h2_price(gas):      # EUR/kg grey hydrogen: a little over 2 at gas 30-40 (ACER), about 5 at gas 80
+    return round(gas / 16, 1)
+def urea_price(gas):    # EUR/t: about 430 with gas near 38 (2025, Argus) and about 640 with gas near 80 (Nov 2026, UkrAgroConsult)
+    return round((240 + 5 * gas) / 5) * 5
+for _k, _g in GAS.items():
+    ECON[_k].update(gas=_g, h2=h2_price(_g), urea=urea_price(_g))
+ETS_SHARE = 0.7         # EUR/kg: about 9 kg CO2 of EU permits saved per kg of grey hydrogen replaced, at ~EUR 80/t
+STRIP = dict(low=8.0, central=5.8, high=4.0)   # EUR per t digestate for side-stream ammonia stripping (central: Brienza et al. 2021, full scale)
+
 SOURCES = {
     "h2": "Grey hydrogen costs about EUR 4.5-5/kg with gas near EUR 80/MWh (early Dec 2026) and a little over EUR 2/kg at EUR 30-40 gas (ACER). A 20-year plant should not bank on today's gas spike: central EUR 4/kg. A refinery replacing grey hydrogen also avoids ~9 kg CO2/kg under the EU ETS (~EUR 0.7/kg at EUR 80/t).",
     "cb": "N550 carbon black averaged ~EUR 0.93/kg FOB in Europe in Q1 2026 (Procurement Resource). Low case: plasma carbon only sells as low-grade filler (~EUR 400/t).",
@@ -130,6 +147,9 @@ def economics(site, k, feed_price=0.0, credits=None, capex_override=None, feed_t
         "Off-site incineration of sludge solids": e["sludge_out"] * SLUDGE_T / 10_000,
         "Feedstock bought from farmers": max(0, L["feed"]["price"] + feed_price) * clean_t / 1e6,
         "Gas drawn from the grid": L["grid_ch4"] * HHV * e["grid_gas"] / 1e6,
+        # Dec 29: the nitrogen-rich dry feed needs ammonia control to digest at all (ledger.py, feed N); stripping is costed here,
+        # its ammonium sulphate is given away (no revenue counted)
+        "Ammonia stripping": (T - L["own_ch4"] - L["co2_t"]) * STRIP[k] / 1e6 if e.get("strip", True) else 0,
     }
     cred = {}
     if credits:
@@ -258,7 +278,7 @@ def r(x, n=0.1):
 # ---------------------------------------------------------------- levers: what makes a facility pay (central case)
 LEVERS = [
     ("Gate fee EUR 15/t more on all feed", dict(feed=-15)),
-    ("Hydrogen EUR 4.70/kg (buyer saves EU carbon permits)", dict(h2=4.7)),
+    ("Hydrogen price shares the buyer's saved EU carbon permits", dict(h2=round(ECON["central"]["h2"] + ETS_SHARE, 2))),
     ("Power EUR 80/MWh via a wind/solar contract", dict(power=80)),
     ("BioCCS removal credits EUR 200/t (port)", dict(credits=dict(bioccs=200, solid_c=0))),
 ]
@@ -276,6 +296,20 @@ def with_levers(site, picks, solid_c=0, feed_t=None):
         return economics(site, "central", feed_price=feed, credits=cred, feed_t=feed_t)
     finally:
         ECON["central"] = base
+
+def with_gas(site, gas, **kw):
+    """Central case with hydrogen and urea at the prices that go with another gas price."""
+    return with_levers(site, [("gas", dict(h2=h2_price(gas), urea=urea_price(gas)))], **kw)
+
+def breakeven(site, what):
+    """Price at which a site just earns its 8% return, central case: 'gas' (EUR/MWh, moves hydrogen and urea), 'cb' (EUR/t carbon black)."""
+    lo, hi = (0.0, 400.0) if what == "gas" else (0.0, 5000.0)
+    f = (lambda x: with_gas(site, x)["profit"]) if what == "gas" else (lambda x: with_levers(site, [("cb", dict(cb=x, cb_dur=x))])["profit"])
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if f(mid) < 0: lo = mid
+        else: hi = mid
+    return hi
 
 def per_tonne_removed(site="port"):
     x = economics(site, "central"); L = x["ledger"]
