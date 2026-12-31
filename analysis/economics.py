@@ -76,9 +76,9 @@ ECON = {
 #   high 80 = early December 2026, during the gas crisis
 GAS = dict(low=35, central=55, high=80)
 # The latest gas price: a marker beside the long-run setting, never the basis of the model. Updated by tools/set_gas_today.py.
-GAS_TODAY = 65
-GAS_TODAY_DATE = "29 December 2026"
-GAS_TODAY_SOURCE = ("Trading Economics", "https://tradingeconomics.com/commodity/eu-natural-gas")
+GAS_TODAY = 64
+GAS_TODAY_DATE = "30 December 2026"
+GAS_TODAY_SOURCE = ("Investing.com", "https://www.investing.com/news/commodities-news/european-gas-edges-lower-near-4month-lows-yet-caps-best-year-since-2021-5107274")
 def h2_price(gas):      # EUR/kg grey hydrogen: a little over 2 at gas 30-40 (ACER), about 5 at gas 80
     return round(gas / 16, 1)
 def urea_price(gas):    # EUR/t: about 430 with gas near 38 (2025, Argus) and about 640 with gas near 80 (Nov 2026, UkrAgroConsult)
